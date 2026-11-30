@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>PortfolioLab</title><link rel="stylesheet" href="styles.css">
+<script defer src="demo/catalog.js"></script><script defer src="app.js"></script></head>
+<body><a class="skip" href="#main">Saltar al contenido</a>
+<aside><a class="brand" href="#main">PortfolioLab</a><p id="edition">v0.1.0</p>
+<nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#estudio">Ruta de estudio</a><a href="#mantenimiento">Mantenimiento</a><a href="docs/architecture.html" data-app="docs/architecture.html">Arquitectura de PortfolioLab</a></nav></aside>
+<main id="main"><header><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p>Consulta cada proyecto, abre su arquitectura y revisa qué evidencia respalda su estado.</p></header>
+<section id="catalogo"><h2>Catálogo</h2>
+<div class="filters"><label>Buscar proyectos y conceptos<input id="search" type="search" placeholder="Ej. PostgreSQL, eventos, OCR"></label>
+<label>Estado de referencias<select id="filter"><option value="">Todos</option><option>Coinciden</option><option>Distintas; distancia desconocida</option><option>Desconocida</option></select></label></div>
+<p id="status" role="status"></p>
+<div class="workspace"><div id="projects" aria-label="Proyectos"></div><article id="detail" aria-labelledby="project-title"></article></div></section>
+<section id="estudio"><h2>Ruta de estudio</h2><ol id="route"></ol></section>
+<section id="mantenimiento"><h2>Mantenimiento y recuperación</h2><p>Abre la carpeta del proyecto en VS Code. Comprueba el intérprete del entorno virtual o la versión de Node, revisa el README y ejecuta una prueba focalizada con datos sintéticos. Verifica el estado antes de integrar cambios.</p>
+<pre tabindex="0">git status --short --branch
+git diff --stat
+git log -1 --oneline
+node --version
+python --version
+python -m pip check</pre>
+<p>Utiliza el procedimiento de respaldo de cada producto y ensaya la restauración en un destino nuevo. Para retomar con Codex, aporta el checkpoint, el diff y la comprobación pendiente.</p>
+<p><a href="README.md" data-app="README.md">Actualizar el catálogo y conservar un respaldo</a></p><p id="legacy"></p></section>
+<noscript>Activa JavaScript para usar el catálogo offline.</noscript></main></body></html>
