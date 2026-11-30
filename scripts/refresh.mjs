@@ -35,5 +35,8 @@ const template = await readFile(path.join(app, 'index.html'), 'utf8');
 const catalog = await collect({ parent: path.dirname(app), roots: config.roots, approved, editorial, previous, now: new Date().toISOString() });
 await writeAtomic('catalog.json', JSON.stringify(catalog, null, 2) + '\n');
 await writeAtomic('catalog.js', browserData(catalog));
-await writeAtomic('index.html', template.replace('demo/catalog.js', 'catalog.js').replaceAll('data-app="', 'data-app="../').replace('href="styles.css"', 'href="../styles.css"').replace('src="app.js"', 'src="../app.js"'));
+await writeAtomic('index.html', template.replace('demo/catalog.js', 'catalog.js')
+  .replaceAll(/src="([^"]+)" data-runtime/g, 'src="../$1" data-runtime')
+  .replaceAll('data-app="', 'data-app="../').replace('data-guide="', 'data-guide="../')
+  .replace('href="styles.css"', 'href="../styles.css"').replace('src="app.js"', 'src="../app.js"'));
 console.log('Catálogo actualizado: ' + catalog.projects.length + ' proyectos. Abre local/index.html.');

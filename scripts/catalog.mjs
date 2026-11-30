@@ -38,6 +38,12 @@ async function boundedRead(root, relative) {
 }
 
 const oid = value => /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(value ?? '') ? value : null;
+const sourceKind = relative => {
+  if (['docs/REVIEW_HANDOFF.md', 'CONTINUE_NEXT_SESSION.md'].includes(relative)) return 'temporal';
+  if (/^(?:package\.json|requirements)/.test(relative)) return 'manifiesto';
+  if (/(?:EVALUATION|SPRINT|EXPERIMENT)/i.test(relative)) return 'evidencia';
+  return 'permanente';
+};
 
 async function gitSnapshot(root) {
   const head = (await boundedRead(root, '.git/HEAD'))?.trim();
@@ -80,7 +86,7 @@ export async function collect({ parent, roots, approved, editorial, previous, no
       git = await gitSnapshot(root);
       for (const relative of ['README.md', 'PORTFOLIO_GUIDE.md', 'CONTINUE_NEXT_SESSION.md', 'docs/REVIEW_HANDOFF.md', architecture, ...extra]) {
         const content = await boundedRead(root, relative);
-        sources.push({ relative, digest: content === null ? null : createHash('sha256').update(content).digest('hex') });
+        sources.push({ relative, kind: sourceKind(relative), digest: content === null ? null : createHash('sha256').update(content).digest('hex') });
         if (content !== null && ['README.md', 'PORTFOLIO_GUIDE.md', architecture].includes(relative)) {
           links.push({ label: relative === architecture ? 'Arquitectura interactiva' : relative, url: pathToFileURL(path.join(root, relative)).href });
         }
@@ -93,15 +99,18 @@ export async function collect({ parent, roots, approved, editorial, previous, no
     if (old && Boolean(root) !== old.available) changes.push('Disponibilidad del directorio');
     const history = old?.history ?? [];
     const needsReview = !root || !git.commit || git.commit !== content.baseline ||
-      (content.reviewedDigest ? content.reviewedDigest !== sourceDigest(sources) : Boolean(old?.needsReview || changes.some(change => change.endsWith('.md') || change.endsWith('.html') || extra.includes(change))));
+      (content.reviewedDigest ? content.reviewedDigest !== sourceDigest(sources) : Boolean(old?.needsReview ||
+        changes.some(change => sources.some(source => source.relative === change && source.kind !== 'temporal'))));
     projects.push({ ...content, id, available: Boolean(root), git, sources, links, needsReview,
       history: !old || changes.length ? [...history, { date: now, commit: git.commit, cached: git.cached, changes }] : history });
   }
-  return { schema: 1, version: '0.1.0', mode: 'local', updated: now, projects };
+  return { schema: 1, version: '0.2.0', mode: 'local', updated: now, projects };
 }
 
 export function sourceDigest(sources) {
-  return createHash('sha256').update(JSON.stringify(sources)).digest('hex');
+  const relevant = sources.filter(source => sourceKind(source.relative) !== 'temporal')
+    .map(({ relative, digest }) => ({ relative, digest }));
+  return createHash('sha256').update(JSON.stringify(relevant)).digest('hex');
 }
 
 export function browserData(catalog) {

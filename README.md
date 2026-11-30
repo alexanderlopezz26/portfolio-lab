@@ -1,6 +1,12 @@
-# PortfolioLab 0.1.0
+# PortfolioLab 0.2.0
 
 Catálogo local de ingeniería con navegación, búsqueda, fichas de estudio y acceso a los atlas existentes. Abre `index.html` para usar la demo sintética. La edición local se abre desde `local/index.html`. Ambas funcionan desde el sistema de archivos.
+
+## Estudiar y practicar
+
+Abre **Academia y laboratorio**. Elige un tema y una ruta, resuelve la pregunta, abre pistas si las necesitas y justifica tu respuesta con la rúbrica. En la ruta de optimización, predice un impacto y cambia la capacidad o los casos antes de comparar las estrategias. El modelo didáctico usa una única ventana, hasta ocho casos y plazos enteros. Compara selección exhaustiva y voraz; la planificación de la aplicación de referencia puede incluir ventanas y restricciones adicionales.
+
+**Progreso y notas** distingue lectura declarada, ejercicios comprobados, intentos incorrectos y confianza. **Continuar pendiente** prioriza una lección abierta con trabajo pendiente. Exporta el progreso a JSON antes de cambiar de navegador, copiar la página o borrar datos. El respaldo usa el esquema 1 con registros por ID estable. Importarlo reemplaza todo el progreso, tras validarlo. Exporta primero el progreso actual si quieres conservar ambas copias. Las ediciones local y sintética usan claves independientes y la persistencia de `file://` depende del navegador. Guarda los respaldos de forma privada.
 
 ## Actualización
 
@@ -14,6 +20,8 @@ node --test
 La primera orden requiere `local/config.json`, `local/approved.json` y `local/editorial.json`. En la instalación de trabajo ya existen. La configuración contiene un objeto `roots` con una ruta explícita por identificador. La lista privada `approved.json` fija la carpeta, la arquitectura y las fuentes adicionales aprobadas por cada identificador. El recolector exige coincidencia con esa lista y directorios hermanos directos de PortfolioLab. El ejemplo distribuible ilustra el formato con un valor ficticio, y la demo funciona sin configuración.
 
 Para repetir el ensayo offline con un navegador Chromium ya instalado, ejecuta `node scripts/smoke-browser.mjs "<ruta absoluta al ejecutable>"`. El ensayo usa únicamente la demo sintética y un perfil temporal.
+
+El catálogo clasifica huellas de documentación permanente, manifiestos, evidencia y coordinación temporal. Un HEAD nuevo registra un cambio de revisión; por sí solo no demuestra que haya cambiado el código de una lección. Las fichas privadas pueden asociar cada lección a una revisión y a huellas concretas mediante `education[lessonId]` con `revision`, `digests` y `code`. Usa `code: true` cuando la lección dependa de ese código. La retirada de un handoff se registra en el historial sin invalidar por sí sola la ficha o las lecciones.
 
 La ficha editorial guarda información redactada y una revisión base. La actualización obtiene disponibilidad, referencias Git locales, enlaces a documentos aprobados y huellas de las fuentes. Una huella o HEAD diferentes señalan contenido que requiere revisión humana. Después de revisar, actualiza la ficha, registra el HEAD revisado en `baseline` y la huella opcional `reviewedDigest` calculada por `sourceDigest(project.sources)` a partir del catálogo, y refresca otra vez. Los datos de las fichas pueden conservar su revisión histórica mientras el proyecto sigue evolucionando.
 

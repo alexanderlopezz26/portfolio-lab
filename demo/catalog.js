@@ -1,5 +1,5 @@
 globalThis.PORTFOLIO_CATALOG = {
-  schema: 1, version: '0.1.0', mode: 'demo',
+  schema: 1, version: '0.2.0', mode: 'demo',
   projects: [{
     id: 'ejemplo', name: 'Estación didáctica', version: '0.2.0 (ficticia)',
     description: 'Una estación virtual procesa señales y muestra su estado.',

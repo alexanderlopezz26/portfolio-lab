@@ -83,3 +83,17 @@ test('detecta referencias y fuentes que cambian, mantiene historial y revisión 
 test('serializa texto sin introducir etiquetas ejecutables', () => {
   assert.doesNotMatch(browserData({ text: '</script><script>alert(1)</script>' }), /</);
 });
+
+test('retirar un handoff temporal conserva su evento sin invalidar fuentes permanentes', async t => {
+  const { root, options } = await fixture(t);
+  await mkdir(path.join(root, 'docs'));
+  const handoff = path.join(root, 'docs', 'REVIEW_HANDOFF.md');
+  await writeFile(handoff, 'Coordinación temporal');
+  const before = await collect(options);
+  assert.equal(before.projects[0].sources.find(item => item.relative === 'docs/REVIEW_HANDOFF.md').kind, 'temporal');
+  await rm(handoff);
+  const after = await collect({ ...options, previous: before });
+  assert.equal(after.projects[0].needsReview, false);
+  assert.deepEqual(after.projects[0].history.at(-1).changes, ['docs/REVIEW_HANDOFF.md']);
+  assert.equal(sourceDigest(before.projects[0].sources), sourceDigest(after.projects[0].sources));
+});

@@ -11,12 +11,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const staging = await mkdtemp(path.join(tmpdir(), 'portfolio-browser-'));
 try {
   await mkdir(path.join(staging, 'demo'));
-  for (const file of ['app.js', 'styles.css', 'demo/catalog.js']) {
+  for (const file of ['app.js', 'styles.css', 'demo/catalog.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js', 'PORTFOLIO_GUIDE.md']) {
     await copyFile(path.join(root, file), path.join(staging, file));
   }
   const template = await readFile(path.join(root, 'index.html'), 'utf8');
   await writeFile(path.join(staging, 'index.html'), template.replace('</head>', '<script defer src="check.js"></script></head>'));
   await writeFile(path.join(staging, 'check.js'), [
+    "(async () => {",
     "const search = document.querySelector('#search');",
     "const filter = document.querySelector('#filter');",
     "const title = () => document.querySelector('#project-title')?.textContent;",
@@ -32,18 +33,51 @@ try {
     "const button = document.querySelector('#projects button'); button.focus(); button.click();",
     "check(document.activeElement === button && button.getAttribute('aria-pressed') === 'true');",
     "check(document.querySelector('nav a[href=\"#estudio\"]') && document.querySelector('#estudio'));",
+    "const click = label => [...document.querySelectorAll('#academy button')].find(button => button.textContent === label).click();",
+    "const feedback = () => document.querySelector('#academy-feedback').textContent;",
+    "const state = () => document.querySelector('#academy-progress').textContent;",
+    "if (location.hash === '#reopened') {",
+    "  check(state().includes('1 ejercicios comprobados') && state().includes('1/3 lecturas completadas'));",
+    "  check(document.querySelector('#lesson textarea[maxlength=\"4000\"]').value === 'Nota sintética');",
+    "  document.body.dataset.smoke = 'ok'; return;",
+    "}",
+    "change(document.querySelector('#academy-route'), 'vision', 'change'); check(document.querySelector('#lesson h3').textContent.includes('umbral'));",
+    "change(document.querySelector('#academy-route'), 'decisiones', 'change');",
+    "document.querySelector('input[name=academy-answer][value=\"0\"]').click(); click('Comprobar respuesta'); check(feedback().includes('Aún no'));",
+    "click('Mostrar siguiente pista'); check(document.querySelector('#lesson ol li').textContent.includes('factibilidad'));",
+    "document.querySelector('input[name=academy-answer][value=\"1\"]').click(); click('Comprobar respuesta'); check(feedback().includes('Correcto'));",
+    "check(document.querySelector('#lesson a').href.endsWith('PORTFOLIO_GUIDE.md'));",
+    "document.querySelector('#lesson details').open = true; check(document.querySelector('#lesson details p').textContent.includes('logran 12'));",
+    "click('Comparar selección óptima y voraz'); check(document.querySelector('#lab-result').textContent === '');",
+    "document.querySelector('#lab-prediction').value = '12'; click('Comparar selección óptima y voraz');",
+    "check(document.querySelector('#lab-result').textContent.includes('Impacto 12') && document.querySelector('#lab-result').textContent.includes('Impacto 9'));",
+    "document.querySelector('#lesson input[type=checkbox]').checked = true;",
+    "document.querySelector('#lesson textarea[maxlength=\"4000\"]').value = 'Nota sintética'; click('Guardar progreso de la lección');",
+    "let exported; URL.createObjectURL = blob => { exported = blob; return 'blob:synthetic'; }; URL.revokeObjectURL = () => {};",
+    "const anchorClick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (!this.download) anchorClick.call(this); };",
+    "click('Exportar progreso JSON'); check(exported instanceof Blob); const original = await exported.text();",
+    "const restore = async text => {",
+    "  const transfer = new DataTransfer(); transfer.items.add(new File([text], 'fixture.json', {type:'application/json'}));",
+    "  document.querySelector('#academy input[type=file]').files = transfer.files;",
+    "  click('Reemplazar progreso por el respaldo');",
+    "  await new Promise(resolve => { const observer = new MutationObserver(() => { observer.disconnect(); resolve(); }); observer.observe(document.querySelector('#academy-status'),{childList:true}); });",
+    "};",
+    "await restore('{'); check(state().includes('1 ejercicios comprobados'));",
+    "await restore('{\"schema\":1,\"lessons\":{}}'); check(state().includes('0 ejercicios comprobados'));",
+    "await restore(original); check(state().includes('1 ejercicios comprobados'));",
     "check(performance.getEntriesByType('resource').every(entry => entry.name.startsWith('file:')));",
-    "document.body.dataset.smoke = 'ok';"
+    "location.hash = '#reopened'; location.reload();",
+    "})().catch(error => { document.body.dataset.smoke = error.message; });"
   ].join('\n'));
   const result = spawnSync(browser, [
     '--headless', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run',
     '--no-default-browser-check', '--host-resolver-rules=MAP * ~NOTFOUND',
-    '--user-data-dir=' + path.join(staging, 'profile'), '--dump-dom',
+    '--user-data-dir=' + path.join(staging, 'profile'), '--virtual-time-budget=7000', '--dump-dom',
     pathToFileURL(path.join(staging, 'index.html')).href
   ], { encoding: 'utf8', timeout: 25000 });
   assert.ok(!result.error && result.status === 0 && result.stdout.includes('data-smoke="ok"'),
-    'El navegador no confirmó búsqueda, filtro, foco y navegación en file://');
-  console.log('Demo sintética: file://, búsqueda, filtro, foco, navegación y recursos locales verificados.');
+    'El navegador no confirmó el recorrido de academia en file://: ' + (result.stdout?.match(/data-smoke="([^"]+)"/)?.[1] ?? 'sin marcador'));
+  console.log('Demo sintética: catálogo, academia, laboratorio, exportación, importación y reapertura verificadas.');
 } finally {
   await rm(staging, { recursive: true, force: true, maxRetries: 3 });
 }

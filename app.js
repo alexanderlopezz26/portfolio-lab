@@ -62,6 +62,11 @@ function show(project) {
     add(facts, 'dd', value || 'Desconocido');
   }
   for (const item of project.links) link(detail, item.label, item.url);
+  if (globalThis.PortfolioLessons?.routes.some(route => route.id === project.id)) {
+    link(detail, 'Estudiar este proyecto', '#academy').addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('portfolio-study', { detail: project.id }));
+    });
+  }
   if (project.remote && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(project.remote)) {
     link(detail, 'Repositorio · requiere conexión', project.remote);
   }
@@ -73,7 +78,7 @@ function show(project) {
   commands(maintenance, 'Pruebas', project.tests);
   const evidence = block(detail, 'Fuentes e historial local', 'Revisión de la ficha: ' + (project.baseline || 'sin referencia'));
   const sources = add(evidence, 'ul');
-  for (const source of project.sources) add(sources, 'li', source.relative + (source.digest ? ' · SHA-256 ' + source.digest : ' · ausente'));
+  for (const source of project.sources) add(sources, 'li', source.relative + (source.kind ? ' · ' + source.kind : '') + (source.digest ? ' · SHA-256 ' + source.digest : ' · ausente'));
   const timeline = add(evidence, 'ol');
   for (const snapshot of project.history.toReversed()) {
     add(timeline, 'li', snapshot.date + ' · ' + (snapshot.commit || 'HEAD desconocido') + ' · ' + (snapshot.changes.join(', ') || 'Lectura inicial'));
