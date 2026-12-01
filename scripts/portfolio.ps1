@@ -272,7 +272,15 @@ function Start-InventoryOps {
     $versionText = (& $nodeExe --version).Trim()
     if (
         $LASTEXITCODE -ne 0 -or
-        $versionText -notmatch '^v24\.\d+\.\d+
+        $versionText -notmatch '^v24\.\d+\.\d+$' -or
+        [version]($versionText.TrimStart('v')) -lt [version]'24.22.3'
+    ) {
+        throw "InventoryOps requiere Node.js 24.22.3+ en 24.x; detectado $versionText."
+    }
+
+    $port = [int]$script:Cfg.Ports.inventoryops
+    $env:INVENTORY_PORT = [string]$port
+    Start-WebProcess 'InventoryOps' $root $nodeExe @('--disable-warning=ExperimentalWarning','app.mjs') $port "http://127.0.0.1:$port"
 }
 
 function Get-AutoPython {
