@@ -78,7 +78,7 @@ Si necesitas conservar otra versión global de Node.js, puedes usar un binario Z
 ```json
 {
   "runtimePaths": {
-    "node": ".runtimes/node-v24.23.0-win-x64/node.exe"
+    "node": "../.runtimes/node-v24.23.0-win-x64/node.exe"
   }
 }
 ```
