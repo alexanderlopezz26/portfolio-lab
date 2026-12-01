@@ -110,7 +110,7 @@ function Start-AutoPack {
     $root=Get-Root autopack;if(-not $root){throw 'No se encontró AutoPack v1 junto a PortfolioLab.'}
     $py=Get-AutoPython;$port=[int]$script:Cfg.Ports.autopack;$runArgs=@();$runArgs+=$py.prefix
     $runArgs+=@('servidor_hmi.py','--puerto',[string]$port,'--vista','diagnostics','--registros','.autopack-local/portfolio-launcher')
-    Start-WebProcess 'AutoPack Diagnostics' $root $py.exe $args $port "http://127.0.0.1:$port/?vista=diagnostics"
+    Start-WebProcess 'AutoPack Diagnostics' $root $py.exe $runArgs $port "http://127.0.0.1:$port/?vista=diagnostics"
 }
 
 function Start-DocOps {
