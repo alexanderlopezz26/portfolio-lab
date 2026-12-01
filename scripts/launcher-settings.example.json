@@ -1,0 +1,23 @@
+{
+  "projectRoots": {
+    "autopack": "AutoPack v1",
+    "decisionops": "Decisionops",
+    "docops": "Docops-qa",
+    "inventoryops": "InventoryOps",
+    "visionline": "Visionline-edge-qa",
+    "develop-anything": "DevelopAnithing"
+  },
+  "ports": {
+    "inventoryops": 4310,
+    "autopack": 8876,
+    "decisionops": 8001,
+    "docops": 8002,
+    "visionline": 8003
+  },
+  "database": {
+    "postgresBin": "C:\\Program Files\\PostgreSQL\\18\\bin",
+    "decisionOpsPort": 5432,
+    "docOpsPort": 56438,
+    "visionLinePort": 56387
+  }
+}

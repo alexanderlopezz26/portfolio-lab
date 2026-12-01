@@ -1,5 +1,9 @@
 # PortfolioLab 0.2.0
 
+## Iniciar el portafolio completo en Windows
+
+Haz doble clic en [ABRIR-PORTAFOLIO.cmd](ABRIR-PORTAFOLIO.cmd) para abrir el menú, o en [INICIAR-TODO.cmd](INICIAR-TODO.cmd) para abrir PortfolioLab y lanzar las cinco aplicaciones en ventanas separadas. El lanzador detecta los repositorios hermanos, comprueba runtimes y puertos y no instala dependencias. Requiere PowerShell 7. Consulta la [guía del lanzador](docs/launching-projects.md) para configurar rutas, bases locales y bloqueos.
+
 Catálogo local de ingeniería con navegación, búsqueda, fichas de estudio y acceso a los atlas existentes. Abre `index.html` para usar la demo sintética. La edición local se abre desde `local/index.html`. Ambas funcionan desde el sistema de archivos.
 
 ## Estudiar y practicar
