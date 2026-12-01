@@ -195,11 +195,11 @@ function Start-DecisionOps {
 
 function Invoke-Project([string]$id) {
     switch($id){
-        inventoryops{Start-InventoryOps}
-        autopack{Start-AutoPack}
-        docops{Start-DocOps}
-        visionline{Start-VisionLine}
-        decisionops{Start-DecisionOps}
+        'inventoryops'{Start-InventoryOps}
+        'autopack'{Start-AutoPack}
+        'docops'{Start-DocOps}
+        'visionline'{Start-VisionLine}
+        'decisionops'{Start-DecisionOps}
         default{throw "Proyecto desconocido: $id"}
     }
 }
@@ -225,7 +225,7 @@ function Show-Status {
     foreach($id in @('portfolio-lab','inventoryops','autopack','docops','visionline','decisionops','develop-anything')){
         $p=Get-Root $id;if($p){Write-Host "[ENCONTRADO] $id  $p" -ForegroundColor Green}else{Write-Host "[FALTA] $id" -ForegroundColor Yellow}
     }
-    $node=Get-Command node.exe -ErrorAction SilentlyContinue;if($node){Write-Host "Node: $((& $node.Source --version).Trim())"}else{Write-Host 'Node: no encontrado'}
+    $node=Get-Command node.exe -ErrorAction SilentlyContinue;if($node){$nodeVersion=& $node.Source --version;Write-Host "Node: $nodeVersion"}else{Write-Host 'Node: no encontrado'}
     $py=Get-Command py.exe -ErrorAction SilentlyContinue;if($py){$v=& $py.Source -3.15 --version 2>$null;if($LASTEXITCODE -eq 0){Write-Host "Python: $v"}else{Write-Host 'Python 3.15: no encontrado'}}else{Write-Host 'py.exe: no encontrado'}
     $pg=[string]$script:Cfg.Db.PostgresBin;if(Test-Path (Join-Path $pg 'pg_ctl.exe')){Write-Host "PostgreSQL tools: $pg"}else{Write-Host "PostgreSQL tools: no encontrados en $pg" -ForegroundColor Yellow}
     Write-Host "PowerShell: $($PSVersionTable.PSVersion)"
