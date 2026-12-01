@@ -19,5 +19,8 @@
     "decisionOpsPort": 5432,
     "docOpsPort": 56438,
     "visionLinePort": 56387
+  },
+  "runtimePaths": {
+    "node": ".runtimes/node-v24.23.0-win-x64/node.exe"
   }
 }
