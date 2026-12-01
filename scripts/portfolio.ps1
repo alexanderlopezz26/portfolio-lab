@@ -63,9 +63,9 @@ function Wait-Port([int]$port) {
 }
 function Confirm-Local([string]$message) { return ((Read-Host "$message (s/N)") -match '^(s|si|sí|y|yes)$') }
 
-function Invoke-Python([string]$root,[string]$python,[string[]]$args) {
+function Invoke-Python([string]$root,[string]$python,[string[]]$Arguments) {
     Push-Location $root
-    try { & $python @args; if($LASTEXITCODE -ne 0){throw "Falló: $($args -join ' ')"} }
+    try { & $python @Arguments; if($LASTEXITCODE -ne 0){throw "Falló: $($Arguments -join ' ')"} }
     finally { Pop-Location }
 }
 function Get-UserCount([string]$root,[string]$python,[string]$expression) {
@@ -78,10 +78,10 @@ function Get-UserCount([string]$root,[string]$python,[string]$expression) {
         return [int]$count
     } finally { Pop-Location }
 }
-function Start-WebProcess([string]$name,[string]$root,[string]$exe,[string[]]$args,[int]$port,[string]$url) {
+function Start-WebProcess([string]$name,[string]$root,[string]$exe,[string[]]$Arguments,[int]$port,[string]$url) {
     if(Test-Port $port){throw "El puerto $port ya está ocupado. Cierra ese servicio o cambia el puerto en local/launcher-settings.json."}
     Write-Host "Iniciando $name en $url" -ForegroundColor Cyan
-    $p=Start-Process -FilePath $exe -ArgumentList $args -WorkingDirectory $root -NoNewWindow -PassThru
+    $p=Start-Process -FilePath $exe -ArgumentList $Arguments -WorkingDirectory $root -NoNewWindow -PassThru
     try {
         if(Wait-Port $port){try{Start-Process -FilePath $url}catch{Write-Warning "Abre manualmente $url"}}
         else{$p.Refresh();if($p.HasExited){throw "$name terminó antes de abrir el puerto (código $($p.ExitCode))."};Write-Warning "El puerto $port no respondió en 30 s; revisa esta terminal."}
@@ -108,8 +108,8 @@ function Get-AutoPython {
 }
 function Start-AutoPack {
     $root=Get-Root autopack;if(-not $root){throw 'No se encontró AutoPack v1 junto a PortfolioLab.'}
-    $py=Get-AutoPython;$port=[int]$script:Cfg.Ports.autopack;$args=@();$args+=$py.prefix
-    $args+=@('servidor_hmi.py','--puerto',[string]$port,'--vista','diagnostics','--registros','.autopack-local/portfolio-launcher')
+    $py=Get-AutoPython;$port=[int]$script:Cfg.Ports.autopack;$runArgs=@();$runArgs+=$py.prefix
+    $runArgs+=@('servidor_hmi.py','--puerto',[string]$port,'--vista','diagnostics','--registros','.autopack-local/portfolio-launcher')
     Start-WebProcess 'AutoPack Diagnostics' $root $py.exe $args $port "http://127.0.0.1:$port/?vista=diagnostics"
 }
 
