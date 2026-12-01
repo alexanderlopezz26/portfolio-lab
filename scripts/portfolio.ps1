@@ -12,8 +12,8 @@ if ($PSVersionTable.PSVersion.Major -lt 7) {
     exit 1
 }
 
-$script:Home = Split-Path -Parent $PSScriptRoot
-$script:Parent = Split-Path -Parent $script:Home
+$script:PortfolioRoot = Split-Path -Parent $PSScriptRoot
+$script:Parent = Split-Path -Parent $script:PortfolioRoot
 $script:Cfg = @{
     Roots = @{}
     Ports = @{
@@ -31,7 +31,7 @@ $script:Cfg = @{
     }
 }
 
-$cfgPath = Join-Path $script:Home 'local/launcher-settings.json'
+$cfgPath = Join-Path $script:PortfolioRoot 'local/launcher-settings.json'
 if (Test-Path -LiteralPath $cfgPath) {
     $custom = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json
 
@@ -78,7 +78,7 @@ $script:Markers = @{
 
 function Get-Root([string]$id) {
     if ($id -eq 'portfolio-lab') {
-        return $script:Home
+        return $script:PortfolioRoot
     }
 
     $marker = $script:Markers[$id]
@@ -550,12 +550,12 @@ function Start-ProjectWindow([string]$id) {
     $shell = Join-Path $PSHOME 'pwsh.exe'
     $file = (Resolve-Path -LiteralPath $PSCommandPath).Path
     $arguments = '-NoProfile -ExecutionPolicy Bypass -NoExit -File "' + $file + '" -RunProject ' + $id
-    Start-Process -FilePath $shell -ArgumentList $arguments -WorkingDirectory $script:Home
+    Start-Process -FilePath $shell -ArgumentList $arguments -WorkingDirectory $script:PortfolioRoot
 }
 
 function Open-PortfolioLab {
-    $local = Join-Path $script:Home 'local/index.html'
-    $demo = Join-Path $script:Home 'index.html'
+    $local = Join-Path $script:PortfolioRoot 'local/index.html'
+    $demo = Join-Path $script:PortfolioRoot 'index.html'
     if (Test-Path $local) {
         $target = $local
     }
