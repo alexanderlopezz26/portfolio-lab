@@ -73,6 +73,18 @@ Copia scripts/launcher-settings.example.json como local/launcher-settings.json y
 
 Las rutas en projectRoots son relativas a la carpeta padre de PortfolioLab o absolutas. Los valores predeterminados ya detectan los nombres de carpeta indicados al inicio.
 
+Si necesitas conservar otra versión global de Node.js, puedes usar un binario ZIP portable solo para InventoryOps. Define `runtimePaths.node` en el archivo local y excluido de Git `local/launcher-settings.json`. La ruta puede ser absoluta o relativa a PortfolioLab; por ejemplo:
+
+```json
+{
+  "runtimePaths": {
+    "node": ".runtimes/node-v24.23.0-win-x64/node.exe"
+  }
+}
+```
+
+El lanzador valida que ese ejecutable sea Node.js 24.22.3 o posterior dentro de la rama 24. Si no defines esta opción, utiliza el `node.exe` disponible en PATH. Esto no cambia PATH ni reemplaza otras instalaciones.
+
 Los puertos de aplicación son independientes para evitar que DecisionOps, DocOps y VisionLine compitan por el 8000. Los puertos PostgreSQL también están separados: DecisionOps 5432, DocOps 56438 y VisionLine 56387. Cambia los puertos solo si el servicio correspondiente usa los mismos valores.
 
 ## Detener servicios
