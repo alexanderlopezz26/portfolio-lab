@@ -123,7 +123,164 @@ function Start-DocOps {
     & $dbScript -PostgresBin $pgbin -Port ([int]$script:Cfg.Db.docOpsPort)
     if(-not $?){throw 'No se pudo iniciar PostgreSQL de DocOps.'}
     $localEnv=Join-Path $root '.runtime/local-env.ps1';if(-not(Test-Path $localEnv)){throw 'No se creó el entorno local de DocOps.'}
-    . $localEnv
+    $allowedEnv=@('DOCOPS_DB_PORT','DOCOPS_DB_NAME','DOCOPS_DB_USER','DOCOPS_DB_PASSWORD','DOCOPS_SECRET_KEY','DOCOPS_DEBUG')
+    foreach($line in Get-Content -LiteralPath $localEnv){
+        if([string]::IsNullOrWhiteSpace($line)){continue}
+        if($line -notmatch '^\$env:([A-Z0-9_]+)\s*=\s*''([^'']*)''\s*
+    $tess=Join-Path $root '.runtime/msys64/ucrt64/bin/tesseract.exe'
+    if(Test-Path $tess){$env:DOCOPS_TESSERACT=$tess}
+    elseif(-not $env:DOCOPS_TESSERACT){$cmd=Get-Command tesseract.exe -ErrorAction SilentlyContinue;if($cmd){$env:DOCOPS_TESSERACT=$cmd.Source}else{Write-Warning 'Tesseract no está disponible; el OCR de escaneos no funcionará hasta configurarlo.'}}
+    Invoke-Python $root $python @('manage.py','migrate','--noinput')
+    $users=Get-UserCount $root $python "from django.contrib.auth import get_user_model; print(get_user_model().objects.count())"
+    if($users -eq 0){if(Confirm-Local "No hay operadores. ¿Crear el operador local 'demo'?"){Invoke-Python $root $python @('manage.py','create_operator','demo')}else{Write-Warning 'Crea después un operador con manage.py create_operator demo.'}}
+    $env:DOCOPS_DEBUG='1';$port=[int]$script:Cfg.Ports.docops
+    Start-WebProcess 'DocOps QA' $root $python @('manage.py','runserver','--noreload',"127.0.0.1:$port") $port "http://127.0.0.1:$port"
+}
+
+function Start-VisionLine {
+    $root=Get-Root visionline;if(-not $root){throw 'No se encontró VisionLine junto a PortfolioLab.'}
+    $python=Join-Path $root '.venv/Scripts/python.exe';if(-not(Test-Path $python -PathType Leaf)){throw 'VisionLine no tiene .venv. Sigue su README; el lanzador no instala dependencias.'}
+    $pgbin=[string]$script:Cfg.Db.PostgresBin;$pgctl=Join-Path $pgbin 'pg_ctl.exe';$dbScript=Join-Path $root 'scripts/local-db.ps1'
+    if(-not(Test-Path $pgctl) -or -not(Test-Path $dbScript)){throw "No se encontraron PostgreSQL 18 y el script local. Ruta esperada: $pgbin"}
+    $cluster=Join-Path $root '.pgdata';$dotenv=Join-Path $root '.env';$hasCluster=Test-Path (Join-Path $cluster 'PG_VERSION');$hasEnv=Test-Path $dotenv
+    if(-not $hasCluster -and -not $hasEnv){
+        if(-not(Confirm-Local 'VisionLine inicializará su PostgreSQL local y generará credenciales privadas. ¿Continuar?')){throw 'Se canceló la inicialización de VisionLine.'}
+        & $dbScript -Action Initialize -Bin $pgbin -Port ([int]$script:Cfg.Db.visionLinePort);if(-not $?){throw 'Falló la inicialización de VisionLine.'}
+    }elseif($hasCluster -and $hasEnv){
+        & $pgctl status -D $cluster *> $null
+        if($LASTEXITCODE -ne 0){& $dbScript -Action Start -Bin $pgbin -Port ([int]$script:Cfg.Db.visionLinePort);if(-not $?){throw 'Falló el arranque de PostgreSQL de VisionLine.'}}
+        else{Write-Host 'PostgreSQL de VisionLine ya está activo.'}
+    }else{throw 'La configuración de VisionLine está incompleta (.pgdata y .env deben existir juntos). No se modificó.'}
+    Invoke-Python $root $python @('manage.py','migrate','--noinput')
+    $demo=Join-Path $root 'data/demo';$model=Join-Path $root 'artifacts/demo.json'
+    if(-not(Test-Path $model)){
+        if(Test-Path $demo){throw 'Existe data/demo pero falta artifacts/demo.json. No sobrescribiré datos; revisa el README y termina el freeze manualmente.'}
+        Invoke-Python $root $python @('-m','visionline.dataset','demo','data/demo')
+        New-Item -ItemType Directory -Force -Path (Join-Path $root 'artifacts') | Out-Null
+        Invoke-Python $root $python @('-m','visionline.dataset','freeze','data/demo','artifacts/demo.json','--kind','synthetic')
+    }
+    $port=[int]$script:Cfg.Ports.visionline
+    Start-WebProcess VisionLine $root $python @('manage.py','runserver','--insecure','--noreload',"127.0.0.1:$port") $port "http://127.0.0.1:$port"
+}
+
+function Start-DecisionOps {
+    $root=Get-Root decisionops;if(-not $root){throw 'No se encontró DecisionOps junto a PortfolioLab.'}
+    $python=Join-Path $root '.venv/Scripts/python.exe';if(-not(Test-Path $python -PathType Leaf)){throw 'DecisionOps no tiene .venv. Sigue su README; el lanzador no instala dependencias.'}
+    $hadPassword= -not [string]::IsNullOrEmpty($env:PGPASSWORD);$hadKey= -not [string]::IsNullOrEmpty($env:DJANGO_SECRET_KEY)
+    try {
+        $env:PGHOST='127.0.0.1';$env:PGPORT=[string]$script:Cfg.Db.decisionOpsPort;$env:PGDATABASE='decisionops';$env:PGUSER='decisionops'
+        if(-not $hadPassword){
+            $secure=Read-Host 'Contraseña del rol local PostgreSQL decisionops (entrada oculta)' -AsSecureString
+            if($secure.Length -eq 0){throw 'Se requiere la contraseña local de PostgreSQL.'}
+            $ptr=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+            try{$env:PGPASSWORD=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)}
+            finally{[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr);$secure.Dispose()}
+        }
+        if(-not $hadKey){
+            $bytes=New-Object byte[] 48;$rng=[Security.Cryptography.RandomNumberGenerator]::Create()
+            try{$rng.GetBytes($bytes)}finally{$rng.Dispose()}
+            $env:DJANGO_SECRET_KEY=[Convert]::ToBase64String($bytes)
+            Write-Host 'Se generó una clave Django temporal para este proceso.'
+        }
+        $env:DJANGO_DEBUG='1'
+        Write-Host 'DecisionOps exige PostgreSQL 18.7 o posterior en la serie 18.'
+        Invoke-Python $root $python @('manage.py','check_local_database')
+        Invoke-Python $root $python @('manage.py','migrate','--noinput')
+        $admins=Get-UserCount $root $python "from django.contrib.auth import get_user_model; print(get_user_model().objects.filter(is_superuser=True).count())"
+        if($admins -eq 0){if(Confirm-Local 'No existe superusuario. ¿Ejecutar createsuperuser?'){Invoke-Python $root $python @('manage.py','createsuperuser')}else{Write-Warning 'Crea después un administrador con manage.py createsuperuser.'}}
+        $port=[int]$script:Cfg.Ports.decisionops
+        Start-WebProcess DecisionOps $root $python @('manage.py','runserver','--noreload',"127.0.0.1:$port") $port "http://127.0.0.1:$port"
+    } finally {
+        if(-not $hadPassword){Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue}
+        if(-not $hadKey){Remove-Item Env:DJANGO_SECRET_KEY -ErrorAction SilentlyContinue}
+    }
+}
+
+function Invoke-Project([string]$id) {
+    switch($id){
+        'inventoryops'{Start-InventoryOps}
+        'autopack'{Start-AutoPack}
+        'docops'{Start-DocOps}
+        'visionline'{Start-VisionLine}
+        'decisionops'{Start-DecisionOps}
+        default{throw "Proyecto desconocido: $id"}
+    }
+}
+function Start-ProjectWindow([string]$id) {
+    if(-not(Get-Root $id)){Write-Warning "$id no se encontró. Revisa nombres de carpetas o local/launcher-settings.json.";return}
+    $shell=Join-Path $PSHOME 'pwsh.exe';$file=(Resolve-Path -LiteralPath $PSCommandPath).Path
+    $line='-NoProfile -ExecutionPolicy Bypass -NoExit -File "'+$file+'" -RunProject '+$id
+    Start-Process -FilePath $shell -ArgumentList $line -WorkingDirectory $script:Home
+}
+function Open-PortfolioLab {
+    $local=Join-Path $script:Home 'local/index.html';$demo=Join-Path $script:Home 'index.html'
+    $target=if(Test-Path $local){$local}else{$demo}
+    if(-not(Test-Path $target)){throw 'No se encontró index.html de PortfolioLab.'}
+    Start-Process -FilePath $target
+}
+function Open-DevelopAnything {
+    $root=Get-Root 'develop-anything';if(-not $root){throw 'No se encontró DevelopAnything.'}
+    Start-Process -FilePath 'explorer.exe' -ArgumentList $root
+    Write-Host 'DevelopAnything es una skill de Codex, no un servidor de aplicación.'
+}
+function Show-Status {
+    Write-Host 'PortfolioLab Launcher — detección local' -ForegroundColor Cyan
+    foreach($id in @('portfolio-lab','inventoryops','autopack','docops','visionline','decisionops','develop-anything')){
+        $p=Get-Root $id;if($p){Write-Host "[ENCONTRADO] $id  $p" -ForegroundColor Green}else{Write-Host "[FALTA] $id" -ForegroundColor Yellow}
+    }
+    $node=Get-Command node.exe -ErrorAction SilentlyContinue;if($node){$nodeVersion=& $node.Source --version;Write-Host "Node: $nodeVersion"}else{Write-Host 'Node: no encontrado'}
+    $py=Get-Command py.exe -ErrorAction SilentlyContinue;if($py){$v=& $py.Source -3.15 --version 2>$null;if($LASTEXITCODE -eq 0){Write-Host "Python: $v"}else{Write-Host 'Python 3.15: no encontrado'}}else{Write-Host 'py.exe: no encontrado'}
+    $pg=[string]$script:Cfg.Db.PostgresBin;if(Test-Path (Join-Path $pg 'pg_ctl.exe')){Write-Host "PostgreSQL tools: $pg"}else{Write-Host "PostgreSQL tools: no encontrados en $pg" -ForegroundColor Yellow}
+    Write-Host "PowerShell: $($PSVersionTable.PSVersion)"
+    Write-Host 'Esta comprobación no instala ni inicia servicios.'
+}
+function Start-All {
+    Open-PortfolioLab
+    foreach($id in @('inventoryops','autopack','docops','visionline','decisionops')){Start-ProjectWindow $id;Start-Sleep -Milliseconds 400}
+    Write-Host 'Ventanas abiertas. Atiende las confirmaciones iniciales en cada terminal.' -ForegroundColor Green
+}
+
+if($RunProject){try{Invoke-Project $RunProject}catch{Write-Host "No se pudo iniciar $RunProject : $($_.Exception.Message)" -ForegroundColor Red;Write-Host 'No se instalaron runtimes ni se modificó configuración global.'};return}
+if($CheckOnly){Show-Status;return}
+if($StartAll){try{Start-All}catch{Write-Host $_.Exception.Message -ForegroundColor Red};return}
+
+while($true){
+    Clear-Host
+    Write-Host 'PORTFOLIOLAB — CENTRO DE EJECUCIÓN' -ForegroundColor Cyan
+    Write-Host 'Cada aplicación se inicia localmente en una terminal independiente.' -ForegroundColor DarkGray
+    Write-Host ''
+    Write-Host '1. Abrir PortfolioLab'
+    Write-Host '2. Iniciar InventoryOps'
+    Write-Host '3. Iniciar AutoPack (Diagnóstico)'
+    Write-Host '4. Iniciar DocOps QA'
+    Write-Host '5. Iniciar VisionLine'
+    Write-Host '6. Iniciar DecisionOps'
+    Write-Host '7. Iniciar todos los proyectos disponibles'
+    Write-Host '8. Abrir carpeta DevelopAnything (skill)'
+    Write-Host '9. Comprobar rutas y runtimes'
+    Write-Host '0. Salir'
+    $choice=Read-Host 'Selecciona una opción'
+    try {
+        switch($choice){
+            '1'{Open-PortfolioLab;Read-Host 'Presiona Enter para continuar'}
+            '2'{Start-ProjectWindow inventoryops}
+            '3'{Start-ProjectWindow autopack}
+            '4'{Start-ProjectWindow docops}
+            '5'{Start-ProjectWindow visionline}
+            '6'{Start-ProjectWindow decisionops}
+            '7'{Start-All;Read-Host 'Presiona Enter para volver al menú'}
+            '8'{Open-DevelopAnything;Read-Host 'Presiona Enter para continuar'}
+            '9'{Show-Status;Read-Host 'Presiona Enter para continuar'}
+            '0'{exit 0}
+            default{Write-Host 'Opción no válida.' -ForegroundColor Yellow;Start-Sleep -Seconds 1}
+        }
+    } catch {Write-Host $_.Exception.Message -ForegroundColor Red;Read-Host 'Presiona Enter para continuar'}
+}
+){throw 'El archivo de entorno local de DocOps no tiene el formato esperado; no se ejecutó.'}
+        $key=$Matches[1]
+        if($key -notin $allowedEnv){throw "Variable no permitida en el entorno local de DocOps: $key"}
+        Set-Item -Path ("Env:" + $key) -Value $Matches[2]
+    }
     $tess=Join-Path $root '.runtime/msys64/ucrt64/bin/tesseract.exe'
     if(Test-Path $tess){$env:DOCOPS_TESSERACT=$tess}
     elseif(-not $env:DOCOPS_TESSERACT){$cmd=Get-Command tesseract.exe -ErrorAction SilentlyContinue;if($cmd){$env:DOCOPS_TESSERACT=$cmd.Source}else{Write-Warning 'Tesseract no está disponible; el OCR de escaneos no funcionará hasta configurarlo.'}}
