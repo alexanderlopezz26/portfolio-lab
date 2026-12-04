@@ -283,26 +283,25 @@ function Start-InventoryOps {
     Start-WebProcess 'InventoryOps' $root $nodeExe @('--disable-warning=ExperimentalWarning','app.mjs') $port "http://127.0.0.1:$port"
 }
 
-function Get-AutoPython {
-    $py = Get-Command py.exe -ErrorAction SilentlyContinue
-    if ($py) {
-        foreach ($series in @('3.15','3.11')) {
-            $null = & $py.Source "-$series" -S -c "import sys; raise SystemExit(0 if sys.version_info.major == 3 and sys.version_info.minor in (11,15) else 1)" 2>$null
-            if ($LASTEXITCODE -eq 0) {
-                return @{ exe = $py.Source; prefix = @("-$series",'-S') }
-            }
-        }
+function Get-AutoPython([string]$root) {
+    $python = Join-Path $root '.venv-core\Scripts\python.exe'
+    if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+        throw "AutoPack no tiene .venv-core. Crea el entorno y sus dependencias siguiendo el README de AutoPack. El lanzador no instala paquetes."
     }
 
-    $python = Get-Command python.exe -ErrorAction SilentlyContinue
-    if ($python) {
-        $null = & $python.Source -S -c "import sys; raise SystemExit(0 if sys.version_info.major == 3 and sys.version_info.minor in (11,15) else 1)" 2>$null
-        if ($LASTEXITCODE -eq 0) {
-            return @{ exe = $python.Source; prefix = @('-S') }
-        }
+    $versionText = (& $python -c "import sys; print('{}.{}.{}'.format(sys.version_info.major, sys.version_info.minor, sys.version_info.micro))").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo consultar la versión de Python de .venv-core." }
+    try { $runtimeVersion = [version]$versionText } catch { throw "Versión de Python no válida en .venv-core: $versionText" }
+    if ($runtimeVersion -lt [version]'3.12' -or $runtimeVersion -ge [version]'3.16') {
+        throw "AutoPack Diagnostics requiere .venv-core con Python 3.12 a 3.15; detectado $versionText."
     }
 
-    throw 'AutoPack Diagnostics requiere Python 3.15 o 3.11. No se instaló nada.'
+    $visionProbe = & $python -c "import cv2, numpy; print('OpenCV ' + cv2.__version__)" 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "El entorno .venv-core no tiene OpenCV y NumPy disponibles. Revisa la instalación de requirements-core.txt en AutoPack. Detalle: $visionProbe"
+    }
+
+    return (Resolve-Path -LiteralPath $python).Path
 }
 
 function Start-AutoPack {
@@ -311,13 +310,11 @@ function Start-AutoPack {
         throw 'No se encontró AutoPack v1 junto a PortfolioLab.'
     }
 
-    $python = Get-AutoPython
+    $python = Get-AutoPython $root
     $port = [int]$script:Cfg.Ports.autopack
-    $arguments = @()
-    $arguments += $python.prefix
-    $arguments += @('servidor_hmi.py','--puerto',[string]$port,'--vista','diagnostics','--registros','.autopack-local/portfolio-launcher')
+    $arguments = @('servidor_hmi.py','--puerto',[string]$port,'--vista','diagnostics','--registros','.autopack-local/portfolio-launcher')
 
-    Start-WebProcess 'AutoPack Diagnostics' $root $python.exe $arguments $port "http://127.0.0.1:$port/?vista=diagnostics"
+    Start-WebProcess 'AutoPack Diagnostics' $root $python $arguments $port "http://127.0.0.1:$port/?vista=diagnostics"
 }
 
 function Start-DocOps {

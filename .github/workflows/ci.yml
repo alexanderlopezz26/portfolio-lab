@@ -80,6 +80,8 @@ jobs:
             $errors | ForEach-Object { Write-Error $_.Message }
             throw "Sintaxis PowerShell inválida."
           }
+          & scripts/test-launcher.ps1
+          if (-not $?) { throw "Falló la prueba del lanzador AutoPack." }
 
       - name: Run responsive offline browser smoke in desktop and mobile
         shell: pwsh
