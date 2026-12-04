@@ -29,6 +29,16 @@ El catálogo clasifica huellas de documentación permanente, manifiestos, eviden
 
 La ficha editorial guarda información redactada y una revisión base. La actualización obtiene disponibilidad, referencias Git locales, enlaces a documentos aprobados y huellas de las fuentes. Una huella o HEAD diferentes señalan contenido que requiere revisión humana. Después de revisar, actualiza la ficha, registra el HEAD revisado en `baseline` y la huella opcional `reviewedDigest` calculada por `sourceDigest(project.sources)` a partir del catálogo, y refresca otra vez. Los datos de las fichas pueden conservar su revisión histórica mientras el proyecto sigue evolucionando.
 
+## Calidad de producto
+
+- [Sistema de diseño y criterios UX/UI](DESIGN.md)
+- [Criterios de aceptación de interfaz y accesibilidad](docs/ui-ux-acceptance.md)
+- [Integración continua y decisión de despliegue](docs/ci-cd.md)
+
+La comprobación automatizada usa la demo sintética, pruebas Node y Edge headless a 1440×1000 y 390×844. No reemplaza las comprobaciones manuales con teclado, lector de pantalla, zoom y dispositivos reales. La publicación continua permanece deshabilitada: los datos de `local/` y los lanzadores son para uso local.
+
+Pruebas locales: `node --test`, comprobación de sintaxis con `node --check` y, con Edge ya instalado, `node scripts/smoke-browser.mjs "<ruta absoluta a msedge.exe>" desktop` o `mobile`. No se instalan dependencias desde CI.
+
 ## Migración y respaldo
 
 El índice anterior permanece en su sitio. Su copia byte a byte, `local/indice-original.html`, sirve como respaldo de contenido. Sus enlaces relativos conservan como referencia el directorio original. La migración inicial llevó los campos de cada ficha a `local/editorial.json` y mantuvo la evidencia Git histórica identificada como tal. Para respaldar datos privados, copia `local/` fuera del árbol distribuible. Para restaurar, recupera la configuración, fichas y `catalog.json` para conservar el historial y vuelve a ejecutar la actualización. Evita ejecuciones concurrentes de refresh.

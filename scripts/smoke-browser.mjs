@@ -6,7 +6,10 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const browser = process.argv[2];
+const viewport = process.argv[3] ?? 'desktop';
 if (!browser || !path.isAbsolute(browser)) throw new Error('Indica la ruta absoluta de un navegador Chromium instalado.');
+if (!['desktop', 'mobile'].includes(viewport)) throw new Error('El viewport debe ser desktop o mobile.');
+const windowSize = viewport === 'mobile' ? '390,844' : '1440,1000';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const staging = await mkdtemp(path.join(tmpdir(), 'portfolio-browser-'));
 try {
@@ -23,6 +26,12 @@ try {
     "const title = () => document.querySelector('#project-title')?.textContent;",
     "const change = (input, value, type) => { input.value = value; input.dispatchEvent(new Event(type)); };",
     "const check = condition => { if (!condition) throw new Error('Comprobación fallida'); };",
+    "check(matchMedia('(max-width: 900px)').matches === " + String(viewport === 'mobile') + ");",
+    "check(getComputedStyle(document.body).display === '" + (viewport === 'mobile' ? 'block' : 'grid') + "');",
+    "check(getComputedStyle(document.querySelector('.workspace')).display === '" + (viewport === 'mobile' ? 'block' : 'grid') + "');",
+    "check([...document.querySelectorAll('aside nav a')].every(link => link.getBoundingClientRect().height >= 44));",
+    "check([...document.querySelectorAll('#projects button')].every(item => item.getBoundingClientRect().height >= 44));",
+    "check([...document.querySelectorAll('summary')].every(item => item.getBoundingClientRect().height >= 44));",
     "check(title() === 'Estación didáctica');",
     "search.focus(); check(document.activeElement === search);",
     "change(search, 'evento', 'input'); check(title() === 'Estación didáctica');",
@@ -72,12 +81,13 @@ try {
   const result = spawnSync(browser, [
     '--headless', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run',
     '--no-default-browser-check', '--host-resolver-rules=MAP * ~NOTFOUND',
+    '--window-size=' + windowSize,
     '--user-data-dir=' + path.join(staging, 'profile'), '--virtual-time-budget=7000', '--dump-dom',
     pathToFileURL(path.join(staging, 'index.html')).href
   ], { encoding: 'utf8', timeout: 25000 });
   assert.ok(!result.error && result.status === 0 && result.stdout.includes('data-smoke="ok"'),
     'El navegador no confirmó el recorrido de academia en file://: ' + (result.stdout?.match(/data-smoke="([^"]+)"/)?.[1] ?? 'sin marcador'));
-  console.log('Demo sintética: catálogo, academia, laboratorio, exportación, importación y reapertura verificadas.');
+  console.log('Demo sintética (' + viewport + '): navegación, objetivos táctiles, catálogo, academia, laboratorio y respaldo verificados.');
 } finally {
   await rm(staging, { recursive: true, force: true, maxRetries: 3 });
 }

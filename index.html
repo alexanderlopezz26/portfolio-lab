@@ -1,23 +1,25 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Catálogo local de ingeniería, arquitectura, evidencias y academia práctica para los proyectos del portafolio.">
+<meta name="theme-color" content="#f4f7f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>PortfolioLab</title><link rel="stylesheet" href="styles.css">
+<title>PortfolioLab — Laboratorio de ingeniería</title><link rel="stylesheet" href="styles.css">
 <script defer src="demo/catalog.js"></script><script defer src="academy-content.js" data-runtime></script>
 <script defer src="app.js"></script><script defer src="academy-core.js" data-runtime></script>
 <script defer src="optimization.js" data-runtime></script><script defer src="academy.js" data-runtime></script></head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
-<aside><a class="brand" href="#main">PortfolioLab</a><p id="edition">v0.2.0</p>
+<aside aria-label="Navegación principal"><a class="brand" href="#main">PortfolioLab</a><p id="edition">v0.2.0</p>
 <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#academy">Academia y laboratorio</a><a href="#estudio">Ruta de estudio</a><a href="#mantenimiento">Mantenimiento</a><a href="docs/architecture.html" data-app="docs/architecture.html">Arquitectura de PortfolioLab</a></nav></aside>
-<main id="main"><header><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p>Consulta cada proyecto, abre su arquitectura y revisa qué evidencia respalda su estado.</p></header>
-<section id="catalogo"><h2>Catálogo</h2>
-<div class="filters"><label>Buscar proyectos y conceptos<input id="search" type="search" placeholder="Ej. PostgreSQL, eventos, OCR"></label>
+<main id="main" tabindex="-1"><header><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p>Consulta cada proyecto, abre su arquitectura y revisa qué evidencia respalda su estado.</p></header>
+<section id="catalogo" aria-labelledby="catalog-title"><h2 id="catalog-title">Catálogo de proyectos</h2>
+<div class="filters"><label>Buscar proyectos y conceptos<input id="search" type="search" autocomplete="off" placeholder="Ej. PostgreSQL, eventos, OCR" aria-controls="projects"></label>
 <label>Estado de referencias<select id="filter"><option value="">Todos</option><option>Coinciden</option><option>Distintas; distancia desconocida</option><option>Desconocida</option></select></label></div>
-<p id="status" role="status"></p>
-<div class="workspace"><div id="projects" aria-label="Proyectos"></div><article id="detail" aria-labelledby="project-title"></article></div></section>
-<section id="academy" data-guide="PORTFOLIO_GUIDE.md"><h2>Academia</h2><p>Predice un resultado, comprueba tu respuesta y explica por qué funciona.</p></section>
-<section id="estudio"><h2>Ruta de estudio</h2><ol id="route"></ol></section>
-<section id="mantenimiento"><h2>Mantenimiento y recuperación</h2><p>Abre la carpeta del proyecto en VS Code. Comprueba el intérprete del entorno virtual o la versión de Node, revisa el README y ejecuta una prueba focalizada con datos sintéticos. Verifica el estado antes de integrar cambios.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="workspace" aria-label="Exploración de proyectos"><div id="projects" role="group" aria-label="Lista de proyectos" aria-describedby="status"></div><article id="detail" aria-labelledby="project-title"></article></div></section>
+<section id="academy" aria-labelledby="academy-title" data-guide="PORTFOLIO_GUIDE.md"><h2 id="academy-title">Academia y laboratorio</h2><p>Predice un resultado, comprueba tu respuesta y explica por qué funciona.</p></section>
+<section id="estudio" aria-labelledby="study-title"><h2 id="study-title">Ruta de estudio</h2><ol id="route"></ol></section>
+<section id="mantenimiento" aria-labelledby="maintenance-title"><h2 id="maintenance-title">Mantenimiento y recuperación</h2><p>Abre la carpeta del proyecto en VS Code. Comprueba el intérprete del entorno virtual o la versión de Node, revisa el README y ejecuta una prueba focalizada con datos sintéticos. Verifica el estado antes de integrar cambios.</p>
 <pre tabindex="0">git status --short --branch
 git diff --stat
 git log -1 --oneline

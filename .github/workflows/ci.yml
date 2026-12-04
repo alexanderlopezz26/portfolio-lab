@@ -1,0 +1,98 @@
+name: PortfolioLab CI
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfoliolab-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Offline tests and UI smoke
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Verify private local data stays out of version control
+        shell: pwsh
+        run: |
+          $tracked = git ls-files -- 'local/**' '.env' '.env.*' '*.progress.json'
+          if ($LASTEXITCODE -ne 0) { throw "No se pudo inspeccionar el índice Git." }
+          if ($tracked) {
+            $tracked
+            throw "El repositorio contiene archivos de estado privado versionados."
+          }
+          $ignore = Get-Content -LiteralPath '.gitignore' -Raw
+          if ($ignore -notmatch '(?m)^/local/\s*$') { throw "Falta excluir /local/ en .gitignore." }
+
+      - name: Verify JavaScript syntax
+        shell: pwsh
+        run: |
+          $files = @(
+            'app.js',
+            'academy-content.js',
+            'academy-core.js',
+            'academy.js',
+            'optimization.js',
+            'scripts/catalog.mjs',
+            'scripts/refresh.mjs',
+            'scripts/smoke-browser.mjs'
+          )
+          foreach ($file in $files) {
+            node --check $file
+            if ($LASTEXITCODE -ne 0) { throw "Falló la sintaxis de $file." }
+          }
+
+      - name: Run offline unit tests
+        shell: pwsh
+        run: |
+          node --test
+          if ($LASTEXITCODE -ne 0) { throw "Fallaron las pruebas Node." }
+
+      - name: Parse the Windows launcher without executing it
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'scripts/portfolio.ps1').Path,
+            [ref]$tokens,
+            [ref]$errors
+          )
+          if ($errors.Count) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            throw "Sintaxis PowerShell inválida."
+          }
+
+      - name: Run responsive offline browser smoke in desktop and mobile
+        shell: pwsh
+        run: |
+          $edgeCandidates = @(
+            (Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'),
+            (Join-Path $env:ProgramFiles 'Microsoft/Edge/Application/msedge.exe')
+          )
+          $edge = $edgeCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (-not $edge) { throw "Microsoft Edge no está instalado en el runner." }
+
+          node scripts/smoke-browser.mjs $edge desktop
+          if ($LASTEXITCODE -ne 0) { throw "Falló el smoke test de escritorio." }
+
+          node scripts/smoke-browser.mjs $edge mobile
+          if ($LASTEXITCODE -ne 0) { throw "Falló el smoke test móvil." }

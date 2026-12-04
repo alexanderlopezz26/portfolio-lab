@@ -55,7 +55,7 @@ El lanzador abre el laboratorio Diagnóstico con el controlador simulado. No act
 
 ### DocOps QA
 
-La primera ejecución puede pedir confirmación para inicializar el clúster de PostgreSQL dentro de .runtime. El script oficial crea la base y los secretos locales. Después aplica las migraciones y, si no existe ninguna cuenta, ofrece crear el operador demo; la contraseña se introduce directamente en la terminal.
+La primera ejecución puede pedir confirmación para inicializar el clúster de PostgreSQL dentro de .runtime. El script oficial crea la base y los secretos locales. Después aplica las migraciones. Si la base todavía no tiene cuentas, el navegador se abre directamente en `/register/` para crear el primer operador y, opcionalmente, cargar órdenes sintéticas de demostración. En siguientes arranques se muestra el inicio de sesión; desde ahí también se puede crear otra cuenta local. Las cuentas creadas desde el navegador son operadores normales, no administradores ni revisores.
 
 Si Tesseract no está instalado o no se encuentra, la aplicación puede abrir, pero el OCR de documentos escaneados no estará disponible.
 
