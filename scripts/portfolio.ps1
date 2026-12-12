@@ -149,6 +149,66 @@ function Wait-Port([int]$port) {
     return $false
 }
 
+function Get-ExecutableText([string]$executable, [string[]]$Arguments) {
+    if ([string]::IsNullOrWhiteSpace($executable) -or -not (Test-Path -LiteralPath $executable -PathType Leaf)) {
+        return $null
+    }
+    try {
+        $output = & $executable @Arguments 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    catch {
+        return $null
+    }
+    if ($exitCode -ne 0) { return $null }
+    return (($output | ForEach-Object { "$_" }) -join ' ').Trim()
+}
+
+function Get-CommandText([string]$name, [string[]]$Arguments) {
+    $command = Get-Command $name -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $command) { return $null }
+    $executable = if ($command.Source) { $command.Source } else { $command.Name }
+    return Get-ExecutableText $executable $Arguments
+}
+
+function Get-PostgresToolsVersion {
+    $postgres = Join-Path ([string]$script:Cfg.Db.PostgresBin) 'postgres.exe'
+    $output = Get-ExecutableText $postgres @('--version')
+    if ($output -notmatch '(?i)PostgreSQL\)?\s+(\d+)\.(\d+)') { return $null }
+    return [version]("$($Matches[1]).$($Matches[2])")
+}
+
+function Ensure-DecisionOpsPostgres {
+    $version = Get-PostgresToolsVersion
+    if ($null -eq $version) {
+        throw "No se encontró postgres.exe funcional en $($script:Cfg.Db.PostgresBin). Configura herramientas PostgreSQL 18."
+    }
+    if ($version.Major -ne 18 -or $version -lt [version]'18.7') {
+        throw "DecisionOps requiere PostgreSQL 18.7 o posterior de la serie 18. Se detectó $version. Actualiza el parche con respaldo y procedimiento oficial; PortfolioLab no actualizará ni modificará el clúster."
+    }
+
+    $port = [int]$script:Cfg.Db.decisionOpsPort
+    if (-not (Test-Port $port)) {
+        $serviceName = 'postgresql-x64-18'
+        $service = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
+        if (-not $service) {
+            throw "No responde PostgreSQL en 127.0.0.1:$port y no existe el servicio Windows $serviceName. Inicia una instancia local PostgreSQL 18.7+."
+        }
+        if ($service.Status -ne 'Running') {
+            try {
+                Start-Service -Name $serviceName -ErrorAction Stop
+            }
+            catch {
+                throw "No se pudo iniciar $serviceName. Verifica permisos de Windows. No se modificaron bases ni credenciales. Detalle: $($_.Exception.Message)"
+            }
+        }
+        if (-not (Wait-Port $port)) {
+            throw "El servicio $serviceName no abrió 127.0.0.1:$port. Revisa su log y el puerto configurado."
+        }
+    }
+    return "PostgreSQL $version; puerto local $port disponible."
+}
+
 function Confirm-Local([string]$message) {
     return ((Read-Host "$message (s/N)") -match '^(s|si|sí|y|yes)$')
 }
@@ -483,6 +543,9 @@ function Start-DecisionOps {
         throw 'DecisionOps no tiene .venv. Sigue su README; el lanzador no instala dependencias.'
     }
 
+    $postgresStatus = Ensure-DecisionOpsPostgres
+    Write-Host $postgresStatus -ForegroundColor Green
+
     $hadPassword = -not [string]::IsNullOrEmpty($env:PGPASSWORD)
     $hadKey = -not [string]::IsNullOrEmpty($env:DJANGO_SECRET_KEY)
 
@@ -599,7 +662,7 @@ function Open-DevelopAnything {
 }
 
 function Show-Status {
-    Write-Host 'PortfolioLab Launcher — detección local' -ForegroundColor Cyan
+    Write-Host 'PortfolioLab Launcher — diagnóstico local' -ForegroundColor Cyan
 
     foreach ($id in @('portfolio-lab','inventoryops','autopack','docops','visionline','decisionops','develop-anything')) {
         $path = Get-Root $id
@@ -611,38 +674,154 @@ function Show-Status {
         }
     }
 
-    $node = Get-Command node.exe -ErrorAction SilentlyContinue
-    if ($node) {
-        Write-Host "Node: $(& $node.Source --version)"
-    }
-    else {
-        Write-Host 'Node: no encontrado'
-    }
+    Write-Host ([Environment]::NewLine + 'Runtimes y servicios:') -ForegroundColor Cyan
 
-    $py = Get-Command py.exe -ErrorAction SilentlyContinue
-    if ($py) {
-        $pythonVersion = & $py.Source -3.15 --version 2>$null
-        if ($LASTEXITCODE -eq 0) {
-            Write-Host "Python: $pythonVersion"
+    $nodeVersion = Get-CommandText 'node.exe' @('--version')
+    if ($nodeVersion) {
+        $nodeNumber = $nodeVersion.TrimStart('v')
+        try { $nodeParsed = [version]$nodeNumber } catch { $nodeParsed = $null }
+        if ($nodeParsed -and $nodeParsed.Major -eq 24 -and $nodeParsed -ge [version]'24.22.3') {
+            Write-Host "Node: $nodeVersion (compatible con InventoryOps)" -ForegroundColor Green
         }
         else {
-            Write-Host 'Python 3.15: no encontrado'
+            Write-Host "Node: $nodeVersion (InventoryOps requiere 24.22.3+ en 24.x; revisa runtimePaths.node)." -ForegroundColor Yellow
         }
     }
     else {
-        Write-Host 'py.exe: no encontrado'
+        Write-Host 'Node: no se encontró un ejecutable funcional.' -ForegroundColor Yellow
     }
 
-    $pgbin = [string]$script:Cfg.Db.PostgresBin
-    if (Test-Path (Join-Path $pgbin 'pg_ctl.exe')) {
-        Write-Host "PostgreSQL tools: $pgbin"
+    $pythonVersion = Get-CommandText 'py.exe' @('-3.15','--version')
+    if ($pythonVersion -like 'Python 3.15*') {
+        Write-Host "Python Launcher: $pythonVersion"
+    }
+    elseif (Get-Command 'py.exe' -ErrorAction SilentlyContinue) {
+        Write-Host 'Python Launcher: py.exe existe pero no respondió como lanzador utilizable; se ignora. Los proyectos usan sus entornos virtuales.' -ForegroundColor Yellow
     }
     else {
-        Write-Host "PostgreSQL tools: no encontrados en $pgbin" -ForegroundColor Yellow
+        Write-Host 'Python Launcher: no encontrado; los proyectos usan sus entornos virtuales.' -ForegroundColor DarkGray
     }
 
-    Write-Host "PowerShell: $($PSVersionTable.PSVersion)"
-    Write-Host 'Esta comprobación no instala ni inicia servicios.'
+    $postgresVersion = Get-PostgresToolsVersion
+    if ($null -ne $postgresVersion) {
+        if ($postgresVersion.Major -eq 18 -and $postgresVersion -ge [version]'18.7') {
+            Write-Host "PostgreSQL tools: $postgresVersion" -ForegroundColor Green
+        }
+        else {
+            Write-Host "PostgreSQL tools: $postgresVersion (DecisionOps requiere 18.7+ en 18.x)." -ForegroundColor Yellow
+        }
+    }
+    else {
+        Write-Host 'PostgreSQL tools: no se encontró postgres.exe funcional.' -ForegroundColor Yellow
+    }
+
+    $decisionRoot = Get-Root decisionops
+    if ($decisionRoot) {
+        if (Test-Path (Join-Path $decisionRoot '.venv/Scripts/python.exe') -PathType Leaf) {
+            Write-Host 'DecisionOps Python: .venv disponible.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'DecisionOps Python: falta .venv/Scripts/python.exe.' -ForegroundColor Yellow
+        }
+
+        if ($null -eq $postgresVersion -or $postgresVersion.Major -ne 18 -or $postgresVersion -lt [version]'18.7') {
+            Write-Host 'DecisionOps PostgreSQL: bloqueado; requiere herramientas 18.7+ de la serie 18.' -ForegroundColor Yellow
+        }
+        elseif (Test-Port ([int]$script:Cfg.Db.decisionOpsPort)) {
+            Write-Host "DecisionOps PostgreSQL: 127.0.0.1:$($script:Cfg.Db.decisionOpsPort) responde; Django validará la versión real del servidor." -ForegroundColor Green
+        }
+        else {
+            $service = Get-Service -Name 'postgresql-x64-18' -ErrorAction SilentlyContinue
+            if ($service) {
+                Write-Host "DecisionOps PostgreSQL: el puerto está cerrado; servicio $($service.Name) está $($service.Status)." -ForegroundColor Yellow
+            }
+            else {
+                Write-Host 'DecisionOps PostgreSQL: puerto cerrado y servicio postgresql-x64-18 no registrado.' -ForegroundColor Yellow
+            }
+        }
+    }
+
+    $docopsRoot = Get-Root docops
+    if ($docopsRoot) {
+        $python = Join-Path $docopsRoot '.venv/Scripts/python.exe'
+        $cluster = Join-Path $docopsRoot '.runtime/postgres/PG_VERSION'
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'DocOps Python: .venv disponible.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'DocOps Python: falta .venv.' -ForegroundColor Yellow
+        }
+        if (Test-Path $cluster) {
+            Write-Host 'DocOps PostgreSQL local: clúster inicializado.'
+        }
+        else {
+            Write-Host 'DocOps PostgreSQL local: requiere inicialización confirmada.'
+        }
+    }
+
+    $visionRoot = Get-Root visionline
+    if ($visionRoot) {
+        $python = Join-Path $visionRoot '.venv/Scripts/python.exe'
+        $cluster = Join-Path $visionRoot '.pgdata/PG_VERSION'
+        $dotenv = Join-Path $visionRoot '.env'
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'VisionLine Python: .venv disponible.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'VisionLine Python: falta .venv.' -ForegroundColor Yellow
+        }
+        if ((Test-Path $cluster) -and (Test-Path $dotenv)) {
+            Write-Host 'VisionLine PostgreSQL local: clúster y .env detectados.'
+        }
+        elseif (-not (Test-Path $cluster) -and -not (Test-Path $dotenv)) {
+            Write-Host 'VisionLine PostgreSQL local: requiere inicialización confirmada.'
+        }
+        else {
+            Write-Host 'VisionLine PostgreSQL local: configuración incompleta; no se modificará.' -ForegroundColor Yellow
+        }
+    }
+
+    $autopackRoot = Get-Root autopack
+    if ($autopackRoot) {
+        $python = Join-Path $autopackRoot '.venv-core/Scripts/python.exe'
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'AutoPack runtime: .venv-core detectado.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'AutoPack runtime: falta .venv-core.' -ForegroundColor Yellow
+        }
+    }
+
+    $inventoryRoot = Get-Root inventoryops
+    if ($inventoryRoot) {
+        $configuredNode = [string]$script:Cfg.RuntimePaths.Node
+        if ($configuredNode) {
+            if ([IO.Path]::IsPathRooted($configuredNode)) {
+                $nodePath = $configuredNode
+            }
+            else {
+                $nodePath = Join-Path $script:PortfolioRoot $configuredNode
+            }
+            $inventoryNodeVersion = Get-ExecutableText $nodePath @('--version')
+        }
+        else {
+            $inventoryNodeVersion = Get-CommandText 'node.exe' @('--version')
+        }
+
+        $inventoryNodeParsed = $null
+        if ($inventoryNodeVersion) {
+            try { $inventoryNodeParsed = [version]($inventoryNodeVersion.TrimStart('v')) } catch { $inventoryNodeParsed = $null }
+        }
+        if ($inventoryNodeParsed -and $inventoryNodeParsed.Major -eq 24 -and $inventoryNodeParsed -ge [version]'24.22.3') {
+            Write-Host "InventoryOps runtime: $inventoryNodeVersion compatible." -ForegroundColor Green
+        }
+        else {
+            Write-Host "InventoryOps runtime: no compatible. Requiere Node 24.22.3+ en 24.x. Detectado: $inventoryNodeVersion" -ForegroundColor Yellow
+        }
+    }
+
+    Write-Host ([Environment]::NewLine + "PowerShell: $($PSVersionTable.PSVersion)")
+    Write-Host 'Diagnóstico de solo lectura: no inicia ni detiene servicios, no migra bases y no modifica archivos.'
 }
 
 function Start-All {
