@@ -19,12 +19,16 @@ El lanzador requiere PowerShell 7. No instala runtimes, paquetes ni herramientas
 |---|---|---|
 | PortfolioLab | local/index.html si existe; si no, index.html | No necesita servidor |
 | InventoryOps | http://127.0.0.1:4310 | Node.js 24.22.3 o posterior dentro de 24.x |
-| AutoPack | http://127.0.0.1:8876/?vista=diagnostics | Python 3.15 o 3.11; diagnóstico simulado |
+| AutoPack | http://127.0.0.1:8876/?vista=diagnostics | `.venv-core` con Python 3.12–3.15, OpenCV y NumPy; diagnóstico simulado |
 | DecisionOps | http://127.0.0.1:8001 | PostgreSQL local 18.7+ y entorno virtual |
 | DocOps QA | http://127.0.0.1:8002 | Entorno virtual, PostgreSQL 18 local y Tesseract para OCR |
 | VisionLine | http://127.0.0.1:8003 | Entorno virtual y PostgreSQL local dedicado |
 
 DevelopAnything se abre como carpeta/skill. No es una aplicación que se deba iniciar con un servidor.
+
+## Diagnóstico previo
+
+Selecciona **Comprobar rutas y runtimes** desde el menú o ejecuta `pwsh -NoProfile -File scripts/portfolio.ps1 -CheckOnly`. La comprobación es de solo lectura: no inicia servicios, no ejecuta migraciones y no lee contraseñas ni archivos de entorno. Informa qué repositorios, runtimes, binarios y puertos encuentra.
 
 ## Qué hace
 
@@ -37,6 +41,7 @@ DevelopAnything se abre como carpeta/skill. No es una aplicación que se deba in
 - Usa los entornos virtuales existentes; no crea ni instala dependencias.
 - Aplica las migraciones Django pendientes de los proyectos seleccionados.
 - Inicia los PostgreSQL locales de DocOps y VisionLine si están configurados.
+- Para DecisionOps comprueba las herramientas PostgreSQL 18.7+ y, si el servicio estándar `postgresql-x64-18` está detenido, intenta iniciarlo antes de pedir la contraseña.
 - Solicita confirmación antes de inicializar un clúster local que todavía no existe.
 - VisionLine genera fixtures y un artefacto sintético solo cuando no existen; no sobrescribe un conjunto parcial.
 - DecisionOps solicita la contraseña con entrada oculta y comprueba la versión de PostgreSQL antes de iniciar.
@@ -65,7 +70,7 @@ La primera ejecución puede pedir confirmación para inicializar su clúster Pos
 
 ### DecisionOps
 
-El lanzador usa PostgreSQL en 127.0.0.1:5432 por defecto. El comando check_local_database valida la conexión y exige PostgreSQL 18.7 o posterior de la serie 18. Si el equipo sigue teniendo PostgreSQL 18.6 o el loopback está bloqueado, DecisionOps no iniciará; el lanzador no actualizará ni modificará el servicio. La contraseña se solicita de forma oculta y no se almacena. Si no existe un superusuario, ofrece ejecutar el asistente de Django.
+El lanzador usa PostgreSQL en 127.0.0.1:5432 por defecto. Antes de pedir credenciales comprueba que `postgres.exe` sea PostgreSQL 18.7 o posterior de la serie 18. Si el puerto no responde y existe el servicio estándar `postgresql-x64-18`, intenta iniciarlo; si no puede, muestra el bloqueo. Después, `check_local_database` valida la versión real del servidor, la conexión y el loopback. PostgreSQL 18.6 no es compatible: hay que actualizar el parche con respaldo y procedimiento oficial antes de abrir DecisionOps. PortfolioLab no instala PostgreSQL, no actualiza binarios ni modifica el clúster. La contraseña se solicita de forma oculta y no se almacena. Si no existe un superusuario, ofrece ejecutar el asistente de Django.
 
 ## Cambiar carpetas o puertos
 

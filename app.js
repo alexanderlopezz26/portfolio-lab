@@ -46,13 +46,16 @@ function show(project) {
   add(detail, 'h3', project.name).id = 'project-title';
   add(detail, 'p', project.description);
   const facts = add(detail, 'dl');
+  facts.className = 'project-facts';
   for (const [label, value] of [
     ['Versión documentada', project.version],
     ['Desarrollo y limitaciones', project.limitations],
     ['Tecnologías y competencias', project.technology],
     ['Runtime', project.runtime],
-    ['HEAD local', project.git.commit ? (project.git.branch || 'HEAD separado') + ' · ' + project.git.commit : 'Desconocido'],
-    ['Referencia remota almacenada', project.git.cached ? project.git.cachedRef + ' · ' + project.git.cached : 'Desconocida'],
+    ['Rama local', project.git.branch || 'Desconocida'],
+    ['Commit local', project.git.commit || 'Desconocido'],
+    ['Referencia remota', project.git.cachedRef || 'Desconocida'],
+    ['Commit remoto almacenado', project.git.cached || 'Desconocido'],
     ['Comparación de referencias', project.git.relation],
     ['Remoto consultado', project.remoteEvidence || 'Sin evidencia de consulta.'],
     ['Árbol de trabajo', 'Estado actual desconocido. ' + (project.oldStatus || '')],
@@ -68,7 +71,7 @@ function show(project) {
     });
   }
   if (project.remote && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(project.remote)) {
-    link(detail, 'Repositorio · requiere conexión', project.remote);
+    link(detail, 'Repositorio (requiere conexión)', project.remote);
   }
   if (project.needsReview) add(detail, 'p', 'Revisión pendiente: verifica versión, comandos, referencias y explicación técnica contra las fuentes.');
   block(detail, 'Qué estudiar y explicar', project.study);
@@ -78,10 +81,22 @@ function show(project) {
   commands(maintenance, 'Pruebas', project.tests);
   const evidence = block(detail, 'Fuentes e historial local', 'Revisión de la ficha: ' + (project.baseline || 'sin referencia'));
   const sources = add(evidence, 'ul');
-  for (const source of project.sources) add(sources, 'li', source.relative + (source.kind ? ' · ' + source.kind : '') + (source.digest ? ' · SHA-256 ' + source.digest : ' · ausente'));
+  sources.className = 'project-sources';
+  for (const source of project.sources) {
+    const item = add(sources, 'li');
+    item.className = 'source-item';
+    add(item, 'strong', source.relative);
+    add(item, 'span', source.kind ? 'Tipo de fuente: ' + source.kind : 'Fuente permanente');
+    add(item, 'code', source.digest ? 'SHA-256: ' + source.digest : 'Huella: ausente');
+  }
   const timeline = add(evidence, 'ol');
+  timeline.className = 'project-history';
   for (const snapshot of project.history.toReversed()) {
-    add(timeline, 'li', snapshot.date + ' · ' + (snapshot.commit || 'HEAD desconocido') + ' · ' + (snapshot.changes.join(', ') || 'Lectura inicial'));
+    const item = add(timeline, 'li');
+    const date = add(item, 'time', snapshot.date);
+    date.dateTime = snapshot.date;
+    add(item, 'code', snapshot.commit || 'HEAD desconocido');
+    add(item, 'p', snapshot.changes.join(', ') || 'Lectura inicial');
   }
 }
 
@@ -89,8 +104,15 @@ if (!catalog || catalog.schema !== 1) {
   byId('status').textContent = 'Catálogo no disponible. Consulta el README.';
 } else {
   let selected;
-  byId('edition').textContent = 'v' + catalog.version + ' · ' + (catalog.mode === 'local' ? 'Edición local' : 'Demo sintética');
-  byId('snapshot').textContent = catalog.updated ? 'Catálogo actualizado · ' + new Date(catalog.updated).toLocaleString('es-MX') : 'Datos ficticios para la demostración';
+  byId('edition').textContent = 'v' + catalog.version;
+  byId('edition-mode').textContent = catalog.mode === 'local' ? 'Edición local' : 'Demo sintética';
+  if (catalog.updated) {
+    byId('snapshot').textContent = 'Catálogo actualizado';
+    const updated = add(byId('snapshot'), 'time', new Date(catalog.updated).toLocaleString('es-MX'));
+    updated.dateTime = catalog.updated;
+  } else {
+    byId('snapshot').textContent = 'Datos ficticios para la demostración';
+  }
   for (const anchor of document.querySelectorAll('[data-app]')) anchor.href = anchor.dataset.app;
   if (catalog.mode === 'local') link(byId('legacy'), 'Índice original conservado', '../../PORTFOLIO_INDEX/index.html');
 
@@ -123,8 +145,19 @@ if (!catalog || catalog.schema !== 1) {
   }
 
   for (const project of catalog.projects.filter(project => project.id !== 'herramienta')) {
-    add(byId('route'), 'li', project.name + ' · ' + project.study);
+    const item = add(byId('route'), 'li');
+    add(item, 'strong', project.name);
+    add(item, 'p', project.study);
   }
+  const updateNavigation = () => {
+    const current = location.hash || '#catalogo';
+    for (const anchor of document.querySelectorAll('aside nav a[href^="#"]')) {
+      if (anchor.hash === current) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('hashchange', updateNavigation);
+  updateNavigation();
   byId('search').addEventListener('input', render);
   byId('filter').addEventListener('change', render);
   render();

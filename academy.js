@@ -64,10 +64,20 @@
   pane.id = 'lesson';
   const summaryProgress = () => {
     const records = lessons.map(item => progress.lessons[item.id]);
-    summary.textContent = records.filter(item => item?.opened).length + ' consultadas · ' +
-      records.filter(item => item?.completed).length + '/' + lessons.length + ' lecturas completadas · ' +
-      records.filter(item => item?.checked).length + ' ejercicios comprobados · ' +
-      records.filter(item => item?.difficult).length + ' difíciles';
+    summary.replaceChildren();
+    summary.className = 'progress-summary';
+    const metrics = [
+      ['consultadas', records.filter(item => item?.opened).length],
+      ['lecturas completadas', records.filter(item => item?.completed).length + '/' + lessons.length],
+      ['ejercicios comprobados', records.filter(item => item?.checked).length],
+      ['conceptos difíciles', records.filter(item => item?.difficult).length]
+    ];
+    for (const [label, value] of metrics) {
+      const metric = node(summary, 'p');
+      metric.className = 'progress-metric';
+      node(metric, 'strong', String(value));
+      node(metric, 'span', ' ' + label);
+    }
   };
   button(actions, 'Continuar pendiente', () => {
     const pending = lessons.find(item => {
@@ -116,14 +126,14 @@
     const available = routes.filter(item => !topic.value || item.topic === topic.value);
     options(route, available.map(item => {
       const project = catalog?.mode === 'local' && catalog.projects.find(entry => entry.id === item.id);
-      return [item.id, (project ? project.name + ' · ' : '') + item.title];
+      return [item.id, project ? 'Proyecto ' + project.name + ': ' + item.title : item.title];
     }));
     if (available.some(item => item.id === selected)) route.value = selected;
   }
 
   function populateLessons(selected = '') {
     const available = lessons.filter(item => item.route === route.value);
-    options(chooser, available.map(item => [item.id, item.module + ' · ' + item.title]));
+    options(chooser, available.map(item => [item.id, 'Módulo ' + item.module + ': ' + item.title]));
     if (available.some(item => item.id === selected)) chooser.value = selected;
   }
 
@@ -145,13 +155,15 @@
     if (open && !progress.lessons[lesson.id]?.opened) update({ opened: true }, 'Consulta registrada.');
     const record = progress.lessons[lesson.id];
     summaryProgress();
-    node(pane, 'p', lesson.topic + ' · ' + lesson.module);
+    node(pane, 'p', 'Tema: ' + lesson.topic);
+    node(pane, 'p', 'Módulo: ' + lesson.module);
     node(pane, 'p', core.lessonEvidence(project, lesson));
     node(pane, 'h4', 'Antes de empezar');
     list(pane, lesson.prerequisites);
     node(pane, 'h4', 'Objetivos');
     list(pane, lesson.objectives);
-    node(pane, 'p', 'Conceptos · ' + lesson.concepts.join(', '));
+    node(pane, 'h4', 'Conceptos clave');
+    list(pane, lesson.concepts);
     node(pane, 'p', lesson.explanation);
     node(pane, 'p', lesson.example);
     const references = node(pane, 'p');
@@ -212,7 +224,12 @@
     const notes = field(annotations, 'Notas personales', 'textarea');
     notes.maxLength = 4000;
     notes.value = record?.notes ?? '';
-    if (record) node(annotations, 'p', 'Última actividad · ' + record.reviewed + ' · Intentos incorrectos · ' + record.incorrect);
+    if (record) {
+      const reviewed = node(annotations, 'p', 'Última actividad: ');
+      const reviewedAt = node(reviewed, 'time', record.reviewed);
+      reviewedAt.dateTime = record.reviewed;
+      node(annotations, 'p', 'Intentos incorrectos: ' + record.incorrect);
+    }
     button(annotations, 'Guardar progreso de la lección', () => {
       update({ opened: true, completed: completed.checked, difficult: difficult.checked, confidence: Number(confidence.value), notes: notes.value }, 'Progreso de la lección registrado.');
     });
@@ -221,7 +238,7 @@
   function mountLab(parent) {
     const panel = node(parent, 'section');
     panel.id = 'optimization-lab';
-    node(panel, 'h4', 'Laboratorio · Una ventana con plazos');
+    node(panel, 'h4', 'Laboratorio: una ventana con plazos');
     node(panel, 'p', 'Modelo sintético. Todos los casos están disponibles en el minuto 0 y se ejecutan sin interrupción. La selección exacta enumera 2ⁿ conjuntos y ordena cada uno por plazo. Empates: menos minutos, luego primer conjunto enumerado. La alternativa voraz agrega por impacto/minuto cuando el nuevo conjunto cabe.');
     const capacity = field(panel, 'Capacidad en minutos', 'input');
     capacity.id = 'lab-capacity';
@@ -254,15 +271,16 @@
         announce.textContent = Number(prediction.value) === optimal.impact ? 'Tu predicción coincide.' : 'Revisa la combinación que produjo el máximo.';
         for (const [label, choice] of [['Óptima', optimal], ['Voraz', greedy]]) {
           const used = new Set(choice.slots.map(item => item.id));
-          node(result, 'p', label + ' · Impacto ' + choice.impact + ' · ' + choice.time + '/' + input.capacity + ' minutos.');
-          list(result, [...choice.slots.map(slot => slot.id + ' · minuto ' + slot.start + ' → ' + slot.end + ' · vence en ' + slot.deadline),
-            'Fuera de la selección: ' + (input.cases.filter(item => !used.has(item.id)).map(item => item.id).join(', ') || 'ninguno')]);
+          node(result, 'h5', label);
+          node(result, 'p', 'Impacto: ' + choice.impact + '. Tiempo utilizado: ' + choice.time + ' de ' + input.capacity + ' minutos.');
+          list(result, [...choice.slots.map(slot => slot.id + '. Minutos ' + slot.start + ' a ' + slot.end + '. Plazo: ' + slot.deadline + '.'),
+            'Casos fuera de la selección: ' + (input.cases.filter(item => !used.has(item.id)).map(item => item.id).join(', ') || 'ninguno')]);
         }
         const feasible = candidates.filter(candidate => candidate.feasible);
         const details = node(result, 'details');
-        node(details, 'summary', feasible.length + ' de ' + candidates.length + ' conjuntos factibles · ver todos');
+        node(details, 'summary', feasible.length + ' de ' + candidates.length + ' conjuntos factibles. Mostrar todos.');
         list(details, candidates.map(candidate => (candidate.slots.map(slot => slot.id).join(' + ') || 'Vacío') +
-          ' · ' + candidate.time + ' min · impacto ' + candidate.impact + ' · ' +
+          '. Tiempo: ' + candidate.time + ' min. Impacto: ' + candidate.impact + '. Estado: ' +
           (candidate.feasible ? 'factible' : [candidate.time > input.capacity ? 'excede capacidad' : '',
             ...candidate.slots.filter(slot => slot.end > slot.deadline).map(slot => slot.id + ' vence antes de terminar')].filter(Boolean).join('; '))));
       } catch (error) {

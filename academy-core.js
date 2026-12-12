@@ -61,7 +61,7 @@
 
   function lessonEvidence(project, lesson) {
     const binding = project?.education?.[lesson.id];
-    if (!binding) return 'Lección genérica · sin revisión de código vinculada.';
+    if (!binding) return 'Lección genérica. No hay revisión de código vinculada.';
     const sources = project.sources ?? [];
     const changed = Object.entries(binding.digests).some(([path, digest]) =>
       sources.find(item => item.relative === path)?.digest !== digest);
