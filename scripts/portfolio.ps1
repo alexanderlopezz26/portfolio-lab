@@ -663,26 +663,36 @@ function Open-DevelopAnything {
 
 function Show-Status {
     Write-Host 'PortfolioLab Launcher — diagnóstico local' -ForegroundColor Cyan
+
     foreach ($id in @('portfolio-lab','inventoryops','autopack','docops','visionline','decisionops','develop-anything')) {
         $path = Get-Root $id
-        if ($path) { Write-Host "[ENCONTRADO] $id  $path" -ForegroundColor Green }
-        else { Write-Host "[FALTA] $id" -ForegroundColor Yellow }
+        if ($path) {
+            Write-Host "[ENCONTRADO] $id  $path" -ForegroundColor Green
+        }
+        else {
+            Write-Host "[FALTA] $id" -ForegroundColor Yellow
+        }
     }
 
     Write-Host ([Environment]::NewLine + 'Runtimes y servicios:') -ForegroundColor Cyan
+
     $nodeVersion = Get-CommandText 'node.exe' @('--version')
-    if ($nodeVersion -match '^v24\.\d+\.\d+$' -and [version]($nodeVersion.TrimStart('v')) -ge [version]'24.22.3') {
-        Write-Host "Node: $nodeVersion (compatible con InventoryOps)" -ForegroundColor Green
-    }
-    elseif ($nodeVersion) {
-        Write-Host "Node: $nodeVersion (InventoryOps requiere 24.22.3+ en 24.x; usa runtimePaths.node si corresponde)." -ForegroundColor Yellow
+    if ($nodeVersion) {
+        $nodeNumber = $nodeVersion.TrimStart('v')
+        try { $nodeParsed = [version]$nodeNumber } catch { $nodeParsed = $null }
+        if ($nodeParsed -and $nodeParsed.Major -eq 24 -and $nodeParsed -ge [version]'24.22.3') {
+            Write-Host "Node: $nodeVersion (compatible con InventoryOps)" -ForegroundColor Green
+        }
+        else {
+            Write-Host "Node: $nodeVersion (InventoryOps requiere 24.22.3+ en 24.x; revisa runtimePaths.node)." -ForegroundColor Yellow
+        }
     }
     else {
         Write-Host 'Node: no se encontró un ejecutable funcional.' -ForegroundColor Yellow
     }
 
     $pythonVersion = Get-CommandText 'py.exe' @('-3.15','--version')
-    if ($pythonVersion -match '^Python 3\.15(?:\.\d+)?$') {
+    if ($pythonVersion -like 'Python 3.15*') {
         Write-Host "Python Launcher: $pythonVersion"
     }
     elseif (Get-Command 'py.exe' -ErrorAction SilentlyContinue) {
@@ -694,8 +704,12 @@ function Show-Status {
 
     $postgresVersion = Get-PostgresToolsVersion
     if ($null -ne $postgresVersion) {
-        $color = if ($postgresVersion.Major -eq 18 -and $postgresVersion -ge [version]'18.7') { 'Green' } else { 'Yellow' }
-        Write-Host "PostgreSQL tools: $postgresVersion" -ForegroundColor $color
+        if ($postgresVersion.Major -eq 18 -and $postgresVersion -ge [version]'18.7') {
+            Write-Host "PostgreSQL tools: $postgresVersion" -ForegroundColor Green
+        }
+        else {
+            Write-Host "PostgreSQL tools: $postgresVersion (DecisionOps requiere 18.7+ en 18.x)." -ForegroundColor Yellow
+        }
     }
     else {
         Write-Host 'PostgreSQL tools: no se encontró postgres.exe funcional.' -ForegroundColor Yellow
@@ -706,20 +720,24 @@ function Show-Status {
         if (Test-Path (Join-Path $decisionRoot '.venv/Scripts/python.exe') -PathType Leaf) {
             Write-Host 'DecisionOps Python: .venv disponible.' -ForegroundColor Green
         }
-        else { Write-Host 'DecisionOps Python: falta .venv/Scripts/python.exe.' -ForegroundColor Yellow }
+        else {
+            Write-Host 'DecisionOps Python: falta .venv/Scripts/python.exe.' -ForegroundColor Yellow
+        }
 
         if ($null -eq $postgresVersion -or $postgresVersion.Major -ne 18 -or $postgresVersion -lt [version]'18.7') {
             Write-Host 'DecisionOps PostgreSQL: bloqueado; requiere herramientas 18.7+ de la serie 18.' -ForegroundColor Yellow
         }
         elseif (Test-Port ([int]$script:Cfg.Db.decisionOpsPort)) {
-            Write-Host "DecisionOps PostgreSQL: 127.0.0.1:$($script:Cfg.Db.decisionOpsPort) responde; el proyecto validará la versión real del servidor." -ForegroundColor Green
+            Write-Host "DecisionOps PostgreSQL: 127.0.0.1:$($script:Cfg.Db.decisionOpsPort) responde; Django validará la versión real del servidor." -ForegroundColor Green
         }
         else {
             $service = Get-Service -Name 'postgresql-x64-18' -ErrorAction SilentlyContinue
             if ($service) {
-                Write-Host "DecisionOps PostgreSQL: puerto sin respuesta; servicio $($service.Name) está $($service.Status)." -ForegroundColor Yellow
+                Write-Host "DecisionOps PostgreSQL: el puerto está cerrado; servicio $($service.Name) está $($service.Status)." -ForegroundColor Yellow
             }
-            else { Write-Host 'DecisionOps PostgreSQL: puerto sin respuesta y servicio postgresql-x64-18 no registrado.' -ForegroundColor Yellow }
+            else {
+                Write-Host 'DecisionOps PostgreSQL: puerto cerrado y servicio postgresql-x64-18 no registrado.' -ForegroundColor Yellow
+            }
         }
     }
 
@@ -727,8 +745,18 @@ function Show-Status {
     if ($docopsRoot) {
         $python = Join-Path $docopsRoot '.venv/Scripts/python.exe'
         $cluster = Join-Path $docopsRoot '.runtime/postgres/PG_VERSION'
-        Write-Host ("DocOps Python: " + $(if (Test-Path $python -PathType Leaf) { 'disponible' } else { 'falta .venv' }))
-        Write-Host ("DocOps PostgreSQL local: " + $(if (Test-Path $cluster) { 'clúster inicializado' } else { 'requiere inicialización confirmada' }))
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'DocOps Python: .venv disponible.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'DocOps Python: falta .venv.' -ForegroundColor Yellow
+        }
+        if (Test-Path $cluster) {
+            Write-Host 'DocOps PostgreSQL local: clúster inicializado.'
+        }
+        else {
+            Write-Host 'DocOps PostgreSQL local: requiere inicialización confirmada.'
+        }
     }
 
     $visionRoot = Get-Root visionline
@@ -736,112 +764,55 @@ function Show-Status {
         $python = Join-Path $visionRoot '.venv/Scripts/python.exe'
         $cluster = Join-Path $visionRoot '.pgdata/PG_VERSION'
         $dotenv = Join-Path $visionRoot '.env'
-        Write-Host ("VisionLine Python: " + $(if (Test-Path $python -PathType Leaf) { 'disponible' } else { 'falta .venv' }))
-        if ((Test-Path $cluster) -and (Test-Path $dotenv)) { Write-Host 'VisionLine PostgreSQL local: clúster y .env detectados.' }
-        elseif (-not (Test-Path $cluster) -and -not (Test-Path $dotenv)) { Write-Host 'VisionLine PostgreSQL local: requiere inicialización confirmada.' }
-        else { Write-Host 'VisionLine PostgreSQL local: configuración incompleta; no se modificará.' -ForegroundColor Yellow }
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'VisionLine Python: .venv disponible.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'VisionLine Python: falta .venv.' -ForegroundColor Yellow
+        }
+        if ((Test-Path $cluster) -and (Test-Path $dotenv)) {
+            Write-Host 'VisionLine PostgreSQL local: clúster y .env detectados.'
+        }
+        elseif (-not (Test-Path $cluster) -and -not (Test-Path $dotenv)) {
+            Write-Host 'VisionLine PostgreSQL local: requiere inicialización confirmada.'
+        }
+        else {
+            Write-Host 'VisionLine PostgreSQL local: configuración incompleta; no se modificará.' -ForegroundColor Yellow
+        }
     }
 
     $autopackRoot = Get-Root autopack
     if ($autopackRoot) {
         $python = Join-Path $autopackRoot '.venv-core/Scripts/python.exe'
-        Write-Host ("AutoPack runtime: " + $(if (Test-Path $python -PathType Leaf) { '.venv-core detectado' } else { 'falta .venv-core' }))
+        if (Test-Path $python -PathType Leaf) {
+            Write-Host 'AutoPack runtime: .venv-core detectado.' -ForegroundColor Green
+        }
+        else {
+            Write-Host 'AutoPack runtime: falta .venv-core.' -ForegroundColor Yellow
+        }
     }
 
     $inventoryRoot = Get-Root inventoryops
     if ($inventoryRoot) {
         $configuredNode = [string]$script:Cfg.RuntimePaths.Node
         if ($configuredNode) {
-            $nodePath = if ([IO.Path]::IsPathRooted($configuredNode)) { $configuredNode } else { Join-Path $script:PortfolioRoot $configuredNode }
+            if ([IO.Path]::IsPathRooted($configuredNode)) {
+                $nodePath = $configuredNode
+            }
+            else {
+                $nodePath = Join-Path $script:PortfolioRoot $configuredNode
+            }
             $inventoryNodeVersion = Get-ExecutableText $nodePath @('--version')
         }
         else {
             $inventoryNodeVersion = Get-CommandText 'node.exe' @('--version')
         }
 
-        if ($inventoryNodeVersion -match '^v24\.\d+\.\d+
-
-    Write-Host ([Environment]::NewLine + "PowerShell: $($PSVersionTable.PSVersion)")
-    Write-Host 'Diagnóstico de solo lectura: no inicia ni detiene servicios, no migra bases y no modifica archivos.'
-}
-
-function Start-All {
-    Open-PortfolioLab
-    foreach ($id in @('inventoryops','autopack','docops','visionline','decisionops')) {
-        Start-ProjectWindow $id
-        Start-Sleep -Milliseconds 400
-    }
-    Write-Host 'Ventanas abiertas. Atiende las confirmaciones iniciales en cada terminal.' -ForegroundColor Green
-}
-
-if ($RunProject) {
-    try {
-        Invoke-Project $RunProject
-    }
-    catch {
-        Write-Host "No se pudo iniciar $RunProject : $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host 'No se instalaron runtimes ni se modificó configuración global.'
-        exit 1
-    }
-    return
-}
-
-if ($CheckOnly) {
-    Show-Status
-    return
-}
-
-if ($StartAll) {
-    try {
-        Start-All
-    }
-    catch {
-        Write-Host $_.Exception.Message -ForegroundColor Red
-        exit 1
-    }
-    return
-}
-
-while ($true) {
-    Clear-Host
-    Write-Host 'PORTFOLIOLAB — CENTRO DE EJECUCIÓN' -ForegroundColor Cyan
-    Write-Host 'Cada aplicación se inicia localmente en una terminal independiente.' -ForegroundColor DarkGray
-    Write-Host ''
-    Write-Host '1. Abrir PortfolioLab'
-    Write-Host '2. Iniciar InventoryOps'
-    Write-Host '3. Iniciar AutoPack (Diagnóstico)'
-    Write-Host '4. Iniciar DocOps QA'
-    Write-Host '5. Iniciar VisionLine'
-    Write-Host '6. Iniciar DecisionOps'
-    Write-Host '7. Iniciar todos los proyectos disponibles'
-    Write-Host '8. Abrir carpeta DevelopAnything (skill)'
-    Write-Host '9. Comprobar rutas y runtimes'
-    Write-Host '0. Salir'
-
-    $choice = Read-Host 'Selecciona una opción'
-    try {
-        switch ($choice) {
-            '1' { Open-PortfolioLab; Read-Host 'Presiona Enter para continuar' }
-            '2' { Start-ProjectWindow inventoryops }
-            '3' { Start-ProjectWindow autopack }
-            '4' { Start-ProjectWindow docops }
-            '5' { Start-ProjectWindow visionline }
-            '6' { Start-ProjectWindow decisionops }
-            '7' { Start-All; Read-Host 'Presiona Enter para volver al menú' }
-            '8' { Open-DevelopAnything; Read-Host 'Presiona Enter para continuar' }
-            '9' { Show-Status; Read-Host 'Presiona Enter para continuar' }
-            '0' { exit 0 }
-            default {
-                Write-Host 'Opción no válida.' -ForegroundColor Yellow
-                Start-Sleep -Seconds 1
-            }
+        $inventoryNodeParsed = $null
+        if ($inventoryNodeVersion) {
+            try { $inventoryNodeParsed = [version]($inventoryNodeVersion.TrimStart('v')) } catch { $inventoryNodeParsed = $null }
         }
-    }
-    catch {
-        Write-Host $_.Exception.Message -ForegroundColor Red
-        Read-Host 'Presiona Enter para continuar'
-    }
-} -and [version]($inventoryNodeVersion.TrimStart('v')) -ge [version]'24.22.3') {
+        if ($inventoryNodeParsed -and $inventoryNodeParsed.Major -eq 24 -and $inventoryNodeParsed -ge [version]'24.22.3') {
             Write-Host "InventoryOps runtime: $inventoryNodeVersion compatible." -ForegroundColor Green
         }
         else {
