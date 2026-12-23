@@ -15,7 +15,7 @@ const staging = await mkdtemp(path.join(tmpdir(), 'portfolio-browser-'));
 try {
   await mkdir(path.join(staging, 'demo'));
   await mkdir(path.join(staging, 'assets'));
-  for (const file of ['app.js', 'theme.js', 'i18n.js', 'styles.css', 'assets/portfoliolab-icon.svg', 'demo/catalog.js', 'demo/atlas-summary.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js', 'PORTFOLIO_GUIDE.md']) {
+  for (const file of ['app.js', 'theme.js', 'i18n.js', 'styles.css', 'assets/portfoliolab-icon.svg', 'demo/catalog.js', 'demo/atlas-summary.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js']) {
     await copyFile(path.join(root, file), path.join(staging, file));
   }
   const template = await readFile(path.join(root, 'index.html'), 'utf8');
