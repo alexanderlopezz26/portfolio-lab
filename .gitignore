@@ -3,4 +3,27 @@
 *.progress.json
 .env
 .env.*
+!/.env.example
 /artifacts/
+/dist/
+*.log
+
+# Local agent instructions, design handoffs, roadmaps, and development notes
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/DESIGN.md
+/PORTFOLIO_GUIDE.md
+/PROJECT_PLAN.md
+/ROADMAP.md
+/TASKS.md
+/CONTINUE_NEXT_SESSION.md
+/FINAL_PORTFOLIO_SPRINT.md
+/DEVELOPANYTHING_EVALUATION*.md
+/docs/REVIEW_HANDOFF.md
+/docs/ui-ux-acceptance.md
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+/.playwright-mcp/

@@ -1,50 +1,67 @@
-# PortfolioLab 0.2.0
+# PortfolioLab — Catálogo Interactivo de Ingeniería, Atlas de Arquitectura y Academia Offline
 
-## Iniciar el portafolio completo en Windows
+[![PortfolioLab CI](https://github.com/alexanderlopezz26/portfolio-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/alexanderlopezz26/portfolio-lab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/alexanderlopezz26/portfolio-lab)](https://github.com/alexanderlopezz26/portfolio-lab/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js 24 LTS](https://img.shields.io/badge/Node.js-24%20LTS-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Offline Ready](https://img.shields.io/badge/Mode-100%25%20Offline-0078D6)](https://github.com/alexanderlopezz26/portfolio-lab/releases/latest)
 
-Haz doble clic en [ABRIR-PORTAFOLIO.cmd](ABRIR-PORTAFOLIO.cmd) para abrir el menú, o en [INICIAR-TODO.cmd](INICIAR-TODO.cmd) para abrir PortfolioLab y lanzar las cinco aplicaciones en ventanas separadas. El lanzador detecta los repositorios hermanos, comprueba runtimes y puertos y no instala dependencias. Requiere PowerShell 7. Consulta la [guía del lanzador](docs/launching-projects.md) para configurar rutas, bases locales y bloqueos.
+**Idioma / Language:** [Español](README.md) · [English](README.en.md)
 
-Catálogo local de ingeniería con navegación, búsqueda, fichas de estudio y acceso a los atlas existentes. Abre `index.html` para usar la demo sintética. La edición local se abre desde `local/index.html`. Ambas funcionan desde el sistema de archivos.
+**PortfolioLab** es un hub local 100 % offline sin dependencias externas (HTML, CSS, JavaScript vanilla y scripts de Node.js 24 / PowerShell 7) diseñado para explorar el catálogo de proyectos de ingeniería, recorrer su **Atlas de Arquitectura** interactivo, practicar algoritmos de optimización en la **Academia y laboratorio**, y lanzar aplicaciones hermanas en Windows con detección de puertos y runtimes. Incluye **interfaz bilingüe completa (Español / English)** y temas **Sistema / Claro / Oscuro**.
 
-## Estudiar y practicar
+---
 
-Abre **Academia y laboratorio**. Elige un tema y una ruta, resuelve la pregunta, abre pistas si las necesitas y justifica tu respuesta con la rúbrica. En la ruta de optimización, predice un impacto y cambia la capacidad o los casos antes de comparar las estrategias. El modelo didáctico usa una única ventana, hasta ocho casos y plazos enteros. Compara selección exhaustiva y voraz; la planificación de la aplicación de referencia puede incluir ventanas y restricciones adicionales.
+## Capacidades principales
 
-**Progreso y notas** distingue lectura declarada, ejercicios comprobados, intentos incorrectos y confianza. **Continuar pendiente** prioriza una lección abierta con trabajo pendiente. Exporta el progreso a JSON antes de cambiar de navegador, copiar la página o borrar datos. El respaldo usa el esquema 1 con registros por ID estable. Importarlo reemplaza todo el progreso, tras validarlo. Exporta primero el progreso actual si quieres conservar ambas copias. Las ediciones local y sintética usan claves independientes y la persistencia de `file://` depende del navegador. Guarda los respaldos de forma privada.
+| Módulo | Descripción |
+| --- | --- |
+| **Catálogo y fichas técnicas** | Navegación y búsqueda offline sobre el catálogo de proyectos con huellas de documentación permanente, estado Git local y enlaces a cada arquitectura. |
+| **Atlas de Arquitectura (`atlas.html`)** | Explorador interactivo de componentes y dependencias generado con `scripts/build-atlas.py`, navegable directamente desde `file://`. |
+| **Academia y laboratorio** | Rutas de estudio con ejercicios verificables, pistas, rúbricas, comparación interactiva entre selección voraz y exacta (ventana única, hasta 8 casos) y exportación/importación de progreso en JSON (esquema v1). |
+| **Lanzador de portafolio Windows** | `ABRIR-PORTAFOLIO.cmd` (menú interactivo) e `INICIAR-TODO.cmd` (lanza las aplicaciones hermanas en ventanas separadas verificando runtimes y puertos sin instalar dependencias). |
+| **Interfaz bilingüe (ES / EN) y temas** | Cambio inmediato de idioma (`i18n.js`) y tema **Sistema / Claro / Oscuro** (`theme.js`), verificado en escritorio (1440×1000) y móvil (390×844). |
+| **Distribución portable** | Paquete `PortfolioLab-portable-x64.zip` listo para extraer y abrir `index.html` directamente en cualquier navegador moderno. |
 
-## Actualización
+---
 
-Con Node.js 24 instalado, desde la raíz de PortfolioLab ejecuta:
+## Arquitectura
 
-```powershell
-node scripts/refresh.mjs
-node --test
+```mermaid
+flowchart LR
+    UI["Browser (file://)\nindex.html · atlas.html"] <--> App["Core JS (Zero Deps)\napp.js · i18n.js · theme.js"]
+    App --> Acad["Academy & Optimizer\nacademy*.js · optimization.js"]
+    App --> Data["Static Catalog & Atlas Data\ndemo/*.js (or private local/)"]
+    Launcher["Windows Launcher (PS7)\nABRIR-PORTAFOLIO.cmd · scripts/portfolio.ps1"] --> UI
+    Refresh["Node 24 / Python Builders\nscripts/refresh.mjs · scripts/build-atlas.py"] --> Data
 ```
 
-La primera orden requiere `local/config.json`, `local/approved.json` y `local/editorial.json`. En la instalación de trabajo ya existen. La configuración contiene un objeto `roots` con una ruta explícita por identificador. La lista privada `approved.json` fija la carpeta, la arquitectura y las fuentes adicionales aprobadas por cada identificador. El recolector exige coincidencia con esa lista y directorios hermanos directos de PortfolioLab. El ejemplo distribuible ilustra el formato con un valor ficticio, y la demo funciona sin configuración.
+Consulta la arquitectura en [ARCHITECTURE.md](ARCHITECTURE.md), el mapa offline en [docs/architecture.html](docs/architecture.html), la guía de lanzadores en [docs/launching-projects.md](docs/launching-projects.md) y la configuración CI en [docs/ci-cd.md](docs/ci-cd.md).
 
-Para repetir el ensayo offline con un navegador Chromium ya instalado, ejecuta `node scripts/smoke-browser.mjs "<ruta absoluta al ejecutable>"`. El ensayo usa únicamente la demo sintética y un perfil temporal.
+---
 
-El catálogo clasifica huellas de documentación permanente, manifiestos, evidencia y coordinación temporal. Un HEAD nuevo registra un cambio de revisión; por sí solo no demuestra que haya cambiado el código de una lección. Las fichas privadas pueden asociar cada lección a una revisión y a huellas concretas mediante `education[lessonId]` con `revision`, `digests` y `code`. Usa `code: true` cuando la lección dependa de ese código. La retirada de un handoff se registra en el historial sin invalidar por sí sola la ficha o las lecciones.
+## Uso rápido — Portable u offline
 
-La ficha editorial guarda información redactada y una revisión base. La actualización obtiene disponibilidad, referencias Git locales, enlaces a documentos aprobados y huellas de las fuentes. Una huella o HEAD diferentes señalan contenido que requiere revisión humana. Después de revisar, actualiza la ficha, registra el HEAD revisado en `baseline` y la huella opcional `reviewedDigest` calculada por `sourceDigest(project.sources)` a partir del catálogo, y refresca otra vez. Los datos de las fichas pueden conservar su revisión histórica mientras el proyecto sigue evolucionando.
+1. Descarga **`PortfolioLab-portable-x64.zip`** desde [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases/latest) y extrae la carpeta completa.
+2. Abre **`index.html`** en tu navegador para explorar la demo sintética, el Atlas y la Academia 100 % offline.
+3. En Windows con PowerShell 7, haz doble clic en **`ABRIR-PORTAFOLIO.cmd`** para el menú interactivo o **`INICIAR-TODO.cmd`** para abrir las aplicaciones del portafolio.
 
-## Calidad de producto
+---
 
-- [Sistema de diseño y criterios UX/UI](DESIGN.md)
-- [Criterios de aceptación de interfaz y accesibilidad](docs/ui-ux-acceptance.md)
-- [Integración continua y decisión de despliegue](docs/ci-cd.md)
+## Desarrollo, pruebas y CI
 
-La comprobación automatizada usa la demo sintética, pruebas Node y Edge headless a 1440×1000 y 390×844. No reemplaza las comprobaciones manuales con teclado, lector de pantalla, zoom y dispositivos reales. La publicación continua permanece deshabilitada: los datos de `local/` y los lanzadores son para uso local.
+Requiere **Node.js 24 LTS** (sin `npm install`):
 
-Pruebas locales: `node --test`, comprobación de sintaxis con `node --check` y, con Edge ya instalado, `node scripts/smoke-browser.mjs "<ruta absoluta a msedge.exe>" desktop` o `mobile`. No se instalan dependencias desde CI.
+```powershell
+node --test
+node scripts/refresh.mjs
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
+```
 
-## Migración y respaldo
+GitHub Actions (`.github/workflows/ci.yml`) valida en `windows-latest`:
+1. Que ningún dato privado (`local/`, `.env`, `*.progress.json`) esté rastreado en Git.
+2. Sintaxis JavaScript (`node --check`) en todos los módulos y scripts.
+3. Suite completa `node --test`, parseo y pruebas del lanzador PowerShell (`scripts/test-launcher.ps1`).
+4. Smoke test responsivo en **Microsoft Edge headless** en escritorio (`1440×1000`) y móvil (`390×844`).
 
-El índice anterior permanece en su sitio. Su copia byte a byte, `local/indice-original.html`, sirve como respaldo de contenido. Sus enlaces relativos conservan como referencia el directorio original. La migración inicial llevó los campos de cada ficha a `local/editorial.json` y mantuvo la evidencia Git histórica identificada como tal. Para respaldar datos privados, copia `local/` fuera del árbol distribuible. Para restaurar, recupera la configuración, fichas y `catalog.json` para conservar el historial y vuelve a ejecutar la actualización. Evita ejecuciones concurrentes de refresh.
-
-El historial registra observaciones locales desde la primera actualización. El recolector admite metadatos Git clásicos con directorio `.git`, refs sueltas y `packed-refs`. El árbol de trabajo, la distancia entre hashes distintos y el remoto vivo quedan desconocidos durante el refresh. Las referencias históricas consultadas se muestran únicamente cuando la ficha incluye evidencia. Ejecuta `git status --short --branch` manualmente en un proyecto para comprobar su árbol de trabajo.
-
-## Distribución
-
-Distribuye los archivos de demostración y el código. `local/` está excluido de Git e incluye catálogo, rutas, fichas privadas y copia del índice. Antes de compartir un paquete, comprueba su lista de archivos y excluye también `local/` en el empaquetado manual. La rama de aprendizaje y los laboratorios posteriores figuran en el roadmap.
+Consulta [CHANGELOG.md](CHANGELOG.md) *(en inglés)* y [SECURITY.md](SECURITY.md) *(en inglés)*. Licencia [MIT](LICENSE).

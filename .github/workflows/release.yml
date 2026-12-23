@@ -1,0 +1,63 @@
+name: Release Portable Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows-portable:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Windows portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = Join-Path $env:RUNNER_TEMP "portfoliolab-release-output"
+          .\crear_portable_windows.ps1 -OutputDirectory $out
+
+      - name: Publish or update GitHub Release with portable assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = $env:GITHUB_REF_NAME
+          $out = Join-Path $env:RUNNER_TEMP "portfoliolab-release-output"
+          $zip = Join-Path $out "PortfolioLab-portable-x64.zip"
+          $checksum = "$zip.sha256"
+          if (-not (Test-Path -LiteralPath $zip)) { throw "Portable ZIP was not generated." }
+          if (-not (Test-Path -LiteralPath $checksum)) { throw "SHA-256 checksum file is missing." }
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sizeKb = [math]::Round((Get-Item -LiteralPath $zip).Length / 1KB, 1)
+
+          $notes = @"
+          ## PortfolioLab $tag — Portable Offline Hub, Architecture Atlas & ES/EN i18n
+
+          ### Español
+          - **Paquete portable (`PortfolioLab-portable-x64.zip`, $sizeKb KB)**: aplicación HTML/CSS/JS 100 % offline sin dependencias externas + lanzador Windows (`ABRIR-PORTAFOLIO.cmd` / `INICIAR-TODO.cmd`) y Atlas interactivo de arquitectura.
+          - **Internacionalización completa ES / EN** y temas Sistema / Claro / Oscuro con respaldo JSON de progreso en la academia interactiva.
+          - **SHA-256 (`PortfolioLab-portable-x64.zip`)**: ``$hash``
+
+          ### English
+          - **Portable package (`PortfolioLab-portable-x64.zip`, $sizeKb KB)**: 100% offline zero-dependency HTML/CSS/JS hub + Windows launcher (`ABRIR-PORTAFOLIO.cmd` / `INICIAR-TODO.cmd`) and interactive Architecture Atlas.
+          - **Full ES / EN internationalization** and System / Light / Dark themes with JSON backup/restore for interactive academy progress.
+          - **SHA-256 (`PortfolioLab-portable-x64.zip`)**: ``$hash``
+          "@
+
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip $checksum --clobber
+            gh release edit $tag --notes $notes --latest
+          } else {
+            gh release create $tag $zip $checksum --title "PortfolioLab $tag — Portable Offline Hub & ES/EN i18n" --notes $notes --latest
+          }

@@ -56,10 +56,19 @@ try {
     foreach ($entry in Get-ChildItem -LiteralPath $archiveRoot -Force) {
         Copy-Item -LiteralPath $entry.FullName -Destination $packageRoot -Recurse -Force
     }
-    foreach ($exclude in @(".github", ".gitignore", "tests", "crear_portable_windows.ps1", "artifacts")) {
+    foreach ($exclude in @(
+        ".github", ".gitignore", ".gitattributes", "tests", "crear_portable_windows.ps1", "artifacts",
+        "AGENTS.md", "DESIGN.md", "PORTFOLIO_GUIDE.md", "PROJECT_PLAN.md", "ROADMAP.md", "TASKS.md"
+    )) {
         $p = Join-Path $packageRoot $exclude
         if (Test-Path -LiteralPath $p) {
             Remove-Item -LiteralPath $p -Recurse -Force
+        }
+    }
+
+    foreach ($forbidden in @("AGENTS.md", "DESIGN.md", "PORTFOLIO_GUIDE.md", "PROJECT_PLAN.md", "TASKS.md", ".github")) {
+        if (Test-Path -LiteralPath (Join-Path $packageRoot $forbidden)) {
+            throw ("Forbidden internal development artifact found in portable payload: {0}" -f $forbidden)
         }
     }
 
