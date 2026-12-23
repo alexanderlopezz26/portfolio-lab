@@ -47,6 +47,8 @@ jobs:
         run: |
           $files = @(
             'app.js',
+            'theme.js',
+            'i18n.js',
             'academy-content.js',
             'academy-core.js',
             'academy.js',
@@ -71,14 +73,16 @@ jobs:
         run: |
           $tokens = $null
           $errors = $null
-          [void][System.Management.Automation.Language.Parser]::ParseFile(
-            (Resolve-Path 'scripts/portfolio.ps1').Path,
-            [ref]$tokens,
-            [ref]$errors
-          )
-          if ($errors.Count) {
-            $errors | ForEach-Object { Write-Error $_.Message }
-            throw "Sintaxis PowerShell inválida."
+          foreach ($psScript in @('scripts/portfolio.ps1', 'crear_portable_windows.ps1')) {
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $psScript).Path,
+              [ref]$tokens,
+              [ref]$errors
+            )
+            if ($errors.Count) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              throw "Sintaxis PowerShell inválida en $psScript."
+            }
           }
           & scripts/test-launcher.ps1
           if (-not $?) { throw "Falló la prueba del lanzador AutoPack." }

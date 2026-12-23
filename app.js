@@ -65,6 +65,46 @@ function show(project) {
     add(facts, 'dd', value || 'Desconocido');
   }
   for (const item of project.links) link(detail, item.label, item.url);
+  const atlasInfo = globalThis.PORTFOLIO_ATLAS_SUMMARY?.projects?.[project.id];
+  if (atlasInfo?.summary) {
+    const box = add(detail, 'section');
+    box.className = 'atlas-preview';
+    box.setAttribute('aria-label', 'Resumen del Atlas arquitectónico');
+    const head = add(box, 'div');
+    head.className = 'atlas-preview-head';
+    add(head, 'h4', 'Arquitectura y módulos (Atlas local)');
+    const cta = link(head, 'Explorar en Atlas interactivo', 'atlas.html#project=' + encodeURIComponent(project.id));
+    cta.className = 'atlas-cta';
+    const stats = atlasInfo.summary.stats;
+    if (stats) {
+      const metrics = add(box, 'div');
+      metrics.className = 'atlas-metrics';
+      for (const [val, lbl] of [
+        [stats.files, 'Módulos'],
+        [stats.classes, 'Clases'],
+        [stats.functions + stats.methods, 'Funciones y métodos'],
+        [stats.libraries, 'Bibliotecas'],
+      ]) {
+        const card = add(metrics, 'div');
+        card.className = 'atlas-metric';
+        add(card, 'strong', String(val));
+        add(card, 'span', lbl);
+      }
+    }
+    const layers = atlasInfo.summary.layers || [];
+    if (layers.length) {
+      const listEl = add(box, 'div');
+      listEl.className = 'atlas-layers';
+      for (const layer of layers) {
+        const pill = add(listEl, 'span', layer.label + ' (' + layer.count + ')');
+        pill.className = 'atlas-layer-pill';
+      }
+    }
+    const keyMods = atlasInfo.summary.keyModules || [];
+    if (keyMods.length) {
+      add(box, 'p', 'Módulos centrales: ' + keyMods.slice(0, 4).map(m => m.path).join(', ')).className = 'atlas-key-mods';
+    }
+  }
   if (globalThis.PortfolioLessons?.routes.some(route => route.id === project.id)) {
     link(detail, 'Estudiar este proyecto', '#academy').addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('portfolio-study', { detail: project.id }));

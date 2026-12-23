@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Atlas arquitectónico local e interactivo de PortfolioLab: capas, dependencias, flujo y secuencia sin exponer código fuente ni datos sensibles.">
+<meta name="theme-color" content="#f4f7f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PortfolioLab — Atlas de arquitectura local</title>
+<link rel="icon" type="image/svg+xml" href="assets/portfoliolab-icon.svg">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="i18n.js"></script>
+<script defer src="demo/atlas-data.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Saltar al explorador</a>
+<header class="mast">
+  <div class="mast-title">
+    <a class="back-link" href="index.html" data-app="index.html">
+      <img class="brand-icon" src="assets/portfoliolab-icon.svg" alt="" width="24" height="24">
+      <span>Volver a PortfolioLab</span>
+    </a>
+    <p class="kicker">ARQUITECTURA INTERACTIVA LOCAL · ANÁLISIS ESTÁTICO SIN EXPOSICIÓN DE DATOS</p>
+    <h1>Atlas de arquitectura</h1>
+  </div>
+  <div class="mast-controls" role="group" aria-label="Preferencias de interfaz">
+    <span id="atlas-mode-badge" class="badge">Modo demo</span>
+    <label for="lang-select">
+      <span data-i18n="selector.language">Idioma</span>
+      <select id="lang-select" name="language" aria-label="Idioma de la interfaz" data-i18n-aria-label="selector.language.aria">
+        <option value="es" data-i18n-ignore>Español</option>
+        <option value="en" data-i18n-ignore>English</option>
+      </select>
+    </label>
+    <label for="theme-select">
+      <span data-i18n="selector.theme">Tema</span>
+      <select id="theme-select" name="theme" aria-label="Tema de apariencia" data-i18n-aria-label="selector.theme.aria">
+        <option value="system" data-i18n="theme.system">Sistema</option>
+        <option value="light" data-i18n="theme.light">Claro</option>
+        <option value="dark" data-i18n="theme.dark">Oscuro</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<section class="privacy-strip" aria-label="Garantías de privacidad">
+  <strong>Privacidad local garantizada:</strong>
+  <span>Sin código fuente</span>
+  <span>Sin literales ni comentarios</span>
+  <span>Sin rutas absolutas</span>
+  <span>Sin ejecución de módulos</span>
+  <span>100% offline</span>
+</section>
+
+<div class="systems" id="systems" role="group" aria-label="Proyectos del portafolio"></div>
+
+<main id="workspace" tabindex="-1" class="workspace">
+  <aside class="panel explorer" aria-labelledby="explorer-title">
+    <div class="panelHead">
+      <h2 id="explorer-title">Explorador</h2>
+      <button id="reset" type="button">Restablecer</button>
+    </div>
+    <label for="search">Buscar archivos y símbolos</label>
+    <input id="search" type="search" autocomplete="off" placeholder="Ej. planning, controlador, views">
+    <label for="kind">Tipo de elemento</label>
+    <select id="kind"><option value="">Todos</option></select>
+    <label for="level">Nivel del árbol</label>
+    <select id="level">
+      <option value="symbols">Archivos y símbolos</option>
+      <option value="files">Solo archivos y carpetas</option>
+    </select>
+    <p id="treeStatus" class="caption" aria-live="polite"></p>
+    <div id="tree"></div>
+  </aside>
+
+  <section class="panel canvas" aria-labelledby="view-title">
+    <div class="panelHead">
+      <h2 id="view-title" tabindex="-1">Arquitectura</h2>
+      <span id="selection" class="caption"></span>
+    </div>
+    <nav id="views" aria-label="Vistas del atlas">
+      <button type="button" data-view="architecture" aria-pressed="true">Arquitectura y capas</button>
+      <button type="button" data-view="map" aria-pressed="false">Mapa de relaciones</button>
+      <button type="button" data-view="flow" aria-pressed="false">Flujo</button>
+      <button type="button" data-view="sequence" aria-pressed="false">Secuencia</button>
+      <button type="button" data-view="libraries" aria-pressed="false">Bibliotecas</button>
+    </nav>
+    <div id="graphControls" class="mapControls" hidden>
+      <label for="relation">Relación</label>
+      <select id="relation">
+        <option value="">Todas</option>
+        <option value="contains">Estructura</option>
+        <option value="import">Importaciones</option>
+        <option value="call">Llamadas candidatas</option>
+        <option value="inherit">Herencia candidata</option>
+      </select>
+      <label for="direction">Dirección</label>
+      <select id="direction">
+        <option value="">Ambas</option>
+        <option value="in">Entrantes</option>
+        <option value="out">Salientes</option>
+      </select>
+    </div>
+    <div id="canvasBody" aria-live="polite">
+      <p>Activa JavaScript para explorar el atlas arquitectónico offline.</p>
+    </div>
+  </section>
+
+  <aside class="panel details" aria-labelledby="detail-title">
+    <div class="panelHead">
+      <h2 id="detail-title">Ficha técnica</h2>
+    </div>
+    <div id="details" aria-live="polite"></div>
+  </aside>
+</main>
+
+<footer>
+  Atlas generado mediante análisis estático local (Python AST + analizador estructural JS/ESM). No contiene código fuente, credenciales, literales ni rutas absolutas.
+</footer>
+</body>
+</html>

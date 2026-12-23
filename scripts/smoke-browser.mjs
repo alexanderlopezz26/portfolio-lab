@@ -14,7 +14,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const staging = await mkdtemp(path.join(tmpdir(), 'portfolio-browser-'));
 try {
   await mkdir(path.join(staging, 'demo'));
-  for (const file of ['app.js', 'styles.css', 'demo/catalog.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js', 'PORTFOLIO_GUIDE.md']) {
+  await mkdir(path.join(staging, 'assets'));
+  for (const file of ['app.js', 'theme.js', 'i18n.js', 'styles.css', 'assets/portfoliolab-icon.svg', 'demo/catalog.js', 'demo/atlas-summary.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js', 'PORTFOLIO_GUIDE.md']) {
     await copyFile(path.join(root, file), path.join(staging, file));
   }
   const template = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -77,6 +78,12 @@ try {
     "await restore('{'); check(state().includes('1 ejercicios comprobados'));",
     "await restore('{\"schema\":1,\"lessons\":{}}'); check(state().includes('0 ejercicios comprobados'));",
     "await restore(original); check(state().includes('1 ejercicios comprobados'));",
+    "check(document.querySelector('#lang-select') && document.querySelector('#theme-select'));",
+    "change(document.querySelector('#theme-select'), 'dark', 'change'); check(document.documentElement.dataset.theme === 'dark');",
+    "change(document.querySelector('#theme-select'), 'light', 'change'); check(document.documentElement.dataset.theme === 'light');",
+    "change(document.querySelector('#theme-select'), 'system', 'change');",
+    "change(document.querySelector('#lang-select'), 'en', 'change'); check(document.documentElement.lang === 'en' && document.querySelector('h1').textContent === 'Engineering Lab');",
+    "change(document.querySelector('#lang-select'), 'es', 'change'); check(document.documentElement.lang === 'es' && document.querySelector('h1').textContent === 'Laboratorio de ingeniería');",
     "check(performance.getEntriesByType('resource').every(entry => entry.name.startsWith('file:')));",
     "location.hash = '#reopened'; location.reload();",
     "})().catch(error => { document.body.dataset.smoke = error.message; });"

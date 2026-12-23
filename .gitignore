@@ -3,3 +3,4 @@
 *.progress.json
 .env
 .env.*
+/artifacts/

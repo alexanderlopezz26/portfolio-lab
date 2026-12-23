@@ -1,1 +1,1 @@
-{"name":"portfolio-lab","version":"0.2.0","private":true,"type":"module","engines":{"node":">=24 <25"},"scripts":{"test":"node --test","refresh":"node scripts/refresh.mjs"}}
+{"name":"portfolio-lab","version":"0.2.0","private":true,"type":"module","engines":{"node":">=24 <25"},"scripts":{"test":"node --test","refresh":"node scripts/refresh.mjs","atlas":"python -I -B scripts/build-atlas.py --mode local"}}
