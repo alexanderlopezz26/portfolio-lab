@@ -20,8 +20,24 @@
 <label for="theme-select"><span data-i18n="selector.theme">Tema</span><select id="theme-select" name="theme" aria-label="Tema de apariencia" data-i18n-aria-label="selector.theme.aria"><option value="system" data-i18n="theme.system">Sistema</option><option value="light" data-i18n="theme.light">Claro</option><option value="dark" data-i18n="theme.dark">Oscuro</option></select></label>
 </div>
 <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="atlas.html">Atlas de arquitectura</a><a href="#academy">Academia y laboratorio</a><a href="#estudio">Ruta de estudio</a><a href="#mantenimiento">Mantenimiento</a><a href="docs/architecture.html" data-app="docs/architecture.html">Arquitectura de PortfolioLab</a></nav></aside>
-<main id="main" tabindex="-1"><header><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p>Consulta cada proyecto, abre su arquitectura y revisa qué evidencia respalda su estado.</p></header>
+<main id="main" tabindex="-1"><header class="hero-header"><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p class="hero-lead">Explora 5 sistemas completos de software industrial y operativo con arquitectura verificable, benchmarks reproducibles y CI/CD.</p>
+<div class="hero-metrics" aria-label="Resumen del portafolio">
+  <div class="hero-metric"><strong>5</strong><span>Sistemas en producción</span></div>
+  <div class="hero-metric"><strong>Python + Node 24</strong><span>Django, SQLite y PostgreSQL</span></div>
+  <div class="hero-metric"><strong>HTTPS + SAST</strong><span>CI/CD y seguridad verificada</span></div>
+  <div class="hero-metric"><strong>MIT</strong><span>Código abierto auditable</span></div>
+</div></header>
 <section id="catalogo" aria-labelledby="catalog-title"><h2 id="catalog-title">Catálogo de proyectos</h2>
+<div class="tag-filters" id="tag-filters" role="group" aria-label="Filtrar por especialidad">
+  <button type="button" class="tag-pill" data-tag="" aria-pressed="true">Todos</button>
+  <button type="button" class="tag-pill" data-tag="python" aria-pressed="false">Python</button>
+  <button type="button" class="tag-pill" data-tag="django" aria-pressed="false">Django</button>
+  <button type="button" class="tag-pill" data-tag="nodejs" aria-pressed="false">Node.js 24</button>
+  <button type="button" class="tag-pill" data-tag="ocr" aria-pressed="false">OCR / IDP</button>
+  <button type="button" class="tag-pill" data-tag="vision" aria-pressed="false">Visión AOI</button>
+  <button type="button" class="tag-pill" data-tag="optimizacion" aria-pressed="false">Optimización</button>
+  <button type="button" class="tag-pill" data-tag="scada" aria-pressed="false">SCADA / OEE</button>
+</div>
 <div class="filters"><label>Buscar proyectos y conceptos<input id="search" type="search" autocomplete="off" placeholder="Ej. PostgreSQL, OCR, OEE (Ctrl+K)" aria-controls="projects"></label>
 <label>Estado de referencias<select id="filter"><option value="">Todos</option><option>Coinciden</option><option>Distintas; distancia desconocida</option><option>Desconocida</option></select></label></div>
 <p id="status" role="status" aria-live="polite"></p>
