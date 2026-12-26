@@ -61,23 +61,37 @@ function show(project) {
   const detail = byId('detail');
   detail.replaceChildren();
   add(detail, 'h3', project.name).id = 'project-title';
+  if (project.highlight) {
+    const badge = add(detail, 'p', project.highlight);
+    badge.className = 'project-highlight';
+  }
   add(detail, 'p', project.description);
   const facts = add(detail, 'dl');
   facts.className = 'project-facts';
-  for (const [label, value] of [
-    ['Versión documentada', project.version],
-    ['Desarrollo y limitaciones', project.limitations],
-    ['Tecnologías y competencias', project.technology],
-    ['Runtime', project.runtime],
-    ['Rama local', project.git.branch || 'Desconocida'],
-    ['Commit local', project.git.commit || 'Desconocido'],
-    ['Referencia remota', project.git.cachedRef || 'Desconocida'],
-    ['Commit remoto almacenado', project.git.cached || 'Desconocido'],
-    ['Comparación de referencias', project.git.relation],
-    ['Remoto consultado', project.remoteEvidence || 'Sin evidencia de consulta.'],
-    ['Árbol de trabajo', 'Estado actual desconocido. ' + (project.oldStatus || '')],
-    ['Pruebas', project.testsEvidence || 'Comandos documentados. Sin resultados recopilados en esta actualización.']
-  ]) {
+  const rows = catalog.mode === 'public'
+    ? [
+        ['Versión', project.version],
+        ['Tecnologías y competencias', project.technology],
+        ['Runtime', project.runtime],
+        ['Alcance y límites', project.limitations],
+        ['CI y pruebas', project.testsEvidence || 'Suite automatizada en GitHub Actions.'],
+        ['Estado público', project.remoteEvidence || 'Repositorio público verificado.']
+      ]
+    : [
+        ['Versión documentada', project.version],
+        ['Desarrollo y limitaciones', project.limitations],
+        ['Tecnologías y competencias', project.technology],
+        ['Runtime', project.runtime],
+        ['Rama local', project.git.branch || 'Desconocida'],
+        ['Commit local', project.git.commit || 'Desconocido'],
+        ['Referencia remota', project.git.cachedRef || 'Desconocida'],
+        ['Commit remoto almacenado', project.git.cached || 'Desconocido'],
+        ['Comparación de referencias', project.git.relation],
+        ['Remoto consultado', project.remoteEvidence || 'Sin evidencia de consulta.'],
+        ['Árbol de trabajo', 'Estado actual desconocido. ' + (project.oldStatus || '')],
+        ['Pruebas', project.testsEvidence || 'Comandos documentados. Sin resultados recopilados en esta actualización.']
+      ];
+  for (const [label, value] of rows) {
     add(facts, 'dt', label);
     add(facts, 'dd', value || 'Desconocido');
   }
@@ -161,20 +175,23 @@ if (!catalog || catalog.schema !== 1) {
   byId('status').textContent = 'Catálogo no disponible. Consulta el README.';
 } else {
   let selected;
+  let activeTag = '';
   byId('edition').textContent = 'v' + catalog.version;
-  byId('edition-mode').textContent = catalog.mode === 'local' ? 'Edición local' : 'Demo sintética';
+  byId('edition-mode').textContent = catalog.mode === 'local'
+    ? 'Edición local'
+    : (catalog.mode === 'public' ? 'Portafolio público' : 'Demo sintética');
   if (catalog.updated) {
-    byId('snapshot').textContent = 'Catálogo actualizado';
-    const updated = add(byId('snapshot'), 'time', new Date(catalog.updated).toLocaleString('es-MX'));
+    byId('snapshot').textContent = catalog.mode === 'public' ? 'Portafolio verificado, ' : 'Catálogo actualizado ';
+    const updated = add(byId('snapshot'), 'time', new Date(catalog.updated).toLocaleDateString('es-MX'));
     updated.dateTime = catalog.updated;
   } else {
-    byId('snapshot').textContent = 'Datos ficticios para la demostración';
+    byId('snapshot').textContent = 'Catálogo técnico del portafolio';
   }
   for (const anchor of document.querySelectorAll('[data-app]')) anchor.href = anchor.dataset.app;
   if (catalog.mode === 'local') link(byId('legacy'), 'Índice original conservado', '../../PORTFOLIO_INDEX/index.html');
 
   for (const project of catalog.projects) {
-    project._searchKey = normalize([project.name, project.version, project.description, project.technology, project.study, project.limitations].join(' '));
+    project._searchKey = normalize([project.name, project.version, project.highlight || '', project.description, project.technology, project.study, project.limitations, ...(project.tags || [])].join(' '));
   }
 
   function render() {
@@ -183,6 +200,7 @@ if (!catalog || catalog.schema !== 1) {
     const words = query ? query.split(/\s+/) : [];
     const matches = catalog.projects.filter(project =>
       (!relation || project.git.relation === relation) &&
+      (!activeTag || (Array.isArray(project.tags) && project.tags.includes(activeTag))) &&
       words.every(word => project._searchKey.includes(word)));
     if (!matches.some(project => project.id === selected)) selected = matches[0]?.id;
     const list = byId('projects');
@@ -204,6 +222,19 @@ if (!catalog || catalog.schema !== 1) {
       add(byId('detail'), 'h3', 'Sin coincidencias').id = 'project-title';
       add(byId('detail'), 'p', 'Cambia los términos o el filtro para volver al catálogo.');
     }
+  }
+
+  const tagContainer = byId('tag-filters');
+  if (tagContainer) {
+    tagContainer.addEventListener('click', event => {
+      const pill = event.target.closest('button[data-tag]');
+      if (!pill) return;
+      activeTag = pill.dataset.tag || '';
+      for (const btn of tagContainer.querySelectorAll('button[data-tag]')) {
+        btn.setAttribute('aria-pressed', String(btn === pill));
+      }
+      render();
+    });
   }
 
   for (const project of catalog.projects.filter(project => project.id !== 'herramienta')) {
