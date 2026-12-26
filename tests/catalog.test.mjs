@@ -110,4 +110,8 @@ test('los activos públicos no exponen rutas locales y _headers define HSTS y CS
     const content = await readFile(path.join(root, rel), 'utf8');
     assert.doesNotMatch(content, /[A-Za-z]:\\|file:\/\/\/|\/Users\/|AGENTS\.md|PORTFOLIO_GUIDE\.md/);
   }
+  const pubCatalog = await readFile(path.join(root, 'demo/catalog.js'), 'utf8');
+  for (const expectedName of ['DocOps QA', 'DecisionOps', 'InventoryOps', 'AutoPack', 'VisionLine Edge QA']) {
+    assert.match(pubCatalog, new RegExp(expectedName));
+  }
 });
