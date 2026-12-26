@@ -2,6 +2,12 @@
 
 All notable changes to **PortfolioLab** are documented in this file. Prebuilt portable archives are published under [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases).
 
+## v0.4.1 — 2026-12-26
+
+### Security
+- Added strict URL scheme allow-listing (`https:`, `http:`, `file:`, or relative paths) in `app.js` `link()` helper to block `javascript:` / `data:` / `vbscript:` URIs.
+- Added `<meta name="referrer" content="no-referrer">` to `index.html`, hardened `browserData()` serialization escaping (`<`, `>`, `&`, `\u2028`, `\u2029`) in `scripts/catalog.mjs`, and replaced predictable PID temp files in `scripts/build-atlas.py` with `tempfile.mkstemp` + symlink target rejection.
+
 ## v0.4.0 — 2026-12-26
 
 ### Performance

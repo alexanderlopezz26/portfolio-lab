@@ -1245,10 +1245,16 @@ def serialize_summary_js(data: dict) -> str:
 
 
 def write_atomic(target: Path, content: str) -> None:
+    if target.is_symlink():
+        raise ValueError(f"Refusing to overwrite symlink target: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+    import tempfile
+
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=str(target.parent))
+    tmp = Path(tmp_name)
     try:
-        tmp.write_text(content, encoding="utf-8", newline="\n")
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
         tmp.replace(target)
     finally:
         if tmp.exists():
