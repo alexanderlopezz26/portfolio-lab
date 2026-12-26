@@ -11,8 +11,12 @@ function add(parent, tag, text) {
 }
 
 function link(parent, label, url) {
+  const safe = typeof url === 'string' ? url.trim() : '';
+  if (!safe || (/^[a-z][a-z0-9+.-]*:/i.test(safe) && !/^(https?|file):/i.test(safe))) {
+    return add(parent, 'span', label);
+  }
   const anchor = add(parent, 'a', label);
-  anchor.href = url;
+  anchor.href = safe;
   return anchor;
 }
 
