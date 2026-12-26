@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, symlink, rm, realpath } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, symlink, rm, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -96,4 +96,18 @@ test('retirar un handoff temporal conserva su evento sin invalidar fuentes perma
   assert.equal(after.projects[0].needsReview, false);
   assert.deepEqual(after.projects[0].history.at(-1).changes, ['docs/REVIEW_HANDOFF.md']);
   assert.equal(sourceDigest(before.projects[0].sources), sourceDigest(after.projects[0].sources));
+});
+
+test('los activos públicos no exponen rutas locales y _headers define HSTS y CSP', async () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const headers = await readFile(path.join(root, '_headers'), 'utf8');
+  assert.match(headers, /Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload/);
+  assert.match(headers, /frame-ancestors 'none'/);
+  assert.match(headers, /X-Frame-Options:\s*DENY/);
+  assert.match(headers, /Permissions-Policy:/);
+
+  for (const rel of ['demo/catalog.js', 'demo/atlas-summary.js']) {
+    const content = await readFile(path.join(root, rel), 'utf8');
+    assert.doesNotMatch(content, /[A-Za-z]:\\|file:\/\/\/|\/Users\/|AGENTS\.md|PORTFOLIO_GUIDE\.md/);
+  }
 });

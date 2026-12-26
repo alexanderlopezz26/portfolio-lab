@@ -63,5 +63,6 @@ GitHub Actions (`.github/workflows/ci.yml`) valida en `windows-latest`:
 2. Sintaxis JavaScript (`node --check`) en todos los módulos y scripts.
 3. Suite completa `node --test`, parseo y pruebas del lanzador PowerShell (`scripts/test-launcher.ps1`).
 4. Smoke test responsivo en **Microsoft Edge headless** en escritorio (`1440×1000`) y móvil (`390×844`).
+5. **Despliegue estático seguro**: listo para **Cloudflare Pages** (incluye `_headers` con HSTS preload, CSP `frame-ancestors 'none'` y `Permissions-Policy`) o **GitHub Pages** con HTTPS automático sin tarjeta.
 
 Consulta [CHANGELOG.md](CHANGELOG.md) *(en inglés)* y [SECURITY.md](SECURITY.md) *(en inglés)*. Licencia [MIT](LICENSE).

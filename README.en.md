@@ -63,5 +63,6 @@ GitHub Actions (`.github/workflows/ci.yml`) verifies on `windows-latest`:
 2. JavaScript syntax (`node --check`) across all frontend modules and scripts.
 3. Complete `node --test` suite plus PowerShell launcher parsing and checks (`scripts/test-launcher.ps1`).
 4. Responsive **Microsoft Edge headless** smoke tests on desktop (`1440×1000`) and mobile (`390×844`).
+5. **Static HTTPS hosting**: ready for **Cloudflare Pages** (includes `_headers` with HSTS preload, CSP `frame-ancestors 'none'`, and `Permissions-Policy`) or **GitHub Pages** with automatic HTTPS and zero credit card.
 
 See [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).

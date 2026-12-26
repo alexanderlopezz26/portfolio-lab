@@ -17,6 +17,10 @@ function link(parent, label, url) {
   }
   const anchor = add(parent, 'a', label);
   anchor.href = safe;
+  if (/^https?:/i.test(safe)) {
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+  }
   return anchor;
 }
 
