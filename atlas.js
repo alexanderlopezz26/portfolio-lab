@@ -68,7 +68,13 @@
     map.get(key).push(value);
   }
 
-  for (const node of data.nodes) index(children, node.parent, node);
+  const stripDiacritics = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const systemMap = new Map(data.systems.map(system => [system.id, system]));
+
+  for (const node of data.nodes) {
+    node._searchKey = stripDiacritics(node.name + ' ' + (node.path || '') + ' ' + (node.module || ''));
+    index(children, node.parent, node);
+  }
   for (const edge of data.edges) {
     index(incoming, edge.target, edge);
     index(outgoing, edge.origin, edge);
@@ -77,7 +83,7 @@
   const from = id => outgoing.get(id) || [];
   const to = id => incoming.get(id) || [];
   const owned = id => children.get(id) || [];
-  const systemOf = id => data.systems.find(system => system.id === id);
+  const systemOf = id => systemMap.get(id);
   const line = n => (n ? 'L' + n : '');
   const label = node => node.name + (node.line && node.kind !== 'file' ? ' (' + line(node.line) + ')' : '');
 
@@ -283,7 +289,7 @@
   }
 
   function renderTree() {
-    const search = $('search').value.trim().toLocaleLowerCase('es');
+    const search = stripDiacritics($('search').value.trim());
     const kind = $('kind').value;
     const level = $('level').value;
     const area = $('tree');
@@ -296,7 +302,7 @@
       (!state.system || node.system === state.system) &&
       (!kind || node.kind === kind) &&
       (level !== 'files' || !['class', 'function', 'method'].includes(node.kind)) &&
-      (!search || (node.name + ' ' + (node.path || '') + ' ' + (node.module || '')).toLocaleLowerCase('es').includes(search))
+      (!search || node._searchKey.includes(search))
     );
 
     $('treeStatus').textContent = matches.length + ' elementos visibles';
@@ -744,8 +750,12 @@
     kindSelect.append(opt);
   }
 
+  let searchDebounce = null;
   $('reset').addEventListener('click', reset);
-  $('search').addEventListener('input', renderTree);
+  $('search').addEventListener('input', () => {
+    if (searchDebounce) clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(renderTree, 120);
+  });
   $('kind').addEventListener('change', renderTree);
   $('level').addEventListener('change', renderTree);
   $('relation').addEventListener('change', () => { state.graphPage = 0; renderCanvas(); });

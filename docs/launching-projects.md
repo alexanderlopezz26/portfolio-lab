@@ -24,8 +24,6 @@ El lanzador requiere PowerShell 7. No instala runtimes, paquetes ni herramientas
 | DocOps QA | http://127.0.0.1:8002 | Entorno virtual, PostgreSQL 18 local y Tesseract para OCR |
 | VisionLine | http://127.0.0.1:8003 | Entorno virtual y PostgreSQL local dedicado |
 
-DevelopAnything se abre como carpeta/skill. No es una aplicación que se deba iniciar con un servidor.
-
 ## Diagnóstico previo
 
 Selecciona **Comprobar rutas y runtimes** desde el menú o ejecuta `pwsh -NoProfile -File scripts/portfolio.ps1 -CheckOnly`. La comprobación es de solo lectura: no inicia servicios, no ejecuta migraciones y no lee contraseñas ni archivos de entorno. Informa qué repositorios, runtimes, binarios y puertos encuentra.

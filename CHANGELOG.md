@@ -2,6 +2,15 @@
 
 All notable changes to **PortfolioLab** are documented in this file. Prebuilt portable archives are published under [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases).
 
+## v0.4.0 — 2026-12-26
+
+### Performance
+- Precomputed normalized ASCII `_searchKey` indexes in `atlas.js` and `app.js` with `120 ms` input debounce and $O(1)$ `Map` system lookup (`systemMap`), removing per-keystroke ICU `.toLocaleLowerCase('es')` scans over thousands of Atlas nodes.
+
+### Added / Improved
+- Upgraded command copy buttons to 1-click `navigator.clipboard.writeText` with animated confirmation and range-selection fallback, plus `Ctrl+K` / `Cmd+K` quick search shortcut.
+- Cleaned internal tool references from `index.html` and `docs/launching-projects.md`, and synced `package.json` and UI edition to `v0.4.0`.
+
 ## v0.3.1 — 2026-12-23
 
 ### Added
