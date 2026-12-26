@@ -59,7 +59,7 @@ try {
     "document.querySelector('input[name=academy-answer][value=\"0\"]').click(); click('Comprobar respuesta'); check(feedback().includes('Aún no'));",
     "click('Mostrar siguiente pista'); check(document.querySelector('#lesson ol li').textContent.includes('factibilidad'));",
     "document.querySelector('input[name=academy-answer][value=\"1\"]').click(); click('Comprobar respuesta'); check(feedback().includes('Correcto'));",
-    "check(document.querySelector('#lesson a').href.endsWith('PORTFOLIO_GUIDE.md'));",
+    "check(document.querySelector('#lesson a').href.endsWith('README.md'));",
     "document.querySelector('#lesson details').open = true; check(document.querySelector('#lesson details p').textContent.includes('logran 12'));",
     "click('Comparar selección óptima y voraz'); check(document.querySelector('#lab-result').textContent === '');",
     "document.querySelector('#lab-prediction').value = '12'; click('Comparar selección óptima y voraz');",

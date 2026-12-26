@@ -212,11 +212,7 @@ if (!catalog || catalog.schema !== 1) {
   };
   window.addEventListener('hashchange', updateNavigation);
   updateNavigation();
-  let searchDebounce = null;
-  byId('search').addEventListener('input', () => {
-    if (searchDebounce) clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(render, 100);
-  });
+  byId('search').addEventListener('input', render);
   byId('filter').addEventListener('change', render);
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
