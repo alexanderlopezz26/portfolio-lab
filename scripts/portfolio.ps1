@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [ValidateSet('autopack','inventoryops','docops','visionline','decisionops')]
     [string]$RunProject,
@@ -658,7 +658,7 @@ function Open-DevelopAnything {
         throw 'No se encontró DevelopAnything.'
     }
     Start-Process -FilePath 'explorer.exe' -ArgumentList $root
-    Write-Host 'DevelopAnything es una skill de Codex, no un servidor de aplicación.'
+    Write-Host 'DevelopAnything es una carpeta de skill local, no un servidor de aplicación.'
 }
 
 function Show-Status {

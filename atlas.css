@@ -443,3 +443,9 @@ footer {
   #tree { max-height: 260px; }
   .systems { grid-template-columns: 1fr; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

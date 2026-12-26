@@ -28,9 +28,18 @@ function commands(parent, label, text) {
   add(parent, 'h4', label);
   const pre = add(parent, 'pre', text);
   pre.tabIndex = 0;
-  const select = add(parent, 'button', 'Seleccionar comandos');
-  select.type = 'button';
-  select.addEventListener('click', () => {
+  const copyBtn = add(parent, 'button', 'Copiar comandos');
+  copyBtn.type = 'button';
+  copyBtn.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copiado ✓';
+        byId('status').textContent = 'Comandos copiados al portapapeles.';
+        setTimeout(() => { copyBtn.textContent = 'Copiar comandos'; }, 1800);
+        return;
+      }
+    } catch {}
     const range = document.createRange();
     range.selectNodeContents(pre);
     const selection = window.getSelection();
@@ -156,12 +165,17 @@ if (!catalog || catalog.schema !== 1) {
   for (const anchor of document.querySelectorAll('[data-app]')) anchor.href = anchor.dataset.app;
   if (catalog.mode === 'local') link(byId('legacy'), 'Índice original conservado', '../../PORTFOLIO_INDEX/index.html');
 
+  for (const project of catalog.projects) {
+    project._searchKey = normalize([project.name, project.version, project.description, project.technology, project.study, project.limitations].join(' '));
+  }
+
   function render() {
     const query = normalize(byId('search').value.trim());
     const relation = byId('filter').value;
+    const words = query ? query.split(/\s+/) : [];
     const matches = catalog.projects.filter(project =>
       (!relation || project.git.relation === relation) &&
-      query.split(/\s+/).every(word => normalize([project.name, project.version, project.description, project.technology, project.study, project.limitations].join(' ')).includes(word)));
+      words.every(word => project._searchKey.includes(word)));
     if (!matches.some(project => project.id === selected)) selected = matches[0]?.id;
     const list = byId('projects');
     list.replaceChildren();
@@ -200,5 +214,12 @@ if (!catalog || catalog.schema !== 1) {
   updateNavigation();
   byId('search').addEventListener('input', render);
   byId('filter').addEventListener('change', render);
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      const input = byId('search');
+      if (input) { input.focus(); input.select(); }
+    }
+  });
   render();
 }
