@@ -10,6 +10,7 @@ All notable changes to **PortfolioLab** are documented in this file. Prebuilt po
 - Added static HTTP security `_headers` (HSTS preload, CSP `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`) for Cloudflare Pages, enforced `rel="noopener noreferrer"` on external links in `app.js`, and added automated privacy checks preventing local paths or internal docs in `demo/` assets.
 - Replaced placeholder demo catalog with the curated public catalog of all 5 flagship repositories (`DocOps QA`, `DecisionOps`, `InventoryOps`, `AutoPack`, `VisionLine Edge QA`), added Open Graph / Twitter SEO metadata, `robots.txt`, `Ctrl+K` hint, and `.github/workflows/deploy-pages.yml` for zero-card GitHub Pages hosting.
 - Upgraded PortfolioLab to an editorial public engineering showcase: real public Architecture Atlas summaries (`demo/atlas-summary.js`), interactive stack/domain filter pills, portfolio KPI hero strip, per-project highlight badges, and clean public-mode fact cards (removing synthetic/unknown local-audit strings).
+- Redesigned appearance controls across `index.html` and `atlas.html` with a 3-state segmented control (System / Light / Dark) and circular `document.startViewTransition()` clip-path reveal, refined file inputs & tactile states, and streamlined mobile navigation into a compact horizontal pill rail (preserving >=44px touch targets).
 
 ## v0.4.0 — 2026-12-26
 
