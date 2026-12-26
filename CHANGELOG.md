@@ -7,6 +7,7 @@ All notable changes to **PortfolioLab** are documented in this file. Prebuilt po
 ### Security
 - Added strict URL scheme allow-listing (`https:`, `http:`, `file:`, or relative paths) in `app.js` `link()` helper to block `javascript:` / `data:` / `vbscript:` URIs.
 - Added `<meta name="referrer" content="no-referrer">` to `index.html`, hardened `browserData()` serialization escaping (`<`, `>`, `&`, `\u2028`, `\u2029`) in `scripts/catalog.mjs`, and replaced predictable PID temp files in `scripts/build-atlas.py` with `tempfile.mkstemp` + symlink target rejection.
+- Added static HTTP security `_headers` (HSTS preload, CSP `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`) for Cloudflare Pages, enforced `rel="noopener noreferrer"` on external links in `app.js`, and added automated privacy checks preventing local paths or internal docs in `demo/` assets.
 
 ## v0.4.0 — 2026-12-26
 
