@@ -60,17 +60,42 @@ function commands(parent, label, text) {
 function show(project) {
   const detail = byId('detail');
   detail.replaceChildren();
-  add(detail, 'h3', project.name).id = 'project-title';
+  const titleRow = add(detail, 'div');
+  titleRow.className = 'detail-title-row';
+  add(titleRow, 'h3', project.name).id = 'project-title';
+  if (project.pageUrl) {
+    const pageCta = link(titleRow, 'Abrir ficha técnica independiente', project.pageUrl);
+    pageCta.className = 'atlas-cta';
+  }
   if (project.highlight) {
     const badge = add(detail, 'p', project.highlight);
     badge.className = 'project-highlight';
   }
+  if (project.problem) {
+    const prob = add(detail, 'p', project.problem);
+    prob.className = 'project-problem';
+  }
   add(detail, 'p', project.description);
+  if (Array.isArray(project.verificationMatrix) && project.verificationMatrix.length) {
+    const levels = catalog.verificationLevels || {};
+    const counts = new Map();
+    for (const item of project.verificationMatrix) {
+      counts.set(item.status, (counts.get(item.status) || 0) + 1);
+    }
+    const strip = add(detail, 'div');
+    strip.className = 'verification-strip';
+    strip.setAttribute('aria-label', 'Resumen de niveles de verificación');
+    for (const [statusKey, count] of counts.entries()) {
+      const meta = levels[statusKey] || { label: statusKey, tone: 'neutral' };
+      const pill = add(strip, 'span', meta.label + ': ' + count);
+      pill.className = 'status-badge tone-' + meta.tone;
+    }
+  }
   const facts = add(detail, 'dl');
   facts.className = 'project-facts';
   const rows = catalog.mode === 'public'
     ? [
-        ['Versión', project.version],
+        ['Release publicada', project.version],
         ['Tecnologías y competencias', project.technology],
         ['Runtime', project.runtime],
         ['Alcance y límites', project.limitations],
@@ -96,6 +121,10 @@ function show(project) {
     add(facts, 'dd', value || 'Desconocido');
   }
   for (const item of project.links) link(detail, item.label, item.url);
+  if (project.downloadableSample) {
+    const dl = link(detail, project.downloadableSample.label, project.downloadableSample.file);
+    dl.download = project.downloadableSample.file.split('/').pop();
+  }
   const atlasInfo = globalThis.PORTFOLIO_ATLAS_SUMMARY?.projects?.[project.id];
   if (atlasInfo?.summary) {
     const box = add(detail, 'section');

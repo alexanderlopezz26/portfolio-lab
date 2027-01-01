@@ -165,15 +165,59 @@
     node(pane, 'h4', 'Conceptos clave');
     list(pane, lesson.concepts);
     node(pane, 'p', lesson.explanation);
+    if (Array.isArray(lesson.algorithmSteps) && lesson.algorithmSteps.length) {
+      node(pane, 'h4', 'Algoritmo paso a paso');
+      list(pane, lesson.algorithmSteps);
+    }
+    if (Array.isArray(lesson.solutionComparison) && lesson.solutionComparison.length) {
+      const cmpBox = node(pane, 'div');
+      cmpBox.className = 'academy-comparison';
+      node(cmpBox, 'h4', 'Comparación de soluciones y compromisos');
+      const wrap = node(cmpBox, 'div');
+      wrap.className = 'table-wrapper';
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', 'Comparación de soluciones algorítmicas');
+      const table = node(wrap, 'table');
+      table.className = 'data-table';
+      table.style.setProperty('--label-1', '"Enfoque"');
+      table.style.setProperty('--label-2', '"Complejidad"');
+      table.style.setProperty('--label-3', '"Fortaleza"');
+      table.style.setProperty('--label-4', '"Modo de fallo"');
+      const thead = node(table, 'thead');
+      const trh = node(thead, 'tr');
+      for (const h of ['Enfoque', 'Complejidad', 'Fortaleza', 'Modo de fallo']) node(trh, 'th', h);
+      const tbody = node(table, 'tbody');
+      for (const row of lesson.solutionComparison) {
+        const tr = node(tbody, 'tr');
+        node(tr, 'th', row.approach);
+        node(tr, 'td', row.complexity);
+        node(tr, 'td', row.strength);
+        node(tr, 'td', row.failureMode);
+      }
+    }
     node(pane, 'p', lesson.example);
     const references = node(pane, 'p');
+    const guide = node(references, 'a', 'Guía técnica de PortfolioLab');
+    guide.href = root.dataset.guide;
+    if (lesson.realProjectMapping) {
+      const map = lesson.realProjectMapping;
+      if (map.productPage) {
+        const pLink = node(references, 'a', 'Ficha técnica del producto real');
+        pLink.href = map.productPage;
+      }
+      if (map.atlasProject) {
+        const aLink = node(references, 'a', 'Explorar módulos en Atlas');
+        aLink.href = 'atlas.html#project=' + encodeURIComponent(map.atlasProject);
+      }
+      const mapNote = node(pane, 'p', 'Conexión con código real (' + map.files.join(', ') + '): ' + map.note);
+      mapNote.className = 'muted-note';
+    }
     for (const reference of project?.links ?? []) {
       if (!lesson.sources.includes(reference.label) && reference.label !== 'Arquitectura interactiva') continue;
       const link = node(references, 'a', reference.label);
       link.href = reference.url;
     }
-    const guide = node(references, 'a', 'Guía técnica de PortfolioLab');
-    guide.href = root.dataset.guide;
     node(pane, 'h4', 'Comprueba tu predicción');
     const question = node(pane, 'fieldset');
     node(question, 'legend', lesson.activity.prompt);
@@ -210,6 +254,8 @@
     node(solution, 'p', lesson.activity.solution);
     node(solution, 'p', lesson.activity.rubric);
     if (lesson.lab === 'mochila-plazos') mountLab(pane);
+    else if (lesson.lab === 'umbral-confusion') mountThresholdLab(pane);
+    else if (lesson.lab === 'demanda-sba') mountDemandLab(pane);
     const annotations = node(pane, 'details');
     node(annotations, 'summary', 'Progreso y notas');
     const completed = field(annotations, 'Lectura completada', 'input');
@@ -287,6 +333,108 @@
         announce.textContent = error.message;
       }
     });
+  }
+
+  function mountThresholdLab(parent) {
+    const panel = node(parent, 'section');
+    panel.className = 'academy-lab-card';
+    node(panel, 'h4', 'Laboratorio reproducible: umbral y matriz de confusión');
+    node(panel, 'p', 'Ajusta el umbral congelado sobre puntuaciones sintéticas (formato: score,clase donde 1=defecto y 0=normal) y observa el impacto real en Recall, Precision, F1 y Falsos Positivos.');
+    const threshold = field(panel, 'Umbral operativo (0.00 a 1.00)', 'input');
+    threshold.type = 'number';
+    threshold.step = '0.05';
+    threshold.min = '0';
+    threshold.max = '1';
+    threshold.value = '0.60';
+    const dataInput = field(panel, 'Muestras (score,etiqueta)', 'textarea');
+    dataInput.rows = 4;
+    dataInput.maxLength = 800;
+    dataInput.value = '0.91,1\n0.64,1\n0.68,0\n0.22,0\n0.78,1\n0.35,0';
+    const out = node(panel, 'div');
+    const calc = () => {
+      out.replaceChildren();
+      const th = Number(threshold.value);
+      if (!Number.isFinite(th) || th < 0 || th > 1) {
+        node(out, 'p', 'Introduce un umbral válido entre 0 y 1.');
+        return;
+      }
+      let tp = 0, fp = 0, fn = 0, tn = 0;
+      const lines = dataInput.value.trim().split(/\r?\n/).filter(Boolean);
+      for (const raw of lines) {
+        const [sStr, yStr] = raw.split(',').map(v => v.trim());
+        const score = Number(sStr);
+        const y = Number(yStr);
+        if (!Number.isFinite(score) || (y !== 0 && y !== 1)) {
+          node(out, 'p', 'Formato inválido en fila: ' + raw + '. Usa score,0 o score,1.');
+          return;
+        }
+        const pred = score >= th ? 1 : 0;
+        if (pred === 1 && y === 1) tp++;
+        else if (pred === 1 && y === 0) fp++;
+        else if (pred === 0 && y === 1) fn++;
+        else tn++;
+      }
+      const precision = tp + fp ? tp / (tp + fp) : 0;
+      const recall = tp + fn ? tp / (tp + fn) : 0;
+      const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
+      const fpr = fp + tn ? fp / (fp + tn) : 0;
+      node(out, 'p', 'TP=' + tp + ', FP=' + fp + ', FN=' + fn + ', TN=' + tn + ' | Recall: ' + (recall * 100).toFixed(1) + '%, Precision: ' + (precision * 100).toFixed(1) + '%, F1: ' + (f1 * 100).toFixed(1) + '%, FPR: ' + (fpr * 100).toFixed(1) + '%.');
+    };
+    button(panel, 'Evaluar umbral', calc);
+    calc();
+  }
+
+  function mountDemandLab(parent) {
+    const panel = node(parent, 'section');
+    panel.className = 'academy-lab-card';
+    node(panel, 'h4', 'Laboratorio reproducible: comparador Croston-SBA vs Promedio móvil');
+    node(panel, 'p', 'Introduce una serie diaria de demanda intermitente separada por comas y compara Naive, Promedio móvil y Croston-SBA con factor de suavizado alfa.');
+    const seriesInput = field(panel, 'Serie de demanda diaria (valores enteros >= 0)', 'input');
+    seriesInput.value = '0, 0, 12, 0, 0, 0, 10, 0, 0, 14, 0, 0';
+    const alphaInput = field(panel, 'Factor alfa (0.05 a 0.50)', 'input');
+    alphaInput.type = 'number';
+    alphaInput.step = '0.05';
+    alphaInput.min = '0.05';
+    alphaInput.max = '0.50';
+    alphaInput.value = '0.20';
+    const out = node(panel, 'div');
+    const calc = () => {
+      out.replaceChildren();
+      const nums = seriesInput.value.split(',').map(v => Number(v.trim()));
+      const alpha = Number(alphaInput.value);
+      if (!nums.length || nums.some(n => !Number.isFinite(n) || n < 0) || !Number.isFinite(alpha) || alpha <= 0 || alpha > 1) {
+        node(out, 'p', 'Revisa que todos los valores sean números >= 0 y alfa esté entre 0.05 y 0.50.');
+        return;
+      }
+      const naive = nums[nums.length - 1];
+      const ma = nums.reduce((a, b) => a + b, 0) / nums.length;
+      const nonZero = nums.filter(n => n > 0);
+      if (!nonZero.length) {
+        node(out, 'p', 'Serie sin demanda positiva: todos los métodos pronostican 0.');
+        return;
+      }
+      let z = nonZero[0];
+      let p = Math.max(1, nums.length / nonZero.length);
+      let q = 0;
+      let started = false;
+      for (const d of nums) {
+        q++;
+        if (d > 0) {
+          if (!started) { z = d; started = true; }
+          else {
+            z = z + alpha * (d - z);
+            p = p + alpha * (q - p);
+          }
+          q = 0;
+        }
+      }
+      const croston = z / p;
+      const sba = (1 - alpha / 2) * croston;
+      const adi = nums.length / nonZero.length;
+      node(out, 'p', 'ADI: ' + adi.toFixed(2) + ' días/pedido | Naive: ' + naive.toFixed(2) + ' | Promedio móvil: ' + ma.toFixed(2) + '/día | Croston clásico: ' + croston.toFixed(2) + '/día | Croston-SBA: ' + sba.toFixed(2) + '/día.');
+    };
+    button(panel, 'Comparar pronósticos', calc);
+    calc();
   }
 
   topic.addEventListener('change', () => { populateRoutes(); populateLessons(); render(true); });

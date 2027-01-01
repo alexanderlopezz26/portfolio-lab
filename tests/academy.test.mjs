@@ -10,7 +10,12 @@ const { parse, solve } = globalThis.PortfolioOptimization;
 test('valida lecciones, conserva IDs y rechaza duplicados', () => {
   const content = globalThis.PortfolioLessons;
   const lessons = core.validateContent(content);
-  assert.equal(lessons.length, 3);
+  assert.equal(lessons.length, 6);
+  for (const lesson of lessons) {
+    assert.ok(Array.isArray(lesson.algorithmSteps) && lesson.algorithmSteps.length >= 3, `Faltan pasos de algoritmo en ${lesson.id}`);
+    assert.ok(Array.isArray(lesson.solutionComparison) && lesson.solutionComparison.length >= 3, `Falta comparación de soluciones en ${lesson.id}`);
+    assert.ok(lesson.realProjectMapping?.productPage && lesson.realProjectMapping?.files?.length >= 2, `Falta vínculo real en ${lesson.id}`);
+  }
   const duplicate = structuredClone(content);
   duplicate.routes.push(duplicate.routes[0]);
   assert.throws(() => core.validateContent(duplicate), /repetido/);

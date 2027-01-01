@@ -30,7 +30,7 @@ BLOCKED_DIRS = set("""
 env venv node_modules vendor third_party site-packages dist build __pycache__
 cache caches logs log data datos reports reportes backups backup respaldos
 secrets secretos private privado sessions tests_fixtures migrations staticfiles
-artifacts htmlcov fixtures coverage registros modelos firmware launcher docs
+artifacts htmlcov fixtures coverage registros modelos firmware launcher docs demo local
 """.split())
 
 SKIP_TEST_DIRS = {"tests", "test", "__tests__", "spec"}
@@ -96,6 +96,157 @@ LAYERS = {
     "domain": "Dominio y Lógica Central",
     "data": "Persistencia y Datos",
     "infra": "Configuración e Infraestructura",
+}
+
+LAYER_RESPONSIBILITIES = {
+    "entry": "Punto de entrada, enrutamiento HTTP/CLI, vistas o interfaz de usuario.",
+    "domain": "Reglas de negocio, algoritmos centrales, simulación o validación.",
+    "data": "Modelos de datos, persistencia relacional, auditoría, exportación o respaldos.",
+    "infra": "Configuración de entorno, despliegue, seguridad, internacionalización o soporte operativo.",
+}
+
+PUBLIC_ECOSYSTEM_META = [
+    {
+        "id": "documentos",
+        "folder": "Docops-qa",
+        "slug": "docops-qa",
+        "name": "DocOps QA",
+        "description": "Plataforma local-first de inteligencia documental de compras (OCR PDFium/Tesseract, conciliación 2/3 vías, CFDI 4.0, SoD y conectores ERP).",
+        "technology": "Python 3.12–3.15, Django 6.1, PostgreSQL 18, Tesseract OCR, pypdfium2, Waitress, WhiteNoise, Docker.",
+        "runtime": "Python 3.12–3.15 / Docker / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/docops-qa",
+        "docsUrl": "https://github.com/alexanderlopezz26/docops-qa/blob/main/ARCHITECTURE.md",
+        "productPage": "products/docops-qa.html",
+        "databases": ["PostgreSQL 18 (producción/locks)", "SQLite (pruebas)"],
+        "apis": ["/api/v1/documents/", "/reconciliation/", "/exceptions/", "/vendors/", "/integrations/", "/analytics/", "/documents/exports/xlsx/"],
+        "protocols": ["HTTP/REST + CSRF", "Webhook HMAC-SHA256", "SAT CFDI 4.0 XML (XXE-safe)", "OOXML Excel (.xlsx)", "ERPNext / Odoo REST"],
+        "tools": ["Django 6.1", "Tesseract OCR", "pypdfium2", "Waitress", "WhiteNoise", "Docker", "pytest", "Ruff", "Bandit SAST"],
+        "sharedTechnologies": ["Python", "Django", "PostgreSQL 18", "SQLite", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "Docker", "HMAC-SHA256", "GitHub Actions CI", "Bandit SAST"],
+    },
+    {
+        "id": "decisiones",
+        "folder": "Decisionops",
+        "slug": "decisionops",
+        "name": "DecisionOps",
+        "description": "Plataforma de planificación operativa multi-recurso, optimización (DP, Branch-and-Bound, CP-SAT opcional), escenario What-If y calibración cronológica.",
+        "technology": "Python 3.13–3.15, Django, PostgreSQL 18 / SQLite, Programación Dinámica, Branch-and-Bound, Monte Carlo, Docker.",
+        "runtime": "Python 3.13–3.15 / Docker / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/decisionops",
+        "docsUrl": "https://github.com/alexanderlopezz26/decisionops/blob/main/ARCHITECTURE.md",
+        "productPage": "products/decisionops.html",
+        "databases": ["PostgreSQL 18.7+ (transacciones y auditoría)", "SQLite (offline/test)"],
+        "apis": ["/api/v1/cases/", "/api/v1/imports/", "/api/v1/simulations/", "/api/v1/resource-plan/", "/api/v1/scenario-lab/", "/api/v1/calibration/", "/api/v1/connectors/{id}/webhook/"],
+        "protocols": ["HTTP/REST + CSRF", "Webhook HMAC-SHA256", "CSV / Excel (.xlsx)", "ServiceNow / Jira REST"],
+        "tools": ["Django", "Waitress", "OR-Tools CP-SAT (opcional)", "Docker", "pytest", "Ruff", "Bandit SAST"],
+        "sharedTechnologies": ["Python", "Django", "PostgreSQL 18", "SQLite", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "Docker", "HMAC-SHA256", "GitHub Actions CI", "Bandit SAST"],
+    },
+    {
+        "id": "inventario",
+        "folder": "InventoryOps",
+        "slug": "inventoryops",
+        "name": "InventoryOps",
+        "description": "Gestión operativa de inventarios, almacén físico, trazabilidad FEFO/lotes/series, pronóstico Croston-SBA y compras multi-restricción con cero dependencias npm.",
+        "technology": "Node.js 24 LTS (ESM puro, 0 deps npm), node:sqlite WAL, SVG nativo, Gzip dinámico, Docker.",
+        "runtime": "Node.js 24 LTS / Docker / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/InventoryOps",
+        "docsUrl": "https://github.com/alexanderlopezz26/InventoryOps/blob/main/ARCHITECTURE.md",
+        "productPage": "products/inventoryops.html",
+        "databases": ["SQLite WAL v2 (node:sqlite nativo)", "Libro mayor inmutable + stock_current"],
+        "apis": ["/api/v1/lookup", "/api/v1/parse-barcode", "/api/v1/products", "/api/v1/stock", "/api/v1/lots", "/api/v1/expiring", "/api/v1/movements", "/api/v1/orders", "/api/v1/suppliers"],
+        "protocols": ["HTTP/REST JSON", "GTIN / GS1-128 HID", "CSV / SpreadsheetML (.xls)", "Odoo / ERPNext / POS Adapters"],
+        "tools": ["Node.js 24 LTS", "node:sqlite", "node:test", "WebView2 Launcher", "Docker"],
+        "sharedTechnologies": ["Node.js 24", "SQLite", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "Docker", "GitHub Actions CI"],
+    },
+    {
+        "id": "empaque",
+        "folder": "AutoPack v1",
+        "slug": "autopack",
+        "name": "AutoPack",
+        "description": "Plataforma industrial de simulación, Virtual Commissioning (13 escenarios), PackML, Gemelo Digital 3D, OEE real, HMI web e integración OPC UA / MQTT / ESP32.",
+        "technology": "Python 3.14, HTML5/Canvas2D 3D/JS modular, OpenCV, TensorFlow CPU, SQLite, PostgreSQL 18, OPC UA, MQTT TLS.",
+        "runtime": "Python 3.14 / Docker / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/autopack",
+        "docsUrl": "https://github.com/alexanderlopezz26/autopack/blob/main/ARCHITECTURE.md",
+        "productPage": "products/autopack.html",
+        "databases": ["SQLite (diagnóstico local)", "PostgreSQL 18 (calidad y no conformidades opcional)"],
+        "apis": ["/api/estado", "/api/simular", "/api/commissioning", "/api/oee", "/api/maintenance", "/api/visionline", "/architecture"],
+        "protocols": ["HTTP/REST HMI", "ISA-TR88 / PackML", "OPC UA (Read-Only Mirror)", "MQTT TLS (ESP32 Bench)", "Cloudflare Quick Tunnel + PIN"],
+        "tools": ["Python 3.14", "OpenCV", "TensorFlow CPU (Keras H5)", "Canvas2D 3D", ".NET 10 Tray Launcher", "pytest", "Ruff", "Bandit SAST"],
+        "sharedTechnologies": ["Python", "PostgreSQL 18", "SQLite", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "Docker", "OPC UA", "MQTT TLS", "GitHub Actions CI", "Bandit SAST"],
+    },
+    {
+        "id": "vision",
+        "folder": "Visionline-edge-qa",
+        "slug": "visionline-edge-qa",
+        "name": "VisionLine Edge QA",
+        "description": "Estación industrial de inspección visual AOI en CPU (v1/v2), gestión de planta y recetas ROI, Dataset Studio, gobernanza de modelos y protocolos OPC 40100-1 / MQTT.",
+        "technology": "Python 3.14–3.15, Django, NumPy, Pillow, PostgreSQL 18 / SQLite, Waitress, WhiteNoise, Docker.",
+        "runtime": "Python 3.14–3.15 / Docker / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/Visionline-edge",
+        "docsUrl": "https://github.com/alexanderlopezz26/Visionline-edge/blob/main/ARCHITECTURE.md",
+        "productPage": "products/visionline-edge-qa.html",
+        "databases": ["PostgreSQL 18 (inspecciones, datasets y auditoría)", "SQLite (zero-config local)"],
+        "apis": ["/api/v1/inspections/", "/api/v1/station/status/", "/api/v1/plant/profiles/", "/api/v1/plant/recipes/", "/api/v1/datasets/", "/api/v1/industrial/status/", "/api/v1/operations/summary/"],
+        "protocols": ["HTTP/REST + CSRF", "OPC 40100-1 (Machine Vision)", "MQTT con cola offline", "UVC / RTSP / GigE GenICam Adapters (dry-run/sim)"],
+        "tools": ["Django", "NumPy", "Pillow", "Waitress", "Playwright E2E", "Docker", "pytest", "Ruff", "Bandit SAST"],
+        "sharedTechnologies": ["Python", "Django", "PostgreSQL 18", "SQLite", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "Docker", "OPC UA", "MQTT TLS", "GitHub Actions CI", "Bandit SAST"],
+    },
+    {
+        "id": "portfoliolab",
+        "folder": "PortfolioLab",
+        "slug": "portfoliolab",
+        "name": "PortfolioLab",
+        "description": "Hub estático offline de ingeniería, catálogo verificable, Project Health Center, Releases verificables, Atlas de Arquitectura AST/ESM, Academia y lanzador Windows.",
+        "technology": "HTML5, CSS3 semántico, Vanilla JavaScript (0 deps), Python 3 AST, Node.js 24 scripts, PowerShell 7.",
+        "runtime": "Navegador moderno 100% offline / GitHub Pages / Windows x64 portable.",
+        "repoUrl": "https://github.com/alexanderlopezz26/portfolio-lab",
+        "docsUrl": "https://github.com/alexanderlopezz26/portfolio-lab/blob/main/ARCHITECTURE.md",
+        "productPage": "products/portfoliolab.html",
+        "databases": ["Manifiestos estáticos JSON/JS", "localStorage (progreso de Academia con respaldo JSON)"],
+        "apis": ["Static JS/JSON Manifests (connect-src 'none')", "GitHub Actions Scheduled Collector"],
+        "protocols": ["file:// Offline First", "HTTPS + CSP estricta (GitHub Pages / Cloudflare _headers)", "GitHub REST API (solo en CI)"],
+        "tools": ["Node.js 24 LTS", "Python 3.11+ AST", "PowerShell 7 Launcher", "Edge/Playwright Smoke", "GitHub Actions"],
+        "sharedTechnologies": ["Python", "Node.js 24", "Vanilla JS + CSP", "ES/EN i18n", "Windows x64 Portable", "GitHub Actions CI"],
+    },
+]
+
+MODULE_RESPONSIBILITIES = {
+    "documents/reconciliation.py": "Conciliación 2 y 3 vías (OC, GRN y Factura) con tolerancias jerárquicas.",
+    "documents/calibration.py": "Calibración empírica de confianza por campo y políticas de riesgo.",
+    "documents/fiscal_mx.py": "Validador aislado SAT CFDI 4.0 XML con protección XXE y catálogos.",
+    "documents/extraction.py": "Extracción espacial PDFium + OCR Tesseract acotado en subproceso.",
+    "documents/job_queue.py": "Cola persistente de procesamiento por lotes con recuperación de fallos.",
+    "documents/views.py": "Controladores web y API REST /api/v1/ con concurrencia optimista.",
+    "documents/services.py": "Orquestación de casos de uso documentales, excepciones y SoD.",
+    "operations/resource_planner.py": "Planificador determinista multi-recurso con restricciones duras y blandas.",
+    "operations/day_planning.py": "Programación dinámica 0/1 en un pase y análisis de sensibilidad.",
+    "operations/multi_window.py": "Replanificación multi-ventana exacta Branch-and-Bound.",
+    "operations/scenario_lab.py": "Laboratorio de escenarios What-If y pruebas de estrés estocásticas.",
+    "operations/calibration.py": "Backtesting walk-forward cronológico sin fuga temporal.",
+    "operations/analytics.py": "Evaluación de políticas FIFO, Weighted y SLA-Aware.",
+    "app.mjs": "Servidor HTTP local Node.js 24, autenticación scrypt, CSRF y API /api/v1/.",
+    "inventory.mjs": "Libro mayor inmutable en SQLite WAL y mutaciones atómicas.",
+    "traceability.mjs": "Gestión de lotes, números de serie y asignación automática FEFO/FIFO.",
+    "forecasting.mjs": "Evaluación cronológica de demanda (Naive, MA28, Croston-SBA, SES).",
+    "optimization.mjs": "Optimizador de compras multi-restricción y bandeja de aprobaciones.",
+    "simulator.mjs": "Simulador discreto diario de políticas de inventario.",
+    "integrations.mjs": "Conectores desacoplados CSV, Excel XML, REST, Odoo, ERPNext y POS.",
+    "servidor_hmi.py": "Servidor HTTP de la consola HMI/SCADA y endpoints de control.",
+    "autopack/controlador.py": "Máquina de estados finitos (16+6 estados) y enclavamientos de celda.",
+    "autopack/commissioning.py": "Suite determinista de 13 escenarios de Virtual Commissioning.",
+    "autopack/packml.py": "Mapeo estándar ISA-TR88.00.02 / PackML y diagnóstico de transiciones.",
+    "autopack/production_oee.py": "Cálculo real de Disponibilidad, Rendimiento, Calidad y OEE.",
+    "autopack/visionline_bridge.py": "Contrato desacoplado de 8 pasos entre AutoPack y VisionLine Edge.",
+    "hmi/digital-twin-3d.js": "Gemelo Digital 3D en Canvas2D y mapa GPIO ESP32 sincronizado.",
+    "visionline/vision.py": "Detector de anomalías en CPU (v1/v2 float32) con máscaras ROI.",
+    "visionline/station.py": "Orquestador de estación AOI, replays y trazabilidad de inspecciones.",
+    "visionline/plant_ops.py": "Jerarquía de planta, cámaras, recetas y puesta en marcha.",
+    "visionline/dataset_studio.py": "Versionado de datasets, deduplicación SHA-256/dHash y exportaciones.",
+    "visionline/industrial_io.py": "Integración OPC 40100-1 (Machine Vision) y MQTT con cola offline.",
+    "app.js": "Controlador principal del catálogo offline, filtros y fichas de PortfolioLab.",
+    "atlas.js": "Motor interactivo SVG de capas, relaciones, flujo, secuencia y ecosistema.",
+    "academy.js": "Interfaz interactiva de rutas educativas, ejercicios y respaldo JSON.",
+    "scripts/build-atlas.py": "Analizador estático AST/ESM que genera el Atlas sin exponer código fuente.",
 }
 
 
@@ -336,7 +487,8 @@ def strip_js_comments_and_strings(source: str) -> tuple[str, list[tuple[int, str
 
 
 class Atlas:
-    def __init__(self):
+    def __init__(self, compact: bool = False):
+        self.compact = compact
         self.nodes: dict[str, dict] = {}
         self.edges: list[dict] = []
         self.systems: list[dict] = []
@@ -453,9 +605,18 @@ class Atlas:
                 id=system,
                 name=label,
                 node=key,
+                slug=scope.get("slug", system),
+                productPage=scope.get("productPage", ""),
+                repoUrl=scope.get("repoUrl", ""),
+                docsUrl=scope.get("docsUrl", ""),
                 description=scope.get("description", ""),
                 technology=scope.get("technology", ""),
                 runtime=scope.get("runtime", ""),
+                databases=scope.get("databases", []),
+                apis=scope.get("apis", []),
+                protocols=scope.get("protocols", []),
+                tools=scope.get("tools", []),
+                sharedTechnologies=scope.get("sharedTechnologies", []),
                 files=[],
                 languages=Counter(),
                 skipped={},
@@ -534,6 +695,7 @@ class Atlas:
                 layer = classify_layer(rel)
                 lang = "Python" if is_py else "JavaScript"
                 module = py_module_name(rel) if is_py else js_module_name(rel)
+                responsibility = MODULE_RESPONSIBILITIES.get(rel, LAYER_RESPONSIBILITIES.get(layer, ""))
                 file_id = self.add(
                     "file",
                     parts[-1],
@@ -543,6 +705,7 @@ class Atlas:
                     module=module,
                     language=lang,
                     layer=layer,
+                    responsibility=responsibility,
                     line=1,
                     end=len(source.splitlines()),
                     entries=[],
@@ -790,6 +953,76 @@ class Atlas:
 
     def data(self, mode: str) -> dict:
         self.build_summaries()
+        key_file_ids = set()
+        for sys_item in self.systems:
+            for km in sys_item.get("summary", {}).get("keyModules", []):
+                key_file_ids.add(km["id"])
+            for ep in sys_item.get("summary", {}).get("entrypoints", []):
+                key_file_ids.add(ep["id"])
+
+        nodes_out = []
+        for node in self.nodes.values():
+            if self.compact:
+                item = {
+                    k: v
+                    for k, v in node.items()
+                    if k not in {"unresolved", "unresolvedOverflow", "variables"}
+                    and not (k in {"returns", "api", "module"} and v == "")
+                    and not (k in {"bases", "entries"} and v == [])
+                    and not (k in {"conditional", "asynchronous"} and v is False)
+                    and not (k == "decorators" and v == 0)
+                }
+                if "steps" in item:
+                    file_ref = item["id"] if item["kind"] == "file" else item.get("file")
+                    if file_ref in key_file_ids and item["kind"] in {"file", "function", "method"}:
+                        if len(item["steps"]) > 12:
+                            item["steps"] = item["steps"][:12]
+                            item["flowLimited"] = True
+                    else:
+                        item.pop("steps", None)
+                if "parameters" in item:
+                    item["parameters"] = [
+                        {pk: pv for pk, pv in p.items() if not (pk == "type" and pv == "") and not (pk == "default" and pv is False) and pk != "kind"}
+                        for p in item["parameters"][:8]
+                    ]
+                nodes_out.append(item)
+            else:
+                nodes_out.append(node)
+
+        if self.compact:
+            edges_out = []
+            call_counts: Counter[str] = Counter()
+            for edge in self.edges:
+                if edge["kind"] == "call":
+                    if call_counts[edge["origin"]] >= 16:
+                        continue
+                    call_counts[edge["origin"]] += 1
+                compact_edge = {"origin": edge["origin"], "target": edge["target"], "kind": edge["kind"]}
+                if edge.get("line"):
+                    compact_edge["line"] = edge["line"]
+                if edge.get("api"):
+                    compact_edge["api"] = edge["api"]
+                edges_out.append(compact_edge)
+        else:
+            edges_out = self.edges
+
+        shared_tech: dict[str, list[str]] = defaultdict(list)
+        shared_db: dict[str, list[str]] = defaultdict(list)
+        shared_proto: dict[str, list[str]] = defaultdict(list)
+        for sys_item in self.systems:
+            sid = sys_item["id"]
+            for tech in sys_item.get("sharedTechnologies", []):
+                if sid not in shared_tech[tech]:
+                    shared_tech[tech].append(sid)
+            for db in sys_item.get("databases", []):
+                base = db.split("(")[0].strip()
+                if sid not in shared_db[base]:
+                    shared_db[base].append(sid)
+            for proto in sys_item.get("protocols", []):
+                base = proto.split("(")[0].strip()
+                if sid not in shared_proto[base]:
+                    shared_proto[base].append(sid)
+
         return {
             "schema": 2,
             "mode": mode,
@@ -799,9 +1032,23 @@ class Atlas:
                 "absolutePathsIncluded": False,
                 "executionPerformed": False,
             },
+            "sharedEcosystem": {
+                "technologies": [
+                    {"name": k, "systems": v}
+                    for k, v in sorted(shared_tech.items(), key=lambda pair: (-len(pair[1]), pair[0]))
+                ],
+                "databases": [
+                    {"name": k, "systems": v}
+                    for k, v in sorted(shared_db.items(), key=lambda pair: (-len(pair[1]), pair[0]))
+                ],
+                "protocols": [
+                    {"name": k, "systems": v}
+                    for k, v in sorted(shared_proto.items(), key=lambda pair: (-len(pair[1]), pair[0]))
+                ],
+            },
             "systems": self.systems,
-            "nodes": list(self.nodes.values()),
-            "edges": self.edges,
+            "nodes": nodes_out,
+            "edges": edges_out,
         }
 
 
@@ -1262,8 +1509,8 @@ def write_atomic(target: Path, content: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Genera el Atlas arquitectónico local o demo para PortfolioLab.")
-    parser.add_argument("--mode", choices=("local", "demo"), default="local")
+    parser = argparse.ArgumentParser(description="Genera el Atlas arquitectónico local, público o demo para PortfolioLab.")
+    parser.add_argument("--mode", choices=("local", "public", "demo"), default="local")
     parser.add_argument("--app-root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--output", help="Ruta opcional de salida del archivo .js")
     args = parser.parse_args()
@@ -1275,6 +1522,28 @@ def main() -> None:
         write_atomic(out, serialize_js(data))
         write_atomic(out.with_name("atlas-summary.js"), serialize_summary_js(data))
         print(f"Atlas demo generado en {out.name}.")
+        return
+
+    if args.mode == "public":
+        workspace_parent = app_root.parent
+        projects = []
+        for meta in PUBLIC_ECOSYSTEM_META:
+            candidate = safe_path(workspace_parent / meta["folder"], expect_dir=True)
+            if not candidate or not contains(workspace_parent, candidate):
+                continue
+            entry = dict(meta)
+            entry["root"] = candidate
+            projects.append(entry)
+        if not projects:
+            parser.exit(2, "Atlas: no se encontraron proyectos del ecosistema para modo público.\n")
+        atlas = Atlas(compact=True)
+        atlas.index_projects(projects)
+        atlas.connect()
+        data = atlas.data("public")
+        out = Path(args.output) if args.output else app_root / "demo" / "atlas-data.js"
+        write_atomic(out, serialize_js(data))
+        write_atomic(out.with_name("atlas-summary.js"), serialize_summary_js(data))
+        print(f"Atlas público generado: {len(data['systems'])} proyectos, {len(data['nodes'])} nodos, {len(data['edges'])} relaciones.")
         return
 
     local_dir = safe_path(app_root / "local", expect_dir=True)

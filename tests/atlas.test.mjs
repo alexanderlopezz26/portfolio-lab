@@ -17,15 +17,22 @@ function runPython(args) {
   throw new Error('Python 3.11+ no disponible para ejecutar pruebas del Atlas.');
 }
 
-test('atlas.html mantiene CSP estricta, selector de tema/idioma y las 5 vistas interactivas', async () => {
+test('atlas.html mantiene CSP estricta, selector de tema/idioma y las 6 vistas interactivas', async () => {
   const html = await readFile(path.join(root, 'atlas.html'), 'utf8');
   assert.ok(html.includes("default-src 'none'"));
   assert.ok(html.includes("connect-src 'none'"));
   assert.ok(html.includes('id="lang-select"'));
   assert.ok(html.includes('id="theme-select"'));
-  for (const view of ['architecture', 'map', 'flow', 'sequence', 'libraries']) {
+  for (const view of ['architecture', 'map', 'flow', 'sequence', 'libraries', 'ecosystem']) {
     assert.ok(html.includes(`data-view="${view}"`), `Falta la vista ${view}`);
   }
+  const pubAtlasRaw = await readFile(path.join(root, 'demo/atlas-data.js'), 'utf8');
+  const pubAtlas = JSON.parse(pubAtlasRaw.slice(pubAtlasRaw.indexOf('{'), pubAtlasRaw.lastIndexOf('}') + 1));
+  assert.equal(pubAtlas.mode, 'public');
+  assert.equal(pubAtlas.systems.length, 6);
+  assert.ok(pubAtlas.sharedEcosystem?.technologies?.length >= 5);
+  assert.ok(pubAtlas.sharedEcosystem?.databases?.length >= 2);
+  assert.ok(pubAtlas.sharedEcosystem?.protocols?.length >= 4);
 });
 
 test('build-atlas.py analiza Python y JS/ESM sin exponer literales, comentarios, secretos ni rutas absolutas', async () => {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ficha técnica verificada de DecisionOps: planificación operativa multi-recurso, programación dinámica 0/1, Branch-and-Bound, What-If y calibración cronológica walk-forward.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DecisionOps — Ficha técnica verificada | PortfolioLab">
+<meta property="og:description" content="Optimización operativa determinista multi-recurso, comparación de políticas SLA, escenario What-If y backtesting walk-forward en Django + PostgreSQL 18.">
+<meta property="og:url" content="https://alexanderlopezz26.github.io/portfolio-lab/products/decisionops.html">
+<meta property="og:image" content="https://alexanderlopezz26.github.io/portfolio-lab/assets/screenshots/decisionops-simulations.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alexanderlopezz26.github.io/portfolio-lab/products/decisionops.html">
+<meta name="theme-color" content="#f4f7f6">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>DecisionOps — Ficha técnica | PortfolioLab</title>
+<link rel="icon" type="image/svg+xml" href="../assets/portfoliolab-icon.svg">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../i18n.js"></script>
+<script defer src="../demo/catalog.js"></script>
+<script defer src="../demo/ecosystem-health.js"></script>
+<script defer src="../demo/atlas-summary.js"></script>
+<script defer src="../product-page.js"></script>
+</head>
+<body data-product-id="decisiones">
+<a class="skip" href="#main">Saltar al contenido</a>
+<aside aria-label="Navegación principal">
+  <div class="aside-brand-row">
+    <a class="brand" href="../index.html"><img class="brand-icon" src="../assets/portfoliolab-icon.svg" alt="" width="24" height="24">PortfolioLab</a>
+    <div class="aside-meta"><p id="edition">v0.5.0</p><p id="edition-mode">Ficha técnica</p></div>
+  </div>
+  <div class="aside-controls" role="group" aria-label="Preferencias de interfaz">
+    <label class="lang-pill" for="lang-select"><svg class="util-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg><span class="visually-hidden" data-i18n="selector.language">Idioma</span><select id="lang-select" name="language" aria-label="Idioma de la interfaz" data-i18n-aria-label="selector.language.aria"><option value="es" data-i18n-ignore>Español</option><option value="en" data-i18n-ignore>English</option></select></label>
+    <div class="theme-segmented" role="group" aria-label="Tema de apariencia" data-i18n-aria-label="selector.theme.aria" data-active-index="0"><span class="theme-segmented-indicator" aria-hidden="true"></span><button type="button" class="theme-seg-btn" data-theme-option="system" aria-pressed="true" title="Sistema" aria-label="Sistema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" class="theme-seg-btn" data-theme-option="light" aria-pressed="false" title="Claro" aria-label="Claro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><button type="button" class="theme-seg-btn" data-theme-option="dark" aria-pressed="false" title="Oscuro" aria-label="Oscuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <select id="theme-select" class="visually-hidden" name="theme" tabindex="-1" aria-hidden="true"><option value="system" data-i18n="theme.system">Sistema</option><option value="light" data-i18n="theme.light">Claro</option><option value="dark" data-i18n="theme.dark">Oscuro</option></select>
+  </div>
+  <nav aria-label="Secciones de ficha técnica">
+    <a href="../index.html">Volver al Hub</a>
+    <a href="#problema">Problema y usuarios</a>
+    <a href="#funciones">Funciones y estado</a>
+    <a href="#arquitectura">Arquitectura</a>
+    <a href="#capturas">Capturas y recorrido</a>
+    <a href="#demo">Demo y datos</a>
+    <a href="#versiones">Releases verificables</a>
+    <a href="#adrs">Decisiones (ADR)</a>
+    <a href="../atlas.html#project=decisiones">Abrir en Atlas</a>
+  </nav>
+</aside>
+<main id="main" tabindex="-1">
+  <div id="product-root">
+    <h1>DecisionOps</h1>
+    <p>Plataforma local-first de planificación operativa multi-recurso, optimización (DP, Branch-and-Bound) y calibración cronológica de incertidumbre.</p>
+  </div>
+  <noscript><p>Activa JavaScript para ver la matriz verificable de capacidades, capturas interactivas y checksums SHA-256 de DecisionOps.</p></noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+case_id,category,duration_minutes,impact_score,due_day,priority,status
+CASE-101,incident,90,85,1,P1,open
+CASE-102,change,120,70,1,P2,open
+CASE-103,incident,60,95,1,P1,open
+CASE-104,service,150,60,2,P3,open
+CASE-105,incident,45,88,1,P1,open
+CASE-106,change,180,92,2,P2,open
+CASE-107,service,75,55,2,P3,open
+CASE-108,incident,110,90,1,P1,open

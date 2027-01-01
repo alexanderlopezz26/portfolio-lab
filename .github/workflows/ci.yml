@@ -47,13 +47,20 @@ jobs:
         run: |
           $files = @(
             'app.js',
+            'ecosystem-ui.js',
+            'product-page.js',
+            'atlas.js',
             'theme.js',
             'i18n.js',
             'academy-content.js',
             'academy-core.js',
             'academy.js',
             'optimization.js',
+            'demo/catalog.js',
+            'demo/ecosystem-health.js',
+            'demo/atlas-summary.js',
             'scripts/catalog.mjs',
+            'scripts/collect-ecosystem-health.mjs',
             'scripts/refresh.mjs',
             'scripts/smoke-browser.mjs'
           )

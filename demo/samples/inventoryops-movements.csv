@@ -1,0 +1,7 @@
+sku,product_name,warehouse,location,movement_type,quantity,lot_code,expires_at,unit_cost,reason
+PRO-001,Guantes de proteccion Nitrilo,Almacen Central,A-01-R1,in,120,LOT-2026-09A,2027-06-30,4.50,Recepcion inicial demo
+PRO-001,Guantes de proteccion Nitrilo,Almacen Central,A-01-R1,out,18,LOT-2026-09A,2027-06-30,4.50,Despacho FEFO linea 1
+PRO-002,Sensor inductivo M12 PNP,Almacen Central,B-02-R3,in,25,LOT-2026-10B,2028-12-31,28.00,Orden compra PO-014
+PRO-002,Sensor inductivo M12 PNP,Almacen Central,B-02-R3,out,4,LOT-2026-10B,2028-12-31,28.00,Mantenimiento preventivo
+PRO-003,Rollo film estirable 18in,Almacen Central,C-01-R2,in,60,LOT-2026-11C,2027-03-15,16.75,Reposicion semanal
+PRO-003,Rollo film estirable 18in,Almacen Central,C-01-R2,out,12,LOT-2026-11C,2027-03-15,16.75,Consumo celda emplayado

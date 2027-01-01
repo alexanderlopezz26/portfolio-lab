@@ -15,7 +15,9 @@
 
   const badge = $('atlas-mode-badge');
   if (badge) {
-    badge.textContent = data.mode === 'local' ? 'Edición local (6 proyectos)' : 'Demo sintética';
+    badge.textContent = data.mode === 'local'
+      ? 'Edición local (' + data.systems.length + ' proyectos)'
+      : (data.mode === 'public' ? 'Portafolio público (' + data.systems.length + ' proyectos)' : 'Demo sintética');
   }
 
   const byId = new Map(data.nodes.map(node => [node.id, node]));
@@ -46,6 +48,7 @@
     flow: 'Flujo estructural',
     sequence: 'Secuencia de llamadas',
     libraries: 'Bibliotecas y dependencias',
+    ecosystem: 'Ecosistema compartido y protocolos',
   };
 
   const layerLabels = {
@@ -343,6 +346,20 @@
     area.append(branch(owned(null), 0));
   }
 
+  function safeExternalLink(labelText, url, className = 'jump doc-link') {
+    const safe = typeof url === 'string' ? url.trim() : '';
+    if (!safe || (/^[a-z][a-z0-9+.-]*:/i.test(safe) && !/^(https?|file):/i.test(safe))) {
+      return el('span', labelText);
+    }
+    const anchor = el('a', labelText, className);
+    anchor.href = safe;
+    if (/^https?:/i.test(safe)) {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+    }
+    return anchor;
+  }
+
   function renderArchitecture(target) {
     const sys = state.system ? systemOf(state.system) : null;
     if (!sys) {
@@ -367,6 +384,18 @@
       target.append(el('p', sys.description, 'message'));
     }
 
+    const navStrip = el('div', null, 'doc-nav-strip');
+    if (sys.productPage) {
+      navStrip.append(safeExternalLink('Abrir ficha técnica del producto', sys.productPage));
+    }
+    if (sys.docsUrl) {
+      navStrip.append(safeExternalLink('Documentación ARCHITECTURE.md', sys.docsUrl));
+    }
+    if (sys.repoUrl) {
+      navStrip.append(safeExternalLink('Repositorio en GitHub', sys.repoUrl));
+    }
+    if (navStrip.children.length) target.append(navStrip);
+
     const stats = sys.summary?.stats;
     if (stats) {
       const kpis = el('div', null, 'kpi-grid');
@@ -382,6 +411,28 @@
         kpis.append(card);
       }
       target.append(kpis);
+    }
+
+    const metaGroups = [
+      ['Bases de datos y almacenamiento', sys.databases],
+      ['APIs y rutas verificadas', sys.apis],
+      ['Protocolos e integraciones', sys.protocols],
+      ['Herramientas y runtimes', sys.tools],
+    ].filter(([, arr]) => Array.isArray(arr) && arr.length > 0);
+    if (metaGroups.length) {
+      heading(target, 'Componentes de infraestructura, APIs y protocolos');
+      const infraGrid = el('div', null, 'infra-grid');
+      for (const [title, items] of metaGroups) {
+        const card = el('div', null, 'infra-card');
+        card.append(el('h4', title));
+        const chips = el('div', null, 'layer-chips');
+        for (const item of items) {
+          chips.append(el('span', item, 'meta-chip'));
+        }
+        card.append(chips);
+        infraGrid.append(card);
+      }
+      target.append(infraGrid);
     }
 
     const layers = sys.summary?.layers || [];
@@ -645,6 +696,43 @@
     }
   }
 
+  function renderEcosystem(target) {
+    const shared = data.sharedEcosystem;
+    target.append(el('p', 'Mapa transversal de tecnologías, bases de datos y protocolos compartidos entre los productos del portafolio. Selecciona cualquier producto para abrir su arquitectura.', 'message'));
+    if (!shared) {
+      target.append(el('p', 'No hay metadatos de ecosistema compartido en este paquete.', 'caption'));
+      return;
+    }
+    const sections = [
+      ['Tecnologías y estándares compartidos', shared.technologies || []],
+      ['Bases de datos y almacenamiento', shared.databases || []],
+      ['Protocolos e integraciones', shared.protocols || []],
+    ];
+    for (const [title, entries] of sections) {
+      if (!entries.length) continue;
+      heading(target, title);
+      const grid = el('div', null, 'shared-grid');
+      for (const entry of entries) {
+        const card = el('div', null, 'shared-card');
+        const head = el('div', null, 'shared-card-head');
+        head.append(el('strong', entry.name), el('span', entry.systems.length + ' ' + (entry.systems.length === 1 ? 'producto' : 'productos'), 'caption'));
+        card.append(head);
+        const chips = el('div', null, 'layer-chips');
+        for (const sid of entry.systems) {
+          const sys = systemOf(sid);
+          if (!sys) continue;
+          chips.append(btn(sys.name, () => {
+            state.view = 'architecture';
+            pick(sys.node, true, 'view-title');
+          }, 'jump'));
+        }
+        card.append(chips);
+        grid.append(card);
+      }
+      target.append(grid);
+    }
+  }
+
   function renderDetails(node) {
     const target = $('details');
     target.replaceChildren();
@@ -659,6 +747,7 @@
     const rows = [
       ['Tipo', types[node.kind] || node.kind],
       ['Proyecto', sys?.name],
+      ['Responsabilidad', node.responsibility],
       ['Capa funcional', node.layer ? layerLabels[node.layer] : ''],
       ['Lenguaje', node.language],
       ['Ruta relativa', node.path],
@@ -670,6 +759,19 @@
       ['Runtime', node.runtime],
     ];
     facts(target, rows);
+
+    if (sys && (sys.productPage || sys.docsUrl || sys.repoUrl)) {
+      heading(target, 'Documentación y producto');
+      const linksWrap = el('div', null, 'layer-chips');
+      if (sys.productPage) linksWrap.append(safeExternalLink('Ficha técnica', sys.productPage));
+      if (sys.docsUrl) linksWrap.append(safeExternalLink('ARCHITECTURE.md', sys.docsUrl));
+      if (sys.repoUrl && node.path) {
+        linksWrap.append(safeExternalLink('Ver archivo en GitHub', sys.repoUrl + '/blob/main/' + node.path));
+      } else if (sys.repoUrl) {
+        linksWrap.append(safeExternalLink('Repositorio', sys.repoUrl));
+      }
+      target.append(linksWrap);
+    }
 
     if (node.parameters?.length) {
       heading(target, 'Parámetros');
@@ -734,6 +836,7 @@
     else if (state.view === 'flow') renderFlow(body, node);
     else if (state.view === 'sequence') renderSequence(body, node);
     else if (state.view === 'libraries') renderLibraries(body, node);
+    else if (state.view === 'ecosystem') renderEcosystem(body);
   }
 
   function render() {

@@ -1,4 +1,4 @@
-# PortfolioLab — Offline Engineering Catalog, Architecture Atlas & Interactive Academy
+# PortfolioLab — Engineering Portfolio & Project Intelligence Hub
 
 [![PortfolioLab CI](https://github.com/alexanderlopezz26/portfolio-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/alexanderlopezz26/portfolio-lab/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/alexanderlopezz26/portfolio-lab)](https://github.com/alexanderlopezz26/portfolio-lab/releases/latest)
@@ -8,7 +8,7 @@
 
 **Idioma / Language:** [Español](README.md) · [English](README.en.md)
 
-**PortfolioLab** is a 100% offline, zero-dependency engineering hub (vanilla HTML/CSS/JS plus Node.js 24 and PowerShell 7 utilities) for browsing a software engineering portfolio, exploring an interactive **Architecture Atlas**, practicing scheduling optimization in the **Academy & Lab**, and launching sibling Windows applications with runtime and port checks. It features **full ES / EN internationalization** and **System / Light / Dark** themes.
+**PortfolioLab** is a 100% offline, zero-dependency engineering portfolio and project intelligence hub (semantic HTML5, CSS3, vanilla JavaScript, Node.js 24, Python 3 AST, and PowerShell 7) showcasing all **6 real engineering products** (**DocOps QA, DecisionOps, InventoryOps, AutoPack, VisionLine Edge QA, and PortfolioLab**). It runs directly over `file://`, on **GitHub Pages**, and as a portable Windows x64 ZIP with **full ES / EN internationalization** and a segmented **System / Light / Dark** theme toggle with circular reveal.
 
 ---
 
@@ -16,12 +16,13 @@
 
 | Module | Description |
 | --- | --- |
-| **Engineering Catalog & Dossiers** | Offline browsing and search across project dossiers with source digests, local Git revision metadata, and architecture links. |
-| **Architecture Atlas (`atlas.html`)** | Interactive component and dependency explorer generated via `scripts/build-atlas.py`, working directly over `file://`. |
-| **Academy & Optimization Lab** | Guided study tracks with verifiable exercises, hints, rubrics, interactive greedy vs. exact optimization comparisons (single window, up to 8 cases), and JSON progress backup/restore (schema v1). |
-| **Windows Portfolio Launcher** | `ABRIR-PORTAFOLIO.cmd` (interactive menu) and `INICIAR-TODO.cmd` (launches sibling apps in separate windows after checking runtimes and ports without installing dependencies). |
-| **Full ES / EN i18n & Themes** | Live language switching (`i18n.js`) and **System / Light / Dark** themes (`theme.js`), verified in desktop (`1440×1000`) and mobile (`390×844`) viewports. |
-| **Portable Distribution** | Self-contained `PortfolioLab-portable-x64.zip` ready to extract and open directly via `index.html` in any modern browser. |
+| **Verifiable Catalog & 6 Technical Pages (`products/*.html`)** | Independent technical sheet per product documenting problem, target users, capability matrix separated into 6 evidence tiers (*Implemented, Automatically validated, Manually tested, Hardware tested, Production ready, Experimental*), interactive architecture flow, captures, ADRs, and honest limitations. |
+| **Project Health Center (`#salud`)** | Repository health panel across all 6 repos (default branch, latest commit, CI status, open PRs and issues, `6/6` documentation completeness, tags, and `main` vs. release sync) backed by a static manifest (`demo/ecosystem-health.json` / `.js`) updated by GitHub Actions (`.github/workflows/update-ecosystem-health.yml`) with zero browser tokens, zero client API calls, and explicit freshness/staleness indicators. |
+| **Verifiable Releases Registry (`#releases`)** | Cross-checked release records with tag, resolved commit SHA, platform compatibility, artifact sizes, copyable **SHA-256** checksums, HTTP download verification, and provenance/attestation status. Never marks a release published solely from a green CI job. |
+| **Advanced Architecture Atlas (`atlas.html`)** | Generated via static AST/ESM analysis without code execution (`scripts/build-atlas.py --mode public`) across all 6 real products with zero source code, literals, secrets, or local paths. Explores layers, modules, responsibilities, databases, APIs, protocols, control flow, call sequences, and a cross-product **Shared Ecosystem** view. |
+| **Showcase & Demo Resources (`#showcase`)** | Feature-organized real WebP captures with native `<dialog>` lightbox, interactive step-by-step product walkthroughs (no install required), version comparison tables, ADR cards, and 6 downloadable synthetic demo datasets (`demo/samples/`). |
+| **Academy & Reproducible Labs (`#academy`)** | 6 in-depth learning routes (one per real product) featuring step-by-step algorithms, solution comparison tables, 3 interactive reproducible simulators (Exact 0/1 vs Greedy Knapsack, Threshold & Confusion Matrix, Croston-SBA vs Moving Average), direct links to real code modules, and schema-v1 JSON progress import/export. |
+| **SEO, Privacy, Launcher & Portable ZIP** | `sitemap.xml`, `robots.txt`, Open Graph/canonical metadata, `_headers` (HSTS + strict CSP `connect-src 'none'`), automated privacy-leak guards, Windows PowerShell 7 launcher (`ABRIR-PORTAFOLIO.cmd` / `INICIAR-TODO.cmd`), and verified portable ZIP (`PortfolioLab-portable-x64.zip`). |
 
 ---
 
@@ -29,11 +30,14 @@
 
 ```mermaid
 flowchart LR
-    UI["Browser (file://)\nindex.html · atlas.html"] <--> App["Core JS (Zero Deps)\napp.js · i18n.js · theme.js"]
-    App --> Acad["Academy & Optimizer\nacademy*.js · optimization.js"]
-    App --> Data["Static Catalog & Atlas Data\ndemo/*.js (or private local/)"]
-    Launcher["Windows Launcher (PS7)\nABRIR-PORTAFOLIO.cmd · scripts/portfolio.ps1"] --> UI
-    Refresh["Node 24 / Python Builders\nscripts/refresh.mjs · scripts/build-atlas.py"] --> Data
+    GH["6 GitHub Repositories"] --> CI["GitHub Actions\ncollect-ecosystem-health.mjs"]
+    Code["6 Local Repositories"] --> AST["Python 3 AST / ESM\nscripts/build-atlas.py"]
+    CI --> Static["Static Offline Manifests\ndemo/ecosystem-health.* · demo/catalog.js"]
+    AST --> AtlasData["Privacy-Safe Atlas Data\ndemo/atlas-data.js · atlas-summary.js"]
+    Static & AtlasData --> Hub["Static Hub (CSP connect-src none)\nindex.html · products/*.html · atlas.html"]
+    Hub <--> Core["Vanilla JS (0 Deps)\napp.js · ecosystem-ui.js · product-page.js · atlas.js · i18n.js · theme.js"]
+    Core --> Acad["Academy & Simulators\nacademy*.js · optimization.js"]
+    Launcher["Windows Launcher (PS7)\nABRIR-PORTAFOLIO.cmd · scripts/portfolio.ps1"] --> Hub
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), the offline architecture view in [docs/architecture.html](docs/architecture.html), the launcher guide in [docs/launching-projects.md](docs/launching-projects.md), and CI documentation in [docs/ci-cd.md](docs/ci-cd.md).
@@ -43,26 +47,27 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), the offline architecture view in [docs/a
 ## Quick Start — Portable / Offline
 
 1. Download **`PortfolioLab-portable-x64.zip`** from [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases/latest) and extract the folder.
-2. Open **`index.html`** directly in your browser to explore the synthetic demo, Architecture Atlas, and Academy 100% offline.
+2. Open **`index.html`** directly in your browser to explore all 6 products, independent technical sheets (`products/*.html`), the Project Health Center, Verifiable Releases, Architecture Atlas, and Academy 100% offline.
 3. On Windows with PowerShell 7, double-click **`ABRIR-PORTAFOLIO.cmd`** for the interactive menu or **`INICIAR-TODO.cmd`** to launch sibling portfolio applications.
 
 ---
 
 ## Development, Testing & CI
 
-Requires **Node.js 24 LTS** (no `npm install`):
+Requires **Node.js 24 LTS** (no `npm install`) and **Python 3.11+** for regenerating the Architecture Atlas:
 
 ```powershell
-node --test
-node scripts/refresh.mjs
+npm test
+npm run health
+npm run atlas:public
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) verifies on `windows-latest`:
 1. Private state (`local/`, `.env`, `*.progress.json`) remains untracked and ignored.
-2. JavaScript syntax (`node --check`) across all frontend modules and scripts.
-3. Complete `node --test` suite plus PowerShell launcher parsing and checks (`scripts/test-launcher.ps1`).
+2. JavaScript syntax (`node --check`) across all frontend modules, static data bundles, and scripts.
+3. Complete `node --test` suite (21 automated tests covering the 6-product catalog, health freshness and release classification, privacy/SEO/CSP guards, zero-leak AST Atlas, Academy oracle, and ES/EN i18n) plus PowerShell launcher checks (`scripts/test-launcher.ps1`).
 4. Responsive **Microsoft Edge headless** smoke tests on desktop (`1440×1000`) and mobile (`390×844`).
-5. **Static HTTPS hosting**: ships a privacy-verified public catalog of all 5 flagship repositories (`demo/catalog.js`), Open Graph/SEO metadata, `robots.txt`, `_headers` for **Cloudflare Pages**, and `.github/workflows/deploy-pages.yml` for automated zero-card **GitHub Pages** deployment.
+5. **Static HTTPS hosting & scheduled health refresh**: `.github/workflows/deploy-pages.yml` deploys to **GitHub Pages** and `.github/workflows/update-ecosystem-health.yml` refreshes the static repository health & verifiable release manifest weekly without exposing tokens.
 
 See [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).
