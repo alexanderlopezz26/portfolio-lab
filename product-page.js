@@ -53,6 +53,14 @@
     return Number.isNaN(d.getTime()) ? iso : d.toISOString().slice(0, 10);
   };
 
+  const formatAge = iso => {
+    const ts = Date.parse(iso || '');
+    if (!Number.isFinite(ts)) return '';
+    const days = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+    if (days === 0) return 'hoy';
+    return days === 1 ? 'hace 1 día' : 'hace ' + days + ' días';
+  };
+
   const computeFreshness = iso => {
     const ts = Date.parse(iso || '');
     if (!Number.isFinite(ts)) return { status: 'unknown', label: 'Fecha desconocida', ageDays: null };
@@ -78,9 +86,18 @@
     unavailable: 'No consultable offline'
   };
 
+  const sbomLabels = {
+    attached_to_release: 'SBOM adjunto en release',
+    available_in_main: 'CycloneDX 1.5 disponible en repositorio',
+    not_published: 'Sin SBOM adjunto en esta release'
+  };
+
   const resolveRel = rel => rel.startsWith('http') || rel.startsWith('../') ? rel : '../' + rel;
 
   root.replaceChildren();
+  const liveAnnouncer = el(root, 'p', '', 'visually-hidden');
+  liveAnnouncer.setAttribute('role', 'status');
+  liveAnnouncer.setAttribute('aria-live', 'polite');
 
   // 1. Hero
   const hero = el(root, 'header', null, 'product-hero');
@@ -167,7 +184,12 @@
       const tdStatus = el(tr, 'td');
       const meta = levels[item.status] || { label: item.status, tone: 'neutral' };
       el(tdStatus, 'span', meta.label, 'status-badge tone-' + meta.tone);
-      el(tr, 'td', item.evidence);
+      const tdEv = el(tr, 'td');
+      el(tdEv, 'span', item.evidence);
+      if (item.evidenceUrl) {
+        const evWrap = el(tdEv, 'div', null, 'evidence-link-row');
+        safeLink(evWrap, 'Ver evidencia en repositorio', item.evidenceUrl, 'evidence-link');
+      }
     }
   };
 
@@ -277,6 +299,29 @@
       el(card, 'strong', String(val));
       el(card, 'span', lbl);
     }
+    const keyMods = atlasInfo.summary.keyModules || [];
+    if (keyMods.length) {
+      const modWrap = el(atlasBox, 'div', null, 'table-wrapper');
+      modWrap.tabIndex = 0;
+      modWrap.setAttribute('role', 'region');
+      modWrap.setAttribute('aria-label', 'Módulos centrales y responsabilidades de ' + project.name);
+      const modTable = el(modWrap, 'table', null, 'data-table');
+      modTable.style.setProperty('--label-1', '"Módulo"');
+      modTable.style.setProperty('--label-2', '"Capa"');
+      modTable.style.setProperty('--label-3', '"Responsabilidad"');
+      modTable.style.setProperty('--label-4', '"Conexiones"');
+      const mHead = el(el(modTable, 'thead'), 'tr');
+      for (const h of ['Módulo', 'Capa', 'Responsabilidad', 'Conexiones']) el(mHead, 'th', h);
+      const mBody = el(modTable, 'tbody');
+      for (const mod of keyMods) {
+        const mTr = el(mBody, 'tr');
+        const mTh = el(mTr, 'th');
+        safeLink(mTh, mod.path, '../atlas.html#project=' + encodeURIComponent(project.id) + '&node=' + encodeURIComponent(mod.id));
+        el(mTr, 'td', mod.layer || 'Dominio');
+        el(mTr, 'td', mod.responsibility || 'Módulo estructural verificado.');
+        el(mTr, 'td', String(mod.connections ?? 0));
+      }
+    }
   }
 
   const techDl = el(archSec, 'dl', null, 'project-facts');
@@ -289,6 +334,9 @@
   const showSec = el(root, 'section', null, 'product-section');
   showSec.id = 'capturas';
   el(showSec, 'h2', 'Capturas verificadas y recorrido guiado');
+  if (project.demoBadge) {
+    el(showSec, 'span', project.demoBadge, 'status-badge tone-info');
+  }
   el(showSec, 'p', 'Capturas reales obtenidas en navegador con datos sintéticos de demostración, organizadas por funcionalidad.', 'section-lead');
 
   // Native <dialog> lightbox
@@ -414,7 +462,12 @@
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(cmd);
           copyBtn.textContent = 'Copiado';
-          setTimeout(() => { copyBtn.textContent = 'Copiar comandos'; }, 1600);
+          copyBtn.classList.add('is-copied');
+          liveAnnouncer.textContent = 'Comandos copiados al portapapeles.';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copiar comandos';
+            copyBtn.classList.remove('is-copied');
+          }, 1600);
           return;
         }
       } catch {}
@@ -478,6 +531,13 @@
           if (asset.sha256) el(block, 'code', 'SHA-256: ' + asset.sha256, 'sha-code');
         }
         el(tdAssets, 'div', 'Procedencia: ' + (provenanceLabels[rel.provenance?.status] || 'No publicada'), 'muted-note');
+        const sbomRow = el(tdAssets, 'div', 'SBOM: ' + (sbomLabels[rel.sbom?.status] || 'Sin SBOM adjunto en esta release'), 'muted-note');
+        if (rel.sbom?.status === 'available_in_main' && rel.sbom.fileName) {
+          sbomRow.append(document.createTextNode(' '));
+          const sbLink = el(sbomRow, 'a', 'Descargar SBOM', 'evidence-link');
+          sbLink.href = resolveRel(rel.sbom.fileName);
+          sbLink.download = 'sbom.cdx.json';
+        }
       }
     }
   }
@@ -548,5 +608,22 @@
     const card = safeLink(sibGrid, '', '../' + other.pageUrl, 'sibling-card');
     el(card, 'strong', other.name);
     el(card, 'span', other.highlight);
+  }
+
+  // Scrollspy for sidebar navigation (Krug's Trunk Test)
+  const navLinks = [...document.querySelectorAll('aside nav a[href^="#"]')];
+  if (navLinks.length && typeof IntersectionObserver === 'function') {
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = id => {
+      for (const a of navLinks) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const spy = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    sections.forEach(sec => spy.observe(sec));
   }
 })();

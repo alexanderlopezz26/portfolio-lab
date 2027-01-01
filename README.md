@@ -16,11 +16,11 @@
 
 | Módulo | Descripción |
 | --- | --- |
-| **Catálogo verificable y 6 páginas técnicas (`products/*.html`)** | Cada uno de los 6 productos dispone de su propia página técnica independiente con problema, usuarios objetivo, matriz de capacidades separada en 6 niveles de evidencia (*Implementado, Validado automáticamente, Probado manualmente, Probado con hardware, Preparado para producción, Experimental*), arquitectura interactiva, capturas, ADRs y limitaciones honestas. |
-| **Project Health Center (`#salud`)** | Panel de salud de los 6 repositorios (rama principal, último commit, CI, PRs e issues abiertos, documentación `6/6`, tags y sincronización `main` vs release) alimentado por un manifiesto estático (`demo/ecosystem-health.json` / `.js`) generado por GitHub Actions (`.github/workflows/update-ecosystem-health.yml`), sin tokens ni consultas API desde el navegador y con indicador explícito de frescura/antigüedad. |
-| **Releases verificables (`#releases`)** | Registro contrastado de versiones, tags, commits resueltos, compatibilidad, tamaño de artefactos, huellas **SHA-256** copiables, verificación HTTP de descarga y estado de procedencia/atestación. Nunca marca una release como publicada solo porque haya un CI en verde. |
-| **Atlas de Arquitectura avanzado (`atlas.html`)** | Generado con análisis estático local sin ejecución (`scripts/build-atlas.py --mode public`) sobre los 6 productos reales sin exponer código fuente, literales, secretos ni rutas absolutas. Permite explorar capas, módulos, responsabilidades, bases de datos, APIs, protocolos, flujo, secuencia y una vista transversal de **Ecosistema compartido**. |
-| **Showcase y demostraciones (`#showcase`)** | Galería real en WebP organizada por funcionalidad con visor `<dialog>`, recorrido paso a paso interactivo por producto, comparación de versiones, fichas ADR y 6 archivos de ejemplo sintéticos descargables (`demo/samples/`). |
+| **Catálogo verificable y 6 páginas técnicas (`products/*.html`)** | Cada uno de los 6 productos dispone de su propia página técnica independiente con problema, usuarios objetivo, tabla de módulos clave enlazados al Atlas, matriz de capacidades separada en 7 niveles de evidencia (*Implementado, Automatizado en CI, Probado manualmente, Probado con servicio real, Probado con hardware, Preparado para producción, Experimental*) con evidencia enlazada, arquitectura interactiva, capturas, ADRs y limitaciones honestas. |
+| **Project Health Center (`#salud`)** | Panel de salud de los 6 repositorios (rama principal, último commit y antigüedad, CI asociado a su SHA, PRs e issues abiertos, documentación `6/6`, tags y sincronización `main` vs release) alimentado por un manifiesto estático (`demo/ecosystem-health.json` / `.js`) generado por GitHub Actions (`.github/workflows/update-ecosystem-health.yml`), sin tokens ni consultas API desde el navegador, con snapshot JSON descargable e indicador explícito de frescura/antigüedad. |
+| **Releases verificables, SBOM y atestación (`#releases`)** | Registro contrastado de versiones, tags, commits resueltos, compatibilidad, tamaño de artefactos, huellas **SHA-256** copiables, verificación HTTP de descarga, **SBOM CycloneDX 1.5** (`demo/sbom.cdx.json`) y estado de procedencia/atestación (`actions/attest-build-provenance` habilitado en `release.yml`). Nunca marca una release como publicada solo porque haya un CI en verde. |
+| **Atlas de Arquitectura avanzado (`atlas.html`)** | Generado con análisis estático local sin ejecución (`scripts/build-atlas.py --mode public`) sobre los 6 productos reales sin exponer código fuente, literales, secretos ni rutas absolutas. Permite explorar capas, módulos con enlace profundo (`#project=...&node=...`), responsabilidades, bases de datos, APIs, protocolos, flujo, secuencia y una vista transversal de **Ecosistema compartido**. |
+| **Showcase y demostraciones (`#showcase`)** | Video real offline (`assets/demo-walkthrough.webm`), galería real en WebP organizada por funcionalidad con etiquetas explícitas de demo simulada/sintética y visor `<dialog>`, recorrido paso a paso interactivo por producto, comparación de versiones, fichas ADR y 6 archivos de ejemplo sintéticos descargables (`demo/samples/`). |
 | **Academia y laboratorio (`#academy`)** | 6 rutas educativas profundas (una por producto real) con explicación algorítmica paso a paso, tablas de comparación de soluciones, 3 simuladores reproducibles (Mochila 0/1 vs Voraz, Matriz de Confusión/Umbral y Croston-SBA vs Promedio móvil), vínculo directo al código real y respaldo/importación JSON (esquema v1). |
 | **SEO, privacidad, lanzador y portable** | `sitemap.xml`, `robots.txt`, metadatos Open Graph/canonical, `_headers` (HSTS + CSP `connect-src 'none'`), pruebas automatizadas anti-fugas, lanzador Windows PowerShell 7 (`ABRIR-PORTAFOLIO.cmd` / `INICIAR-TODO.cmd`) y empaquetado portable (`PortfolioLab-portable-x64.zip`). |
 
@@ -59,6 +59,7 @@ Requiere **Node.js 24 LTS** (sin `npm install`) y **Python 3.11+** para regenera
 ```powershell
 npm test
 npm run health
+npm run sbom
 npm run atlas:public
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
 ```
@@ -66,7 +67,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
 GitHub Actions (`.github/workflows/ci.yml`) valida en `windows-latest`:
 1. Que ningún dato privado (`local/`, `.env`, `*.progress.json`) esté rastreado en Git.
 2. Sintaxis JavaScript (`node --check`) en todos los módulos, datos y scripts.
-3. Suite completa `node --test` (21 pruebas: catálogo de 6 productos, frescura y verificación de releases, privacidad/SEO/CSP, Atlas AST sin fugas, Academia con oráculo, i18n ES/EN) y pruebas del lanzador PowerShell (`scripts/test-launcher.ps1`).
+3. Suite completa `node --test` (22 pruebas: catálogo de 6 productos con 7 niveles y evidencia enlazada, SBOM CycloneDX 1.5, frescura y verificación de releases, privacidad/SEO/CSP, Atlas AST sin fugas, Academia con oráculo, i18n ES/EN) y pruebas del lanzador PowerShell (`scripts/test-launcher.ps1`).
 4. Smoke test responsivo en **Microsoft Edge headless** en escritorio (`1440×1000`) y móvil (`390×844`).
 5. **Despliegue y actualización automatizada**: `.github/workflows/deploy-pages.yml` publica el sitio completo en **GitHub Pages** y `.github/workflows/update-ecosystem-health.yml` refresca semanalmente el manifiesto estático de salud y releases verificables.
 

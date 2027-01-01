@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "github-actions-static-manifest",
-  "verifiedAt": "2027-01-01T07:34:34.111Z",
+  "verifiedAt": "2027-01-01T23:16:06.458Z",
   "staleAfterDays": 30,
   "agingAfterDays": 7,
   "repositories": [
@@ -13,24 +13,24 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-28T09:34:21Z",
+      "pushedAt": "2027-01-01T08:28:21Z",
       "latestCommit": {
-        "sha": "38bd26c47bf9574ab8d6856c59a89c068dc74564",
-        "shortSha": "38bd26c",
-        "date": "2026-12-27T14:35:30Z",
-        "message": "feat: evolve DocOps into Enterprise Procurement Document Intelligence platform (#11)"
+        "sha": "9ffbbc703d470209c04a9c02660768e917436eff",
+        "shortSha": "9ffbbc7",
+        "date": "2027-01-01T08:18:17Z",
+        "message": "feat(ux,calibration,integrations): refine IA navigation, empirical calibration, CFDI XML-PDF cross-check, env credentials, and 1-click recon"
       },
       "ci": {
         "workflowName": "CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "38bd26c47bf9574ab8d6856c59a89c068dc74564",
-        "headShortSha": "38bd26c",
+        "headSha": "9ffbbc703d470209c04a9c02660768e917436eff",
+        "headShortSha": "9ffbbc7",
         "matchesHead": true,
-        "updatedAt": "2026-12-27T14:37:18Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa/actions/runs/52123723062"
+        "updatedAt": "2027-01-01T08:20:09Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa/actions/runs/53112107609"
       },
-      "openPullRequestsCount": 1,
+      "openPullRequestsCount": 0,
       "openIssuesCount": 0,
       "documentation": {
         "present": [
@@ -71,7 +71,7 @@
       "latestVerifiedReleaseTag": "v0.8.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "latestTag": "v0.8.0"
       },
       "releases": [
@@ -96,6 +96,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.8.0/DocOps-Portable-Windows-x64.zip",
               "sha256": "cc5992a83135ae3c2e3f6eb6a8fa57589774e62a5af7da3d4d733293491f1d82",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -105,10 +106,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.8.0/DocOps-Portable-Windows-x64.zip.sha256",
               "sha256": "d2b45c518d071ac527b42051813426e96932679f6aff9bf8192081a8eb472b12",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -136,6 +142,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.7.1/DocOps-Portable-Windows-x64.zip",
               "sha256": "4f04b4f90e63f45b6d8611bd9e5bd8df7e73039e7437154206e86424f72dbf96",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -145,10 +152,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.7.1/DocOps-Portable-Windows-x64.zip.sha256",
               "sha256": "d4e693e601a6937aeebdb570997854a9a254783c4114ea46bdb912e23e41b41d",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -170,6 +182,10 @@
           "compatibility": "Windows x64 portable, Python 3.12–3.15, PostgreSQL 18 / SQLite, Docker",
           "notesExcerpt": "> **Portable package:** see `v0.7.1` (clean portable build). | ### Highlights | - **Localized HTTP 503 Recovery (PostgreSQL unavailable)**: `DatabaseUnavailableGuard` handles view-level DB errors via `process_exception` and renders `database_unavailable.html` using persisted local `config/ui-preferences.json` (language & theme) while pres",
           "assets": [],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_available",
             "count": 0
@@ -191,6 +207,10 @@
           "compatibility": "Windows x64 portable, Python 3.12–3.15, PostgreSQL 18 / SQLite, Docker",
           "notesExcerpt": "> **Portable package:** see `v0.7.1` (clean portable build). | ### Highlights | - **Multi-layout spatial header extraction**: PDFium rect-based extraction supporting multi-column rows, colon-less labels (`PO #`, `Order No.`, `Subtotal | ...`), automatic tax-rate normalization (`IVA 16%`, `Sales Tax (8%)`, `VAT 21%`), stacked/tabular heade",
           "assets": [],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_available",
             "count": 0
@@ -207,22 +227,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/decisionops",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-27T14:52:24Z",
+      "pushedAt": "2027-01-01T23:08:14Z",
       "latestCommit": {
-        "sha": "e41e4af58f796873a78e8360f6639bd2cb55b74d",
-        "shortSha": "e41e4af",
-        "date": "2026-12-27T14:52:22Z",
-        "message": "feat: operational planning platform, resource solver, scenario lab, calibration, connectors, and PG18 cold-start recovery (#10)"
+        "sha": "01268d019c4db30930dfdcceb41623f0d90b2d17",
+        "shortSha": "01268d0",
+        "date": "2027-01-01T23:08:12Z",
+        "message": "feat: evolve operational planning UX, conflict alternatives, saved scenarios, connector retries, and PG error taxonomy (#11)"
       },
       "ci": {
         "workflowName": "DecisionOps CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "e41e4af58f796873a78e8360f6639bd2cb55b74d",
-        "headShortSha": "e41e4af",
+        "headSha": "01268d019c4db30930dfdcceb41623f0d90b2d17",
+        "headShortSha": "01268d0",
         "matchesHead": true,
-        "updatedAt": "2026-12-27T14:54:09Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/decisionops/actions/runs/52125768231"
+        "updatedAt": "2027-01-01T23:09:38Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/decisionops/actions/runs/53214031203"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -260,7 +280,7 @@
       "latestVerifiedReleaseTag": "v0.5.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "latestTag": "v0.5.0"
       },
       "releases": [
@@ -285,6 +305,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.5.0/DecisionOps-Portable-Windows-x64.zip",
               "sha256": "7ab77e33527380d92ea80b184a1d2d43f0265e11ca8fbb858f76371344073bd4",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -294,10 +315,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.5.0/DecisionOps-Portable-Windows-x64.zip.sha256",
               "sha256": "ab9af39ee649610bd92891b0bc81e6d4df9b1607676e37e0e7b2a4923315869c",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -325,6 +351,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.4.1/DecisionOps-Portable-Windows-x64.zip",
               "sha256": "351abd41252c3c008b2ed87620d55d7f485110330a70c2fdcd514cc278fbc0e6",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -334,10 +361,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.4.1/DecisionOps-Portable-Windows-x64.zip.sha256",
               "sha256": "d4f2198a809845359d9c2e791378a33c707153add544932c782e71a09cebe437",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -359,6 +391,10 @@
           "compatibility": "Windows x64 portable, Python 3.13–3.15, PostgreSQL 18 / SQLite, Docker",
           "notesExcerpt": "> **Portable package:** see `v0.4.1` (clean portable build). | - `sla_aware` v1 policy (5.3x SLA met on synthetic seed-7; 18x on-time cases on real UCI ServiceNow incidents). | - Deterministic solver counterfactuals, capacity sensitivity (-20%..+20%), calibrated LogNormal Monte Carlo risk simulation, and exact Branch-and-Bound multi-windo",
           "assets": [],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_available",
             "count": 0
@@ -375,22 +411,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/InventoryOps",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-27T14:52:27Z",
+      "pushedAt": "2027-01-01T09:04:22Z",
       "latestCommit": {
-        "sha": "34d8d946de9ff4da40b28efccf9894684cb83ea6",
-        "shortSha": "34d8d94",
-        "date": "2026-12-27T14:52:25Z",
-        "message": "feat: evolve InventoryOps v2.0 with traceability, warehouse ops, procurement intelligence, forecasting, simulator and decoupled integrations"
+        "sha": "f3faccd0d7da6fe7966a6139abca74c1ce8856ca",
+        "shortSha": "f3faccd",
+        "date": "2027-01-01T09:04:20Z",
+        "message": "feat: add SSCC-18 scanning, unified Alerts Center, transactional integration retry and REST import API (#10)"
       },
       "ci": {
         "workflowName": "InventoryOps CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "34d8d946de9ff4da40b28efccf9894684cb83ea6",
-        "headShortSha": "34d8d94",
+        "headSha": "f3faccd0d7da6fe7966a6139abca74c1ce8856ca",
+        "headShortSha": "f3faccd",
         "matchesHead": true,
-        "updatedAt": "2026-12-27T14:53:05Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/InventoryOps/actions/runs/52125774723"
+        "updatedAt": "2027-01-01T09:05:15Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/InventoryOps/actions/runs/53116834191"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -428,7 +464,7 @@
       "latestVerifiedReleaseTag": "v1.7.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "latestTag": "v1.7.0"
       },
       "releases": [
@@ -453,6 +489,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v1.7.0/InventoryOps-Portable-Windows-x64.zip",
               "sha256": "2e54bb5edccda20164b9764f26621f47a23f493354e913e5820a62a293e43ca5",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -462,10 +499,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v1.7.0/InventoryOps-Portable-Windows-x64.zip.sha256",
               "sha256": "daecb9cc2f202ed0f4cf0489347bea3450985599634c052a146c35d1f329e275",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -493,6 +535,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v1.6.1/InventoryOps-Portable-Windows-x64.zip",
               "sha256": "56d60f3b717fb524ed520520f4e6b6e20484680e6771698ae92ff4f71081eb8c",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -502,10 +545,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v1.6.1/InventoryOps-Portable-Windows-x64.zip.sha256",
               "sha256": "a0c838ab1e69611e7a929c0a44c0ab2a8c3491d10c37cda1092a308c6305f450",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -527,6 +575,10 @@
           "compatibility": "Windows x64 portable, Node.js 24 LTS (0 npm deps), node:sqlite, Docker",
           "notesExcerpt": "> **Portable package:** see `v1.6.1` (clean portable build). | - Self-contained Windows x64 portable package (`Node.js 24 LTS` + built-in `node:sqlite`, zero npm dependencies). | - Fast barcode/SKU HID lookup (`/api/v1/lookup`), location-scoped cycle counting, consolidated multi-item purchase orders, and UCI Online Retail empirical foreca",
           "assets": [],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_available",
             "count": 0
@@ -543,22 +595,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/autopack",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-27T14:58:07Z",
+      "pushedAt": "2027-01-01T08:24:45Z",
       "latestCommit": {
-        "sha": "10f1a881724528d76c7cd16eddc25e5347e0df3c",
-        "shortSha": "10f1a88",
-        "date": "2026-12-27T14:58:04Z",
-        "message": "feat(commissioning,twin,remote): add virtual commissioning suite, PackML mapping, VisionLineEdge contract, real OEE, maintenance, and harden"
+        "sha": "dc4ed3652bc7bebce978c596bf9cff0dfbeec526",
+        "shortSha": "dc4ed36",
+        "date": "2027-01-01T08:24:42Z",
+        "message": "feat: deepen virtual commissioning evidence and polish full-HMI UI/UX (#10)"
       },
       "ci": {
         "workflowName": "AutoPack CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "10f1a881724528d76c7cd16eddc25e5347e0df3c",
-        "headShortSha": "10f1a88",
+        "headSha": "dc4ed3652bc7bebce978c596bf9cff0dfbeec526",
+        "headShortSha": "dc4ed36",
         "matchesHead": true,
-        "updatedAt": "2026-12-27T15:01:43Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/autopack/actions/runs/52126445766"
+        "updatedAt": "2027-01-01T08:27:51Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/autopack/actions/runs/53112776496"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -591,7 +643,7 @@
       "latestVerifiedReleaseTag": "v1.1.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "latestTag": "v1.1.0"
       },
       "releases": [
@@ -616,6 +668,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.1.0/AutoPack-portable-x64.zip",
               "sha256": "c07f794c64d0e8b6edfdc9ac00c847a197befff8f1939265afa45e5e0bbc1856",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -625,10 +678,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.1.0/AutoPack-portable-x64.zip.sha256",
               "sha256": "9f3def805a3bc20dcc73cd4c38bfbcc7771d6d19706129bde787305b446393e5",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -656,6 +714,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.0.1/AutoPack-portable-x64.zip",
               "sha256": "fb0b6ca4071cba24c8b5e1bcb96488c4b23986dd9766d3006762b1e836d6d01c",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -665,10 +724,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.0.1/AutoPack-portable-x64.zip.sha256",
               "sha256": "87bf424906dbd10fe94085d7de75ede418d3690be0f2d12b3103278ddfef85cc",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -685,22 +749,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/Visionline-edge",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-27T01:26:31Z",
+      "pushedAt": "2027-01-01T08:48:35Z",
       "latestCommit": {
-        "sha": "c51dbd22798374bec7830f46e33f7d4a9154d962",
-        "shortSha": "c51dbd2",
-        "date": "2026-12-27T01:26:29Z",
-        "message": "feat: evolve VisionLine into configurable industrial vision platform (#11)"
+        "sha": "e0b49793f1aeec72f33317965edf9541f4cbee42",
+        "shortSha": "e0b4979",
+        "date": "2027-01-01T08:48:33Z",
+        "message": "feat: add device discovery, visual dataset annotator, OPC UA selftest, and focus/exposure validation (#12)"
       },
       "ci": {
         "workflowName": "VisionLine CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "c51dbd22798374bec7830f46e33f7d4a9154d962",
-        "headShortSha": "c51dbd2",
+        "headSha": "e0b49793f1aeec72f33317965edf9541f4cbee42",
+        "headShortSha": "e0b4979",
         "matchesHead": true,
-        "updatedAt": "2026-12-27T01:29:10Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/Visionline-edge/actions/runs/52037921168"
+        "updatedAt": "2027-01-01T08:51:02Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/Visionline-edge/actions/runs/53115245578"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -738,7 +802,7 @@
       "latestVerifiedReleaseTag": "v0.8.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 8,
+        "commitsAhead": 9,
         "latestTag": "v0.8.0"
       },
       "releases": [
@@ -763,6 +827,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.8.0/VisionLine-Portable-Windows-x64.zip",
               "sha256": "e27e77e00948acdda26a3ccb548641cf04ddb45855b27eaafd16bbc8e59b847b",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -772,10 +837,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.8.0/VisionLine-Portable-Windows-x64.zip.sha256",
               "sha256": "be3b4f6a13962a5bc42d0783e8de78e2ed8cdefc54d8bf894056c0a736a265af",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -803,6 +873,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.7.1/VisionLine-Portable-Windows-x64.zip",
               "sha256": "8b2aae2337ec7233f694c44c9bc5f298aa52faafafc712559860753f0c609101",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -812,10 +883,15 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.7.1/VisionLine-Portable-Windows-x64.zip.sha256",
               "sha256": "2dc40c2849f83ed40fef2219e0c3ca2807fa91664313f164aca757e1c74c5513",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -837,6 +913,10 @@
           "compatibility": "Windows x64 portable, Python 3.14–3.15, PostgreSQL 18 / SQLite, Docker",
           "notesExcerpt": "> **Portable package:** see `v0.7.1` (clean portable build). | - Multi-plant / line / station / recipe hierarchy (`/plant/`), normalized `[0..1]` visual ROI & exclusion masks, photometric multiscale gradient detector (`v2`), validation-gated training, 1-click rollback, and drift monitoring.",
           "assets": [],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
           "provenance": {
             "status": "not_available",
             "count": 0
@@ -853,22 +933,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2026-12-26T22:59:22Z",
+      "pushedAt": "2027-01-01T08:01:48Z",
       "latestCommit": {
-        "sha": "eb9d8896bb505c8443a803f117937513b1fa33d7",
-        "shortSha": "eb9d889",
-        "date": "2026-12-26T22:59:20Z",
-        "message": "feat: redesign PortfolioLab and Atlas appearance controls with segmented toggle, circular reveal, and compact mobile layout (#7)"
+        "sha": "672af3aab8db8319209a8b791fc21ef23d39552b",
+        "shortSha": "672af3a",
+        "date": "2027-01-01T08:01:45Z",
+        "message": "feat: evolve PortfolioLab into Engineering Portfolio and Project Intelligence Hub (#8)"
       },
       "ci": {
         "workflowName": "PortfolioLab CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "eb9d8896bb505c8443a803f117937513b1fa33d7",
-        "headShortSha": "eb9d889",
+        "headSha": "672af3aab8db8319209a8b791fc21ef23d39552b",
+        "headShortSha": "672af3a",
         "matchesHead": true,
-        "updatedAt": "2026-12-26T22:59:58Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab/actions/runs/52021645185"
+        "updatedAt": "2027-01-01T08:02:17Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab/actions/runs/53110368798"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -901,7 +981,7 @@
       "latestVerifiedReleaseTag": "v0.4.0",
       "releaseSync": {
         "state": "commits_ahead",
-        "commitsAhead": 5,
+        "commitsAhead": 6,
         "latestTag": "v0.4.0"
       },
       "releases": [
@@ -926,6 +1006,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.4.0/PortfolioLab-portable-x64.zip",
               "sha256": "88245af2dbb9ff769cfbc9fccdd761c4381e3bfc0aea072643cb965e32ecf867",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -935,10 +1016,16 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.4.0/PortfolioLab-portable-x64.zip.sha256",
               "sha256": "b1198744504e2c1fb5564c761d3ef51c61e5013e524ab8211cdbc25df57613a9",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "available_in_main",
+            "fileName": "demo/sbom.cdx.json",
+            "format": "CycloneDX 1.5"
+          },
           "provenance": {
             "status": "not_published",
             "count": 0
@@ -966,6 +1053,7 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.3.1/PortfolioLab-portable-x64.zip",
               "sha256": "fc3b3d502d23c92be023947551437b270b3d334b7eb1d1f795b7f19e183178af",
               "isChecksumFile": false,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             },
@@ -975,10 +1063,16 @@
               "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.3.1/PortfolioLab-portable-x64.zip.sha256",
               "sha256": "fee94e9d78571e1b47263dd43d9076a796bc3cd85e0743a4d0f3b8a58ec1663f",
               "isChecksumFile": true,
+              "isSbomFile": false,
               "verifiedAccessible": true,
               "httpStatus": 302
             }
           ],
+          "sbom": {
+            "status": "available_in_main",
+            "fileName": "demo/sbom.cdx.json",
+            "format": "CycloneDX 1.5"
+          },
           "provenance": {
             "status": "not_published",
             "count": 0

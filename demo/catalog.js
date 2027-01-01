@@ -5,8 +5,9 @@ globalThis.PORTFOLIO_CATALOG = {
   updated: '2027-01-01T07:26:38Z',
   verificationLevels: {
     implemented: { label: 'Implementado', tone: 'neutral', summary: 'Código integrado en repositorio con contrato definido.' },
-    automated: { label: 'Validado automáticamente', tone: 'info', summary: 'Cubierto por pruebas automatizadas y CI reproducible.' },
+    automated: { label: 'Automatizado en CI', tone: 'info', summary: 'Cubierto por pruebas automatizadas y CI reproducible.' },
     manual: { label: 'Probado manualmente', tone: 'accent', summary: 'Inspeccionado en flujos reales de interfaz y navegador.' },
+    real_service: { label: 'Probado con servicio real', tone: 'service', summary: 'Verificado contra servicios reales (PostgreSQL 18, servidor HTTP o API GitHub en CI).' },
     hardware: { label: 'Probado con hardware', tone: 'hardware', summary: 'Validado con firmware/dispositivos físicos o banco de referencia documentado.' },
     production_ready: { label: 'Preparado para producción', tone: 'success', summary: 'Endurecido con seguridad, empaquetado portable/web y CI en verde.' },
     experimental: { label: 'Experimental', tone: 'warning', summary: 'Adaptador opcional o capacidad sujeta a validación adicional en campo.' }
@@ -36,16 +37,17 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'pip install --only-binary=:all: -r requirements.txt',
       run: 'python manage.py migrate && python manage.py runserver 127.0.0.1:8000',
       tests: 'python manage.py check && pytest -q',
+      demoBadge: 'Demo local/web con datos sintéticos B2B',
       demoGuide: 'Ejecuta el servidor local (o DocOps.exe del ZIP portable), abre /setup/ y pulsa "Cargar dataset demo empresarial" o usa los botones 1-clic de muestras B2B (OC EN/ES, discrepancia HITL) para recorrer extracción, conciliación 3 vías, centro de excepciones SoD y exportación .xlsx.',
       verificationMatrix: [
-        { name: 'Conciliación 2 y 3 vías (PO <-> GRN <-> Factura) con 8 clases de discrepancias', status: 'automated', evidence: 'documents/reconciliation.py + pytest suite en CI sobre PostgreSQL 18.' },
-        { name: 'Centro de excepciones con concurrencia optimista (409) y Segregación de Funciones (403 SoD)', status: 'automated', evidence: 'documents/services.py + tests de roles de preparación vs aprobación.' },
-        { name: 'Calibración empírica por campo, políticas de riesgo y reporte ECE', status: 'automated', evidence: 'documents/calibration.py + vista /analytics/ validada con pruebas.' },
-        { name: 'Validador aislado SAT CFDI 4.0 XML con protección XXE y cruce XML vs PDF', status: 'automated', evidence: 'documents/fiscal_mx.py + pruebas XXE y aritméticas (sin consulta PAC/SAT).' },
-        { name: 'Conectores REST, Webhook HMAC-SHA256, ERPNext, Odoo y exportación OOXML .xlsx', status: 'automated', evidence: 'Integraciones HTTP probadas en local con dry-run, idempotencia y pruebas unitarias.' },
-        { name: 'Revisión visual por bounding boxes, asistente /setup/ y tema claro/oscuro responsive', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px (overflowX === 0).' },
-        { name: 'Empaquetado portable Windows x64 (DocOps.exe + DPAPI) y despliegue HTTPS endurecido', status: 'production_ready', evidence: 'Release v0.8.0 con ZIP + SHA-256 verificado, Bandit SAST y DOCOPS_HTTPS_ONLY=1.' },
-        { name: 'Adaptador OCR alternativo RapidOCR', status: 'experimental', evidence: 'Adaptador opcional desacoplado; motor principal verificado es PDFium + Tesseract.' }
+        { name: 'Conciliación 2 y 3 vías (PO <-> GRN <-> Factura) con 8 clases de discrepancias', status: 'real_service', evidence: 'documents/reconciliation.py ejecutado contra PostgreSQL 18 real en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/reconciliation.py' },
+        { name: 'Centro de excepciones con concurrencia optimista (409) y Segregación de Funciones (403 SoD)', status: 'automated', evidence: 'documents/services.py + pruebas de roles preparación vs aprobación en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/services.py' },
+        { name: 'Calibración empírica por campo, políticas de riesgo y reporte ECE', status: 'automated', evidence: 'documents/calibration.py + vista /analytics/ validada en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/calibration.py' },
+        { name: 'Validador aislado SAT CFDI 4.0 XML con protección XXE y cruce XML vs PDF', status: 'automated', evidence: 'documents/fiscal_mx.py + pruebas XXE y aritméticas (sin consulta PAC/SAT).', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/fiscal_mx.py' },
+        { name: 'Conectores REST, Webhook HMAC-SHA256, ERPNext, Odoo y exportación OOXML .xlsx', status: 'real_service', evidence: 'Integraciones HTTP probadas contra servidor local real con dry-run e idempotencia.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/integrations.py' },
+        { name: 'Revisión visual por bounding boxes, asistente /setup/ y tema claro/oscuro responsive', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px (overflowX === 0).', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/README.md' },
+        { name: 'Empaquetado portable Windows x64 (DocOps.exe + DPAPI) y despliegue HTTPS endurecido', status: 'production_ready', evidence: 'Release v0.8.0 con ZIP + SHA-256 verificado, Bandit SAST y DOCOPS_HTTPS_ONLY=1.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/releases/tag/v0.8.0' },
+        { name: 'Adaptador OCR alternativo RapidOCR', status: 'experimental', evidence: 'Adaptador opcional desacoplado; motor principal verificado es PDFium + Tesseract.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/extraction.py' }
       ],
       architecture: {
         pattern: 'Monolito modular Django local-first con worker subproceso acotado y cola persistente en PostgreSQL 18',
@@ -120,15 +122,16 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'pip install --only-binary=:all: -r requirements.txt',
       run: 'python manage.py migrate && python manage.py runserver 127.0.0.1:8000',
       tests: 'pytest --ds=config.test_sqlite -q',
+      demoBadge: 'Demo local/web con backlog sintético y What-If',
       demoGuide: 'Inicia DecisionOps (o DecisionOps.exe), usa el acceso Operador Demo (DECISIONOPS_DEMO_MODE=1) o carga el backlog CSV incluido en /imports/load-sample/, ejecuta una comparación de políticas en /simulations/ y explora el slider What-If y el Centro de Decisiones (/decision-center/).',
       verificationMatrix: [
-        { name: 'Solver determinista multi-recurso (hard_violations = 0) y detección de ciclos DAG', status: 'automated', evidence: 'operations/resource_planner.py + benchmark large_200x12 (seed 42: 89 vs 58 FIFO).' },
-        { name: 'Replanificación multi-ventana exacta Branch-and-Bound (0.24 ms p95 en 12x4)', status: 'automated', evidence: 'operations/multi_window.py verificado 100% óptimo contra oráculo de fuerza bruta.' },
-        { name: 'Calibración cronológica walk-forward sin fuga futura (Pinball P90, Brier SLA, IC Wilson)', status: 'automated', evidence: 'operations/calibration.py + evaluación reproducible sobre 970 casos UCI (58.7–61.8% menos Pinball P90).' },
-        { name: 'Conectores CSV/Excel .xlsx, REST y Webhooks HMAC-SHA256 con idempotencia', status: 'automated', evidence: 'operations/connectors.py + suite de pruebas con escrituras externas bloqueadas por defecto.' },
-        { name: 'Centro de Decisiones, slider What-If en vivo y contraste WCAG AA oscuro/claro', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px (overflowX === 0).' },
-        { name: 'Portable Windows x64 con recuperación de arranque en frío PostgreSQL 18.7', status: 'production_ready', evidence: 'Release v0.5.0 verificada + mejoras de cold-start PG18.7 en main.' },
-        { name: 'Adaptador opcional Google OR-Tools CP-SAT', status: 'experimental', evidence: 'operations/cpsat_adapter.py disponible como backend opcional cuando OR-Tools está instalado.' }
+        { name: 'Solver determinista multi-recurso (hard_violations = 0) y detección de ciclos DAG', status: 'automated', evidence: 'operations/resource_planner.py + benchmark large_200x12 (seed 42: 89 vs 58 FIFO).', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/operations/resource_planner.py' },
+        { name: 'Replanificación multi-ventana exacta Branch-and-Bound (0.24 ms p95 en 12x4)', status: 'automated', evidence: 'operations/multi_window.py verificado 100% óptimo contra oráculo de fuerza bruta.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/operations/multi_window.py' },
+        { name: 'Calibración cronológica walk-forward sin fuga futura (Pinball P90, Brier SLA, IC Wilson)', status: 'automated', evidence: 'operations/calibration.py + evaluación reproducible sobre 970 casos UCI (58.7–61.8% menos Pinball P90).', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/operations/calibration.py' },
+        { name: 'Persistencia transaccional, concurrencia y conectores HMAC sobre PostgreSQL 18 real', status: 'real_service', evidence: 'Suite CI ejecutada sobre servicio real PostgreSQL 18 con cobertura >= 80%.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/.github/workflows/ci.yml' },
+        { name: 'Centro de Decisiones, slider What-If en vivo y contraste WCAG AA oscuro/claro', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px (overflowX === 0).', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/README.md' },
+        { name: 'Portable Windows x64 con recuperación de arranque en frío PostgreSQL 18.7', status: 'production_ready', evidence: 'Release v0.5.0 verificada + mejoras de cold-start PG18.7 en main.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/releases/tag/v0.5.0' },
+        { name: 'Adaptador opcional Google OR-Tools CP-SAT', status: 'experimental', evidence: 'operations/cpsat_adapter.py disponible como backend opcional cuando OR-Tools está instalado.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/docs/SOLVER_COMPARISON.md' }
       ],
       architecture: {
         pattern: 'Plataforma analítica y operativa Django con motores deterministas desacoplados y auditoría transaccional en PostgreSQL 18',
@@ -203,16 +206,17 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'Sin dependencias externas (solo Node.js 24 LTS)',
       run: 'npm start',
       tests: 'npm test',
+      demoBadge: 'Demo local SQLite con catálogo sintético precargable',
       demoGuide: 'Ejecuta npm start (o InventoryOps.exe del ZIP portable), abre http://127.0.0.1:4310 y activa la precarga del catálogo operativo de ejemplo (o el acceso demo con INVENTORYOPS_DEMO_MODE=1) para probar movimientos FEFO, gráficos SVG por SKU, pronóstico y simulador.',
       verificationMatrix: [
-        { name: 'Libro mayor inmutable SQLite WAL v2 con stock_current O(1) y transacciones BEGIN IMMEDIATE', status: 'automated', evidence: 'inventory.mjs + pruebas de integridad contable y contención WAL.' },
-        { name: 'Trazabilidad de lotes, números de serie, asignación FEFO/FIFO y alertas de caducidad', status: 'automated', evidence: 'traceability.mjs + sub-libros lot_ledger y serial_events verificados.' },
-        { name: 'Parser local GTIN-8/12/13/14 y GS1-128 para lectores HID de teclado', status: 'automated', evidence: 'barcode.mjs + endpoint /api/v1/parse-barcode (parser local sin certificación GS1).' },
-        { name: 'Pronóstico cronológico (Naive, Seasonal 7d, MA28, Croston-SBA, SES) y simulador diario', status: 'automated', evidence: 'forecasting.mjs + simulator.mjs + estudio cronológico UCI Online Retail.' },
-        { name: 'Optimizador multi-restricción (MOQ, presupuesto, capacidad) con bandeja de aprobación explícita', status: 'automated', evidence: 'optimization.mjs (nunca dispara órdenes automáticas sin aprobación).' },
-        { name: 'Centro de control SSR ES/EN, gráfico interactivo por SKU y tema segmentado responsive', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px claro/oscuro.' },
-        { name: 'Cero dependencias npm, respaldos SHA-256 verificables y portable Windows x64', status: 'production_ready', evidence: 'Release v1.7.0 con Node 24 embebido, WebView2 launcher y CI verde.' },
-        { name: 'Escaneo por cámara de navegador (BarcodeDetector API)', status: 'experimental', evidence: 'Mejora progresiva desactivada por defecto (INVENTORYOPS_ALLOW_CAMERA=1).' }
+        { name: 'Libro mayor inmutable SQLite WAL v2 con stock_current O(1) y transacciones BEGIN IMMEDIATE', status: 'real_service', evidence: 'inventory.mjs verificado sobre motor SQLite WAL real bajo contención concurrente en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/inventory.mjs' },
+        { name: 'Trazabilidad de lotes, números de serie, asignación FEFO/FIFO y alertas de caducidad', status: 'automated', evidence: 'traceability.mjs + sub-libros lot_ledger y serial_events verificados en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/traceability.mjs' },
+        { name: 'Parser local GTIN-8/12/13/14 y GS1-128 para lectores HID de teclado', status: 'automated', evidence: 'barcode.mjs + endpoint /api/v1/parse-barcode (parser local sin certificación GS1).', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/barcode.mjs' },
+        { name: 'Pronóstico cronológico (Naive, Seasonal 7d, MA28, Croston-SBA, SES) y simulador diario', status: 'automated', evidence: 'forecasting.mjs + simulator.mjs + estudio cronológico UCI Online Retail.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/forecasting.mjs' },
+        { name: 'Optimizador multi-restricción (MOQ, presupuesto, capacidad) con bandeja de aprobación explícita', status: 'automated', evidence: 'optimization.mjs (nunca dispara órdenes automáticas sin aprobación).', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/optimization.mjs' },
+        { name: 'Centro de control SSR ES/EN, gráfico interactivo por SKU y tema segmentado responsive', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px claro/oscuro.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/README.md' },
+        { name: 'Cero dependencias npm, respaldos SHA-256 verificables y portable Windows x64', status: 'production_ready', evidence: 'Release v1.7.0 con Node 24 embebido, WebView2 launcher y CI verde.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/releases/tag/v1.7.0' },
+        { name: 'Escaneo por cámara de navegador (BarcodeDetector API)', status: 'experimental', evidence: 'Mejora progresiva desactivada por defecto (INVENTORYOPS_ALLOW_CAMERA=1).', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/README.md' }
       ],
       architecture: {
         pattern: 'Servidor HTTP nativo Node.js 24 ESM + SSR HTML sin dependencias externas sobre libro mayor inmutable SQLite WAL',
@@ -287,16 +291,18 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'pip install --only-binary=:all: -r requirements-core.txt',
       run: 'python servidor_hmi.py --puerto 8876',
       tests: 'pytest tests -q',
+      demoBadge: 'Demo simulada (Gemelo Digital 3D y Virtual Commissioning)',
       demoGuide: 'Ejecuta servidor_hmi.py (o AutoPack.exe), abre http://127.0.0.1:8876 y pulsa "Iniciar ciclo" o "Simular CSV" para observar las 6 etapas en vivo sobre el Gemelo Digital 3D, o carga demo/samples/autopack-centering-deadline.json en Diagnóstico para reproducir el timeout exacto en 64.100 s.',
       verificationMatrix: [
-        { name: 'Controlador FSM discreto (16+6 estados) y mapeo estándar ISA-TR88.00.02 / PackML', status: 'automated', evidence: 'autopack/controlador.py + autopack/packml.py verificados por pytest.' },
-        { name: 'Suite de Virtual Commissioning con 13 escenarios deterministas y huella SHA-256', status: 'automated', evidence: 'autopack/commissioning.py con resultados repetibles y auditoría de fidelidad del gemelo.' },
-        { name: 'Cálculo real de OEE (Disponibilidad, Rendimiento, Calidad) y Pareto de paros/mantenimiento', status: 'automated', evidence: 'autopack/production_oee.py + autopack/maintenance.py (sin datos inventados).' },
-        { name: 'Contrato desacoplado de 8 pasos AutoPack <-> VisionLine Edge', status: 'automated', evidence: 'autopack/visionline_bridge.py probado en simulación autónoma y contrato HTTP.' },
-        { name: 'Firmware de referencia ESP32 + mapa de pines GPIO (IR1..IR7, SP, MB, ME, AL, HN, S1, ST)', status: 'hardware', evidence: 'firmware/CODIGO_BANDA_NUEVO.ino + emulador de banco MQTT TLS (bench_emulator).' },
-        { name: 'Gemelo Digital 3D en Canvas2D + consola HMI bilingüe claro/oscuro', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px sin dependencias CDN.' },
-        { name: 'Portable Windows x64 (.NET 10 Tray + CPython 3.14.11) + Túnel Cloudflare PIN solo lectura', status: 'production_ready', evidence: 'Release v1.1.0 con ZIP verificado (529.7 MB) y self-test automatizado en CI.' },
-        { name: 'Inspección por webcam en vivo bajo iluminación no controlada', status: 'experimental', evidence: 'Dependiente de iluminación y calibración física; evaluación offline documentada en docs/vision-evaluation.md.' }
+        { name: 'Controlador FSM discreto (16+6 estados) y mapeo estándar ISA-TR88.00.02 / PackML', status: 'automated', evidence: 'autopack/controlador.py + autopack/packml.py verificados por pytest.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/autopack/packml.py' },
+        { name: 'Suite de Virtual Commissioning con 13 escenarios deterministas y huella SHA-256', status: 'automated', evidence: 'autopack/commissioning.py con resultados repetibles y auditoría de fidelidad del gemelo.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/autopack/commissioning.py' },
+        { name: 'Cálculo real de OEE (Disponibilidad, Rendimiento, Calidad) y Pareto de paros/mantenimiento', status: 'automated', evidence: 'autopack/production_oee.py + autopack/maintenance.py (sin datos inventados).', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/autopack/production_oee.py' },
+        { name: 'Trazabilidad de calidad, retenciones y reinspección sobre PostgreSQL 18 real en CI', status: 'real_service', evidence: 'autopack/operations.py probado contra servicio real PostgreSQL 18 en GitHub Actions.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/.github/workflows/checks.yml' },
+        { name: 'Contrato desacoplado de 8 pasos AutoPack <-> VisionLine Edge', status: 'automated', evidence: 'autopack/visionline_bridge.py probado en simulación autónoma y contrato HTTP.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/autopack/visionline_bridge.py' },
+        { name: 'Firmware de referencia ESP32 + mapa de pines GPIO (IR1..IR7, SP, MB, ME, AL, HN, S1, ST)', status: 'hardware', evidence: 'firmware/CODIGO_BANDA_NUEVO.ino + emulador de banco MQTT TLS (bench_emulator).', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/firmware/README.md' },
+        { name: 'Gemelo Digital 3D en Canvas2D + consola HMI bilingüe claro/oscuro', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px sin dependencias CDN.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/hmi/digital-twin-3d.js' },
+        { name: 'Portable Windows x64 (.NET 10 Tray + CPython 3.14.11) + Túnel Cloudflare PIN solo lectura', status: 'production_ready', evidence: 'Release v1.1.0 con ZIP verificado (529.7 MB) y self-test automatizado en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/releases/tag/v1.1.0' },
+        { name: 'Inspección por webcam en vivo bajo iluminación no controlada', status: 'experimental', evidence: 'Dependiente de iluminación y calibración física; evaluación offline documentada en docs/vision-evaluation.md.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/docs/vision-evaluation.md' }
       ],
       architecture: {
         pattern: 'Servidor HTTP HMI local desacoplado de controlador FSM determinista con gemelo 3D y adaptadores IT/OT opcionales',
@@ -370,15 +376,16 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'pip install --only-binary=:all: -r requirements.txt',
       run: 'python manage.py migrate && python manage.py runserver 127.0.0.1:8000',
       tests: 'pytest -q',
+      demoBadge: 'Demo local/sandbox con replays sintéticos y OT dry-run',
       demoGuide: 'Ejecuta VisionLine en modo SQLite zero-config (VISIONLINE_DB_ENGINE=sqlite) o abre VisionLine.exe, entra a la estación (/) para lanzar un replay o subir una imagen PNG/JPEG sin EXIF y observar el mapa de calor 16x16, luego explora /plant/, /datasets/ y /operations/.',
       verificationMatrix: [
-        { name: 'Detector de anomalías en CPU v1/v2 (float32, caché ROI, fail-closed en corruptas)', status: 'automated', evidence: 'visionline/vision.py + benchmark MVTec AD bottle (AUROC 0.9444, 18.60 ms p95).' },
-        { name: 'Validación multicondición con bloqueo de fugas SHA-256 + dHash entre splits', status: 'automated', evidence: 'visionline/validation_program.py + manage.py run_validation.' },
-        { name: 'Gobernanza de modelos con compuertas (F1/Recall/FPR/FNR) y rollback en 1 clic', status: 'automated', evidence: 'visionline/model_governance.py + visionline/plant_ops.py verificados por pytest.' },
-        { name: 'Loopback OPC 40100-1 (Machine Vision) y MQTT con cola offline y auditoría dry-run', status: 'automated', evidence: 'visionline/industrial_io.py probado en loopback local sin actuar sobre PLC físico.' },
-        { name: 'Estación HMI, heatmap 16x16, contraste WCAG 2.2 AA y navegación responsive', status: 'manual', evidence: 'Playwright Chromium E2E + test_ui_accessibility.py + auditoría visual 360px–1440px.' },
-        { name: 'Portable Windows x64 (VisionLine.exe) + subida EXIF-free con rate limiting 429', status: 'production_ready', evidence: 'Release v0.8.0 verificada + CI completo sobre PostgreSQL 18.' },
-        { name: 'Adaptadores de cámara física USB UVC, RTSP y GigE Vision / GenICam', status: 'implemented', evidence: 'visionline/camera_adapters.py con sonda y verificación óptica; hardware físico no comisionado en laboratorio.' }
+        { name: 'Detector de anomalías en CPU v1/v2 (float32, caché ROI, fail-closed en corruptas)', status: 'automated', evidence: 'visionline/vision.py + benchmark MVTec AD bottle (AUROC 0.9444, 18.60 ms p95).', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/visionline/vision.py' },
+        { name: 'Validación multicondición con bloqueo de fugas SHA-256 + dHash entre splits', status: 'automated', evidence: 'visionline/validation_program.py + manage.py run_validation.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/visionline/validation_program.py' },
+        { name: 'Gobernanza de modelos con compuertas (F1/Recall/FPR/FNR) y rollback en 1 clic', status: 'real_service', evidence: 'visionline/model_governance.py verificado contra PostgreSQL 18 real y Playwright E2E en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/.github/workflows/ci.yml' },
+        { name: 'Loopback OPC 40100-1 (Machine Vision) y MQTT con cola offline y auditoría dry-run', status: 'automated', evidence: 'visionline/industrial_io.py probado en loopback local sin actuar sobre PLC físico.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/visionline/industrial_io.py' },
+        { name: 'Estación HMI, heatmap 16x16, contraste WCAG 2.2 AA y navegación responsive', status: 'manual', evidence: 'Playwright Chromium E2E + test_ui_accessibility.py + auditoría visual 360px–1440px.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/tests/test_ui_accessibility.py' },
+        { name: 'Portable Windows x64 (VisionLine.exe) + subida EXIF-free con rate limiting 429', status: 'production_ready', evidence: 'Release v0.8.0 verificada + CI completo sobre PostgreSQL 18.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/releases/tag/v0.8.0' },
+        { name: 'Adaptadores de cámara física USB UVC, RTSP y GigE Vision / GenICam', status: 'implemented', evidence: 'visionline/camera_adapters.py con sonda y verificación óptica; hardware físico no comisionado en laboratorio.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/docs/industrial-validation.md' }
       ],
       architecture: {
         pattern: 'Estación edge Django con motor de inferencia determinista NumPy/Pillow, gobernanza de recetas y capa OT dry-run',
@@ -453,15 +460,16 @@ globalThis.PORTFOLIO_CATALOG = {
       install: 'Sin dependencias externas (Node.js 24 LTS + Python 3.11+ solo para scripts de regeneración)',
       run: 'Abre index.html en tu navegador o ejecuta ABRIR-PORTAFOLIO.cmd',
       tests: 'npm test && node scripts/smoke-browser.mjs <ruta-msedge> desktop',
+      demoBadge: 'Sitio estático 100% offline y live en GitHub Pages',
       demoGuide: 'No requiere instalación: navega directamente desde index.html (en GitHub Pages o descomprimiendo PortfolioLab-portable-x64.zip), explora las 6 fichas técnicas en products/, el Atlas interactivo en atlas.html, el Project Health Center, los checksums de releases y los laboratorios de Academia.',
       verificationMatrix: [
-        { name: 'Catálogo de 6 productos y 6 páginas técnicas independientes 100% offline', status: 'automated', evidence: 'index.html + products/*.html + demo/catalog.js verificados por tests.' },
-        { name: 'Project Health Center y verificación de releases/SHA-256 mediante manifiesto estático CI', status: 'automated', evidence: 'scripts/collect-ecosystem-health.mjs + .github/workflows/update-ecosystem-health.yml (0 tokens en cliente).' },
-        { name: 'Atlas de Arquitectura AST/ESM multi-proyecto con garantías de privacidad y ecosistema compartido', status: 'automated', evidence: 'scripts/build-atlas.py + tests/atlas.test.mjs verificando 0 fugas de literales, secretos o rutas.' },
-        { name: 'Academia con 6 rutas, laboratorios reproducibles y respaldo/importación JSON v1', status: 'automated', evidence: 'academy*.js + optimization.js contrastado contra oráculo exhaustivo en tests/academy.test.mjs.' },
-        { name: 'Lanzador interactivo Windows (PowerShell 7) con detección de runtimes y puertos', status: 'automated', evidence: 'scripts/portfolio.ps1 + scripts/test-launcher.ps1 validado en CI windows-latest.' },
-        { name: 'UI editorial responsive (360px–1440px), bilingüe ES/EN y revelado circular de tema', status: 'manual', evidence: 'Smoke Edge headless desktop/mobile + auditoría visual Playwright claro y oscuro.' },
-        { name: 'Publicación en GitHub Pages + paquete portable ZIP con guard anti-artefactos internos', status: 'production_ready', evidence: 'deploy-pages.yml + crear_portable_windows.ps1 + release v0.4.0 verificada.' }
+        { name: 'Catálogo de 6 productos y 6 páginas técnicas independientes 100% offline', status: 'automated', evidence: 'index.html + products/*.html + demo/catalog.js verificados por tests/ecosystem.test.mjs.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/tests/ecosystem.test.mjs' },
+        { name: 'Project Health Center, SBOM CycloneDX 1.5 y verificación HTTP real de releases/SHA-256', status: 'real_service', evidence: 'scripts/collect-ecosystem-health.mjs verificado contra GitHub REST API y descargas HTTP reales.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/collect-ecosystem-health.mjs' },
+        { name: 'Atlas de Arquitectura AST/ESM multi-proyecto con garantías de privacidad y ecosistema compartido', status: 'automated', evidence: 'scripts/build-atlas.py + tests/atlas.test.mjs verificando 0 fugas de literales, secretos o rutas.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/build-atlas.py' },
+        { name: 'Academia con 6 rutas, 3 simuladores reproducibles y respaldo/importación JSON v1', status: 'automated', evidence: 'academy*.js + optimization.js contrastado contra oráculo exhaustivo en tests/academy.test.mjs.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/tests/academy.test.mjs' },
+        { name: 'Lanzador interactivo Windows (PowerShell 7) con detección de runtimes y puertos', status: 'automated', evidence: 'scripts/portfolio.ps1 + scripts/test-launcher.ps1 validado en CI windows-latest.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/test-launcher.ps1' },
+        { name: 'UI editorial responsive (360px–1440px), bilingüe ES/EN y revelado circular de tema', status: 'manual', evidence: 'Smoke Edge headless desktop/mobile + auditoría visual Playwright claro y oscuro.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/smoke-browser.mjs' },
+        { name: 'Publicación en GitHub Pages + paquete portable ZIP con guard anti-artefactos internos', status: 'production_ready', evidence: 'deploy-pages.yml + crear_portable_windows.ps1 + release v0.4.0 verificada.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/releases/tag/v0.4.0' }
       ],
       architecture: {
         pattern: 'Aplicación estática multipágina zero-dependency con manifiestos precompilados por scripts Node 24 y Python AST',

@@ -874,13 +874,21 @@
   }
 
   function applyHash() {
-    const match = /^#project=([a-z0-9_-]+)$/i.exec(location.hash);
-    if (match) {
-      const targetSys = systemOf(match[1]);
+    const raw = location.hash.replace(/^#/, '');
+    const params = new URLSearchParams(raw);
+    const projectParam = params.get('project');
+    const nodeParam = params.get('node');
+    if (projectParam) {
+      const targetSys = systemOf(projectParam);
       if (targetSys) {
         state.system = targetSys.id;
-        state.selected = targetSys.node;
-        state.view = 'architecture';
+        if (nodeParam && byId.has(nodeParam) && byId.get(nodeParam).system === targetSys.id) {
+          state.selected = nodeParam;
+          state.view = 'map';
+        } else {
+          state.selected = targetSys.node;
+          state.view = 'architecture';
+        }
       }
     } else if (data.systems.length === 1) {
       state.system = data.systems[0].id;
