@@ -19,6 +19,7 @@ try {
   for (const file of [
     'app.js', 'ecosystem-ui.js', 'product-page.js', 'theme.js', 'i18n.js', 'styles.css',
     'assets/portfoliolab-icon.svg',
+    'assets/demo-walkthrough.webm',
     'assets/screenshots/docops-queue.webp',
     'assets/screenshots/decisionops-simulations.webp',
     'assets/screenshots/inventoryops-dashboard.webp',

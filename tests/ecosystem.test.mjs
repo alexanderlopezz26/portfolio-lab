@@ -48,14 +48,16 @@ test('catalog covers all 6 real products with independent HTML pages, verificati
   const expectedIds = ['documentos', 'decisiones', 'inventario', 'empaque', 'vision', 'portfoliolab'];
   assert.deepEqual(catalog.projects.map(p => p.id), expectedIds);
 
-  const validStatuses = new Set(['implemented', 'automated', 'manual', 'hardware', 'production_ready', 'experimental']);
+  const validStatuses = new Set(['implemented', 'automated', 'manual', 'real_service', 'hardware', 'production_ready', 'experimental']);
   for (const proj of catalog.projects) {
     assert.ok(proj.problem && proj.problem.length > 30, `Missing problem for ${proj.id}`);
+    assert.ok(proj.demoBadge && proj.demoBadge.length > 10, `Missing explicit demoBadge for ${proj.id}`);
     assert.ok(Array.isArray(proj.users) && proj.users.length >= 2, `Missing users for ${proj.id}`);
     assert.ok(Array.isArray(proj.verificationMatrix) && proj.verificationMatrix.length >= 5, `Missing matrix for ${proj.id}`);
     for (const entry of proj.verificationMatrix) {
       assert.ok(validStatuses.has(entry.status), `Invalid verification status ${entry.status} in ${proj.id}`);
       assert.ok(entry.evidence && entry.evidence.length > 10, `Missing evidence for ${entry.name}`);
+      assert.match(entry.evidenceUrl || '', /^https:\/\/github\.com\/alexanderlopezz26\//, `Missing linked evidenceUrl for ${entry.name}`);
     }
     assert.ok(proj.architecture && Array.isArray(proj.architecture.flowSteps) && proj.architecture.flowSteps.length >= 4);
     assert.ok(Array.isArray(proj.screenshots) && proj.screenshots.length >= 2);
@@ -128,6 +130,7 @@ test('SEO metadata, sitemap.xml, robots.txt, CSP, and privacy guards hold across
     'demo/catalog.js',
     'demo/ecosystem-health.json',
     'demo/ecosystem-health.js',
+    'demo/sbom.cdx.json',
     'demo/atlas-summary.js',
     'demo/atlas-data.js',
     'demo/samples/docops-sample-po.json',
@@ -142,5 +145,23 @@ test('SEO metadata, sitemap.xml, robots.txt, CSP, and privacy guards hold across
   for (const rel of publicAssets) {
     const content = await readFile(path.join(root, rel), 'utf8');
     assert.doesNotMatch(content, forbidden, `Privacy violation detected in public asset: ${rel}`);
+  }
+});
+
+test('CycloneDX 1.5 SBOM, offline walkthrough video, and Atlas module responsibilities are valid', async () => {
+  const sbom = JSON.parse(await readFile(path.join(root, 'demo/sbom.cdx.json'), 'utf8'));
+  assert.equal(sbom.bomFormat, 'CycloneDX');
+  assert.equal(sbom.specVersion, '1.5');
+  assert.ok(Array.isArray(sbom.components) && sbom.components.length >= 15);
+  for (const comp of sbom.components) {
+    assert.match(comp.hashes?.[0]?.content || '', /^[a-f0-9]{64}$/);
+  }
+  await access(path.join(root, 'assets/demo-walkthrough.webm'));
+
+  const summary = await loadBrowserGlobal('demo/atlas-summary.js', 'PORTFOLIO_ATLAS_SUMMARY');
+  for (const pid of ['documentos', 'decisiones', 'inventario', 'empaque', 'vision', 'portfoliolab']) {
+    const mods = summary.projects[pid]?.summary?.keyModules || [];
+    assert.ok(mods.length >= 3, `Expected keyModules for ${pid}`);
+    assert.ok(mods.every(m => typeof m.responsibility === 'string' && m.responsibility.length > 10), `Missing responsibility in ${pid}`);
   }
 });

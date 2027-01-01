@@ -16,11 +16,11 @@
 
 | Module | Description |
 | --- | --- |
-| **Verifiable Catalog & 6 Technical Pages (`products/*.html`)** | Independent technical sheet per product documenting problem, target users, capability matrix separated into 6 evidence tiers (*Implemented, Automatically validated, Manually tested, Hardware tested, Production ready, Experimental*), interactive architecture flow, captures, ADRs, and honest limitations. |
-| **Project Health Center (`#salud`)** | Repository health panel across all 6 repos (default branch, latest commit, CI status, open PRs and issues, `6/6` documentation completeness, tags, and `main` vs. release sync) backed by a static manifest (`demo/ecosystem-health.json` / `.js`) updated by GitHub Actions (`.github/workflows/update-ecosystem-health.yml`) with zero browser tokens, zero client API calls, and explicit freshness/staleness indicators. |
-| **Verifiable Releases Registry (`#releases`)** | Cross-checked release records with tag, resolved commit SHA, platform compatibility, artifact sizes, copyable **SHA-256** checksums, HTTP download verification, and provenance/attestation status. Never marks a release published solely from a green CI job. |
-| **Advanced Architecture Atlas (`atlas.html`)** | Generated via static AST/ESM analysis without code execution (`scripts/build-atlas.py --mode public`) across all 6 real products with zero source code, literals, secrets, or local paths. Explores layers, modules, responsibilities, databases, APIs, protocols, control flow, call sequences, and a cross-product **Shared Ecosystem** view. |
-| **Showcase & Demo Resources (`#showcase`)** | Feature-organized real WebP captures with native `<dialog>` lightbox, interactive step-by-step product walkthroughs (no install required), version comparison tables, ADR cards, and 6 downloadable synthetic demo datasets (`demo/samples/`). |
+| **Verifiable Catalog & 6 Technical Pages (`products/*.html`)** | Independent technical sheet per product documenting problem, target users, key module table deep-linked into the Atlas, capability matrix separated into 7 evidence tiers (*Implemented, Automated in CI, Manually tested, Tested with real service, Hardware tested, Production ready, Experimental*) with linked evidence URLs, interactive architecture flow, captures, ADRs, and honest limitations. |
+| **Project Health Center (`#salud`)** | Repository health panel across all 6 repos (default branch, latest commit and age, CI status tied to its SHA, open PRs and issues, `6/6` documentation completeness, tags, and `main` vs. release sync) backed by a downloadable static manifest (`demo/ecosystem-health.json` / `.js`) updated by GitHub Actions (`.github/workflows/update-ecosystem-health.yml`) with zero browser tokens, zero client API calls, and explicit freshness/staleness indicators. |
+| **Verifiable Releases, SBOM & Attestation (`#releases`)** | Cross-checked release records with tag, resolved commit SHA, platform compatibility, artifact sizes, copyable **SHA-256** checksums, HTTP download verification, **CycloneDX 1.5 SBOM** (`demo/sbom.cdx.json`), and provenance/attestation status (`actions/attest-build-provenance` enabled in `release.yml`). Never marks a release published solely from a green CI job. |
+| **Advanced Architecture Atlas (`atlas.html`)** | Generated via static AST/ESM analysis without code execution (`scripts/build-atlas.py --mode public`) across all 6 real products with zero source code, literals, secrets, or local paths. Explores layers, deep-linked modules (`#project=...&node=...`), responsibilities, databases, APIs, protocols, control flow, call sequences, and a cross-product **Shared Ecosystem** view. |
+| **Showcase & Demo Resources (`#showcase`)** | Real offline walkthrough video (`assets/demo-walkthrough.webm`), feature-organized real WebP captures with explicit simulated/synthetic demo badges and native `<dialog>` lightbox, interactive step-by-step product walkthroughs (no install required), version comparison tables, ADR cards, and 6 downloadable synthetic demo datasets (`demo/samples/`). |
 | **Academy & Reproducible Labs (`#academy`)** | 6 in-depth learning routes (one per real product) featuring step-by-step algorithms, solution comparison tables, 3 interactive reproducible simulators (Exact 0/1 vs Greedy Knapsack, Threshold & Confusion Matrix, Croston-SBA vs Moving Average), direct links to real code modules, and schema-v1 JSON progress import/export. |
 | **SEO, Privacy, Launcher & Portable ZIP** | `sitemap.xml`, `robots.txt`, Open Graph/canonical metadata, `_headers` (HSTS + strict CSP `connect-src 'none'`), automated privacy-leak guards, Windows PowerShell 7 launcher (`ABRIR-PORTAFOLIO.cmd` / `INICIAR-TODO.cmd`), and verified portable ZIP (`PortfolioLab-portable-x64.zip`). |
 
@@ -59,6 +59,7 @@ Requires **Node.js 24 LTS** (no `npm install`) and **Python 3.11+** for regenera
 ```powershell
 npm test
 npm run health
+npm run sbom
 npm run atlas:public
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
 ```
@@ -66,7 +67,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\crear_portable_windows.ps1
 GitHub Actions (`.github/workflows/ci.yml`) verifies on `windows-latest`:
 1. Private state (`local/`, `.env`, `*.progress.json`) remains untracked and ignored.
 2. JavaScript syntax (`node --check`) across all frontend modules, static data bundles, and scripts.
-3. Complete `node --test` suite (21 automated tests covering the 6-product catalog, health freshness and release classification, privacy/SEO/CSP guards, zero-leak AST Atlas, Academy oracle, and ES/EN i18n) plus PowerShell launcher checks (`scripts/test-launcher.ps1`).
+3. Complete `node --test` suite (22 automated tests covering the 6-product catalog with 7 evidence tiers and linked evidence, CycloneDX 1.5 SBOM, health freshness and release classification, privacy/SEO/CSP guards, zero-leak AST Atlas, Academy oracle, and ES/EN i18n) plus PowerShell launcher checks (`scripts/test-launcher.ps1`).
 4. Responsive **Microsoft Edge headless** smoke tests on desktop (`1440×1000`) and mobile (`390×844`).
 5. **Static HTTPS hosting & scheduled health refresh**: `.github/workflows/deploy-pages.yml` deploys to **GitHub Pages** and `.github/workflows/update-ecosystem-health.yml` refreshes the static repository health & verifiable release manifest weekly without exposing tokens.
 

@@ -2,6 +2,15 @@
 
 All notable changes to **PortfolioLab** are documented in this file. Prebuilt portable archives are published under [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases).
 
+## v0.5.1 — 2027-01-01
+
+### Added / Improved
+- **7-Tier Verification Matrix & Linked Evidence**: Added the explicit `real_service` (*Tested with real service*) verification level alongside clickable GitHub `evidenceUrl` links for every capability across all 6 products in `demo/catalog.js` and `product-page.js`.
+- **CycloneDX 1.5 SBOM & Release Provenance Attestation**: Added zero-dependency `scripts/generate-sbom.mjs`, generated `demo/sbom.cdx.json`, wired SBOM tracking into `scripts/collect-ecosystem-health.mjs`, and upgraded `.github/workflows/release.yml` to attach CycloneDX SBOMs and generate GitHub SLSA build provenance attestations (`actions/attest-build-provenance@v2`).
+- **Per-Datum Health Age, CI-SHA Links & Offline Downloads**: Enhanced Project Health Center (`ecosystem-ui.js`) with per-commit and per-CI age badges, clickable CI run links tied to their commit SHA, and direct download buttons for `ecosystem-health.json` and `sbom.cdx.json`.
+- **Atlas Module Deep-Linking & Product Page Module Tables**: Embedded per-product key module tables (with responsibilities and connection counts) directly on all 6 `products/*.html` pages, deep-linking to `atlas.html#project=<id>&node=<nodeId>`.
+- **Real Offline Walkthrough Video & UX Microinteractions**: Added real browser-recorded `assets/demo-walkthrough.webm` (CSP `media-src 'self' file:`), explicit simulated/synthetic demo labels (`demoBadge`), `IntersectionObserver` scrollspy navigation, empty-filter recovery button, and accessible `.is-copied` clipboard feedback.
+
 ## v0.5.0 — 2027-01-01
 
 ### Added

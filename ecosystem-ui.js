@@ -41,6 +41,14 @@
     return Number.isNaN(d.getTime()) ? iso : d.toISOString().slice(0, 10);
   };
 
+  const formatAge = iso => {
+    const ts = Date.parse(iso || '');
+    if (!Number.isFinite(ts)) return '';
+    const days = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+    if (days === 0) return 'hoy';
+    return days === 1 ? 'hace 1 día' : 'hace ' + days + ' días';
+  };
+
   const computeFreshness = iso => {
     const ts = Date.parse(iso || '');
     if (!Number.isFinite(ts)) return { status: 'unknown', label: 'Fecha desconocida', ageDays: null };
@@ -64,6 +72,12 @@
     not_published: 'Sin atestación publicada aún',
     not_available: 'No aplica',
     unavailable: 'No consultable offline'
+  };
+
+  const sbomMeta = {
+    attached_to_release: 'SBOM adjunto en release',
+    available_in_main: 'CycloneDX 1.5 disponible en repositorio',
+    not_published: 'Sin SBOM adjunto aún'
   };
 
   // 1. Six-product overview strip inside #ecosistema-grid (if present)
@@ -97,6 +111,14 @@
       el(banner, 'span', 'Estado de vigencia: ' + fresh.label + (fresh.ageDays !== null ? ' (' + fresh.ageDays + ' días)' : ''));
       el(banner, 'span', 'Fuente: manifiesto estático generado por GitHub Actions (100% offline, sin tokens en cliente)');
 
+      const healthActions = el(healthRoot, 'div', null, 'health-actions');
+      const dlManifest = el(healthActions, 'a', 'Descargar manifiesto JSON offline', 'secondary-cta');
+      dlManifest.href = 'demo/ecosystem-health.json';
+      dlManifest.download = 'ecosystem-health.json';
+      const dlSbom = el(healthActions, 'a', 'Descargar SBOM CycloneDX 1.5 (PortfolioLab)', 'secondary-cta');
+      dlSbom.href = 'demo/sbom.cdx.json';
+      dlSbom.download = 'portfoliolab.sbom.cdx.json';
+
       if (fresh.status === 'stale') {
         el(healthRoot, 'p', 'Aviso: este manifiesto supera los 30 días sin actualizarse. Ejecuta el workflow de GitHub Actions o scripts/collect-ecosystem-health.mjs para refrescarlo.', 'stale-warning');
       }
@@ -129,13 +151,22 @@
 
         const tdCommit = el(tr, 'td');
         el(tdCommit, 'code', repo.defaultBranch + ' @ ' + (repo.latestCommit?.shortSha || 'N/A'));
-        el(tdCommit, 'div', formatDate(repo.latestCommit?.date || repo.pushedAt), 'muted-note');
+        const commitDate = repo.latestCommit?.date || repo.pushedAt;
+        const commitAge = formatAge(commitDate);
+        el(tdCommit, 'div', formatDate(commitDate) + (commitAge ? ' (' + commitAge + ')' : ''), 'muted-note');
 
         const tdCi = el(tr, 'td');
         if (repo.ci) {
           const ciTone = repo.ci.conclusion === 'success' ? 'success' : (repo.ci.conclusion === 'failure' ? 'danger' : 'warning');
           const ciLabel = repo.ci.conclusion === 'success' ? 'Verde' : (repo.ci.conclusion || repo.ci.status);
-          el(tdCi, 'span', repo.ci.workflowName + ': ' + ciLabel, 'status-badge tone-' + ciTone);
+          const ciText = /^ci$/i.test((repo.ci.workflowName || '').trim()) ? ('CI: ' + ciLabel) : (repo.ci.workflowName + ': ' + ciLabel);
+          el(tdCi, 'span', ciText, 'status-badge tone-' + ciTone);
+          const ciMeta = el(tdCi, 'div', null, 'muted-note');
+          if (repo.ci.headShortSha && repo.ci.htmlUrl) {
+            safeLink(ciMeta, 'SHA ' + repo.ci.headShortSha, repo.ci.htmlUrl, 'evidence-link');
+            const ciAge = formatAge(repo.ci.updatedAt);
+            if (ciAge) ciMeta.append(document.createTextNode(' (' + ciAge + ')'));
+          }
           if (!repo.ci.matchesHead) el(tdCi, 'div', 'CI en commit anterior', 'muted-note');
         } else {
           el(tdCi, 'span', 'Sin ejecuciones', 'status-badge tone-neutral');
@@ -182,7 +213,8 @@
           const top = el(card, 'div', null, 'release-card-head');
           const titleWrap = el(top, 'div');
           el(titleWrap, 'h3', repo.name + ' ' + rel.tag);
-          el(titleWrap, 'span', 'Tag commit: ' + (rel.tagShortSha || 'N/A') + ' | Fecha: ' + formatDate(rel.publishedAt), 'muted-note');
+          const relAge = formatAge(rel.publishedAt);
+          el(titleWrap, 'span', 'Tag commit: ' + (rel.tagShortSha || 'N/A') + ' | Fecha: ' + formatDate(rel.publishedAt) + (relAge ? ' (' + relAge + ')' : ''), 'muted-note');
           const pub = publicationMeta[rel.publicationStatus] || { label: rel.publicationStatus, tone: 'neutral' };
           el(top, 'span', pub.label, 'status-badge tone-' + pub.tone);
 
@@ -210,7 +242,13 @@
                     if (navigator.clipboard?.writeText) {
                       await navigator.clipboard.writeText(asset.sha256);
                       copyBtn.textContent = 'SHA-256 copiado';
-                      setTimeout(() => { copyBtn.textContent = 'Copiar SHA-256'; }, 1600);
+                      copyBtn.classList.add('is-copied');
+                      const statusEl = byId('status');
+                      if (statusEl) statusEl.textContent = 'SHA-256 copiado al portapapeles.';
+                      setTimeout(() => {
+                        copyBtn.textContent = 'Copiar SHA-256';
+                        copyBtn.classList.remove('is-copied');
+                      }, 1600);
                     }
                   } catch {}
                 });
@@ -218,6 +256,13 @@
             }
           }
           el(card, 'p', 'Procedencia y atestación: ' + (provenanceMeta[rel.provenance?.status] || 'No publicada'), 'muted-note');
+          const sbomLine = el(card, 'p', 'SBOM: ' + (sbomMeta[rel.sbom?.status] || 'Sin SBOM adjunto aún'), 'muted-note');
+          if (rel.sbom?.status === 'available_in_main' && rel.sbom.fileName) {
+            sbomLine.append(document.createTextNode(' '));
+            const sbLink = el(sbomLine, 'a', 'Ver sbom.cdx.json', 'evidence-link');
+            sbLink.href = rel.sbom.fileName;
+            sbLink.download = 'portfoliolab.sbom.cdx.json';
+          }
           if (rel.notesExcerpt) {
             const det = el(card, 'details');
             el(det, 'summary', 'Notas de versión');
@@ -268,6 +313,21 @@
       if (typeof lightbox.showModal === 'function') lightbox.showModal();
     };
 
+    // Real recorded offline walkthrough video
+    const videoCard = el(showcaseRoot, 'div', null, 'demo-video-card');
+    const videoText = el(videoCard, 'div', null, 'demo-video-info');
+    el(videoText, 'span', 'Video real grabado en navegador (100% offline)', 'status-badge tone-info');
+    el(videoText, 'h3', 'Recorrido rápido del ecosistema PortfolioLab');
+    el(videoText, 'p', 'Demostración real sin edición artificial: recorre el Hub de 6 productos, Project Health Center, Releases verificables, ficha técnica independiente de DocOps QA y la vista de Ecosistema compartido del Atlas AST.', 'muted-note');
+    const videoEl = el(videoCard, 'video', null, 'demo-video-player');
+    videoEl.controls = true;
+    videoEl.preload = 'metadata';
+    videoEl.poster = 'assets/screenshots/portfoliolab-hub.webp';
+    videoEl.setAttribute('aria-label', 'Video de demostración offline de PortfolioLab');
+    const srcEl = el(videoEl, 'source');
+    srcEl.src = 'assets/demo-walkthrough.webm';
+    srcEl.type = 'video/webm';
+
     let selectedShowcaseProj = '';
     const showFilters = el(showcaseRoot, 'div', null, 'tag-filters');
     showFilters.setAttribute('role', 'group');
@@ -290,7 +350,9 @@
           img.loading = 'lazy';
           trigger.addEventListener('click', () => openShot(proj.name, shot));
           const cap = el(fig, 'figcaption');
-          el(cap, 'span', proj.name, 'status-badge tone-neutral');
+          const capBadges = el(cap, 'div', null, 'badge-row');
+          el(capBadges, 'span', proj.name, 'status-badge tone-neutral');
+          if (proj.demoBadge) el(capBadges, 'span', proj.demoBadge, 'status-badge tone-info');
           el(cap, 'strong', shot.feature);
           el(cap, 'p', shot.caption);
           if (proj.pageUrl) safeLink(cap, 'Ver recorrido paso a paso y ADR', proj.pageUrl + '#capturas');
@@ -324,5 +386,22 @@
       dl.href = proj.downloadableSample.file;
       dl.download = proj.downloadableSample.file.split('/').pop();
     }
+  }
+
+  // Scrollspy on main Hub sidebar (Krug's Trunk Test)
+  const navLinks = [...document.querySelectorAll('aside nav a[href^="#"]')];
+  if (navLinks.length && typeof IntersectionObserver === 'function') {
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = id => {
+      for (const a of navLinks) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const spy = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    sections.forEach(sec => spy.observe(sec));
   }
 })();

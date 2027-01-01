@@ -10,6 +10,7 @@
     "test": "node --test",
     "refresh": "node scripts/refresh.mjs",
     "health": "node scripts/collect-ecosystem-health.mjs",
+    "sbom": "node scripts/generate-sbom.mjs",
     "atlas": "python -I -B scripts/build-atlas.py --mode local",
     "atlas:public": "python -I -B scripts/build-atlas.py --mode public"
   }

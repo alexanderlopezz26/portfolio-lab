@@ -61,6 +61,7 @@ jobs:
             'demo/atlas-summary.js',
             'scripts/catalog.mjs',
             'scripts/collect-ecosystem-health.mjs',
+            'scripts/generate-sbom.mjs',
             'scripts/refresh.mjs',
             'scripts/smoke-browser.mjs'
           )

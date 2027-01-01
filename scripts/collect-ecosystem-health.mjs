@@ -76,7 +76,7 @@ export function computeFreshness(verifiedAtIso, nowMs = Date.now()) {
 
 export function classifyReleasePublication({ draft, prerelease, tagCommitSha, assets }) {
   if (draft) return 'draft';
-  const binaryAssets = (assets || []).filter(a => !a.isChecksumFile);
+  const binaryAssets = (assets || []).filter(a => !a.isChecksumFile && !a.isSbomFile);
   if (!binaryAssets.length) return 'tag_only_no_binary';
   const allAccessible = binaryAssets.every(a => a.verifiedAccessible === true);
   if (!allAccessible) return 'asset_unreachable';
@@ -233,6 +233,7 @@ async function collectRepoHealth(spec, token) {
     const assets = [];
     for (const asset of (rel.assets || [])) {
       const isChecksumFile = /\.sha256$/i.test(asset.name);
+      const isSbomFile = /(?:\.cdx\.json|\.spdx\.json|sbom.*\.json)$/i.test(asset.name);
       const check = await checkAssetDownload(asset.browser_download_url);
       assets.push({
         name: asset.name,
@@ -240,11 +241,18 @@ async function collectRepoHealth(spec, token) {
         downloadUrl: asset.browser_download_url,
         sha256: extractDigest(asset),
         isChecksumFile,
+        isSbomFile,
         verifiedAccessible: check.verifiedAccessible,
         httpStatus: check.httpStatus,
       });
     }
-    const primaryBinary = assets.find(a => !a.isChecksumFile);
+    const primaryBinary = assets.find(a => !a.isChecksumFile && !a.isSbomFile);
+    const sbomAsset = assets.find(a => a.isSbomFile);
+    const sbom = sbomAsset
+      ? { status: 'attached_to_release', fileName: sbomAsset.name, downloadUrl: sbomAsset.downloadUrl }
+      : (spec.id === 'portfoliolab'
+        ? { status: 'available_in_main', fileName: 'demo/sbom.cdx.json', format: 'CycloneDX 1.5' }
+        : { status: 'not_published', fileName: null });
     const provenance = primaryBinary?.sha256
       ? await checkAttestation(spec.owner, spec.repo, primaryBinary.sha256, token)
       : { status: 'not_available', count: 0 };
@@ -271,6 +279,7 @@ async function collectRepoHealth(spec, token) {
       compatibility: spec.compatibility,
       notesExcerpt: cleanNotes(rel.body),
       assets,
+      sbom,
       provenance,
       publicationStatus,
     });

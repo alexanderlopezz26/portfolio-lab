@@ -43,8 +43,12 @@ function commands(parent, label, text) {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
         copyBtn.textContent = 'Copiado ✓';
+        copyBtn.classList.add('is-copied');
         byId('status').textContent = 'Comandos copiados al portapapeles.';
-        setTimeout(() => { copyBtn.textContent = 'Copiar comandos'; }, 1800);
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiar comandos';
+          copyBtn.classList.remove('is-copied');
+        }, 1800);
         return;
       }
     } catch {}
@@ -250,6 +254,19 @@ if (!catalog || catalog.schema !== 1) {
       byId('detail').replaceChildren();
       add(byId('detail'), 'h3', 'Sin coincidencias').id = 'project-title';
       add(byId('detail'), 'p', 'Cambia los términos o el filtro para volver al catálogo.');
+      const resetBtn = add(byId('detail'), 'button', 'Restablecer filtros');
+      resetBtn.type = 'button';
+      resetBtn.className = 'tag-pill';
+      resetBtn.addEventListener('click', () => {
+        byId('search').value = '';
+        byId('filter').value = '';
+        activeTag = '';
+        for (const btn of document.querySelectorAll('#tag-filters button[data-tag]')) {
+          btn.setAttribute('aria-pressed', String((btn.dataset.tag || '') === ''));
+        }
+        render();
+        byId('search').focus();
+      });
     }
   }
 

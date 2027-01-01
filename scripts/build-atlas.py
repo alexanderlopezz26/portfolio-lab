@@ -887,7 +887,13 @@ class Atlas:
             layers: dict[str, list[dict]] = {k: [] for k in LAYERS}
             for f in files:
                 layer = f.get("layer", "domain")
-                layers[layer].append(dict(id=f["id"], name=f["name"], path=f["path"], language=f.get("language", "")))
+                layers[layer].append(dict(
+                    id=f["id"],
+                    name=f["name"],
+                    path=f["path"],
+                    language=f.get("language", ""),
+                    responsibility=f.get("responsibility", ""),
+                ))
 
             layer_edges: Counter[tuple[str, str]] = Counter()
             for edge in self.edges:
@@ -940,6 +946,7 @@ class Atlas:
                         "name": f["name"],
                         "path": f["path"],
                         "layer": LAYERS.get(f.get("layer", "domain"), "Dominio"),
+                        "responsibility": f.get("responsibility", ""),
                         "connections": in_deg[f["id"]] + out_deg[f["id"]],
                     }
                     for f in ranked_files

@@ -22,6 +22,8 @@ body {
   --danger-fg: #7f1d1d;
   --hardware-bg: #f3e8ff;
   --hardware-fg: #581c87;
+  --service-bg: #cffafe;
+  --service-fg: #155e75;
   min-height: 100vh;
   margin: 0;
   display: grid;
@@ -52,6 +54,8 @@ body {
     --danger-fg: #fca5a5;
     --hardware-bg: #2e1b46;
     --hardware-fg: #e9d5ff;
+    --service-bg: #123640;
+    --service-fg: #67e8f9;
   }
 }
 
@@ -74,6 +78,8 @@ html[data-theme="dark"] body {
   --danger-fg: #fca5a5;
   --hardware-bg: #2e1b46;
   --hardware-fg: #e9d5ff;
+  --service-bg: #123640;
+  --service-fg: #67e8f9;
 }
 
 html[data-theme="light"] body {
@@ -95,6 +101,8 @@ html[data-theme="light"] body {
   --danger-fg: #7f1d1d;
   --hardware-bg: #f3e8ff;
   --hardware-fg: #581c87;
+  --service-bg: #cffafe;
+  --service-fg: #155e75;
 }
 
 * {
@@ -1305,6 +1313,7 @@ input[type="file"]::file-selector-button:hover {
 .status-badge.tone-warning { background: var(--warning-bg); color: var(--warning-fg); }
 .status-badge.tone-danger { background: var(--danger-bg); color: var(--danger-fg); }
 .status-badge.tone-hardware { background: var(--hardware-bg); color: var(--hardware-fg); }
+.status-badge.tone-service { background: var(--service-bg); color: var(--service-fg); }
 .status-badge.tone-accent { background: var(--accent-soft); color: var(--accent); }
 .status-badge.tone-neutral { background: var(--panel-soft); color: var(--ink); border-color: var(--line); }
 
@@ -1755,6 +1764,58 @@ input[type="file"]::file-selector-button:hover {
 
 @media (max-width: 780px) {
   .walkthrough-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.is-copied {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+.health-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+.evidence-link-row {
+  margin-top: 0.25rem;
+}
+.evidence-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 28px;
+}
+.demo-video-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1rem;
+  margin: 0.85rem 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+.demo-video-info {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.demo-video-info h3,
+.demo-video-info p {
+  margin: 0;
+}
+.demo-video-player {
+  display: block;
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  background: #0c1411;
+}
+@media (max-width: 820px) {
+  .demo-video-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
