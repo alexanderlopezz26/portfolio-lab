@@ -1,0 +1,17 @@
+{
+  "schema": "visionline.demo.inspection-manifest.v1",
+  "station": "Plant-01 / Edge-QA / Station-01",
+  "recipe": "SKU-DEFAULT-01 (v2 photometric + gradient CPU)",
+  "threshold_frozen": 0.60,
+  "roi_zones_normalized": [
+    { "id": "roi-cap", "x": 0.28, "y": 0.10, "w": 0.44, "h": 0.22, "weight": 1.2 },
+    { "id": "roi-body", "x": 0.18, "y": 0.34, "w": 0.64, "h": 0.54, "weight": 1.0 }
+  ],
+  "calibration_split": { "normal_train": 209, "calibration": 20, "leakage_check": "SHA-256 + dHash passed (0 overlaps)" },
+  "sample_evaluation": [
+    { "part_id": "SYN-001", "ground_truth": "defect", "score": 0.91, "decision": "NG", "latency_ms": 1.42 },
+    { "part_id": "SYN-002", "ground_truth": "normal", "score": 0.22, "decision": "OK", "latency_ms": 1.35 },
+    { "part_id": "SYN-003", "ground_truth": "defect", "score": 0.64, "decision": "NG", "latency_ms": 1.41 },
+    { "part_id": "SYN-004", "ground_truth": "normal", "score": 0.68, "decision": "NG", "latency_ms": 1.38 }
+  ]
+}

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://alexanderlopezz26.github.io/portfolio-lab/sitemap.xml

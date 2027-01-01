@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "lessons": {
+    "plazo-y-capacidad": {
+      "opened": true,
+      "completed": true,
+      "checked": true,
+      "difficult": false,
+      "incorrect": 0,
+      "confidence": 3,
+      "notes": "Verified greedy vs exact 0/1 deadline window counterexample (A=9 vs B+C=12).",
+      "reviewed": "2026-12-27T12:00:00.000Z"
+    }
+  }
+}

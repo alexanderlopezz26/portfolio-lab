@@ -28,11 +28,12 @@ jobs:
 
       - name: Prepare public static bundle
         run: |
-          mkdir -p _site/assets _site/demo _site/docs
-          cp index.html atlas.html styles.css atlas.css app.js atlas.js i18n.js theme.js \
-             academy.js academy-core.js academy-content.js optimization.js robots.txt _headers _site/
+          mkdir -p _site/assets _site/demo _site/docs _site/products
+          cp index.html atlas.html styles.css atlas.css app.js ecosystem-ui.js product-page.js atlas.js i18n.js theme.js \
+             academy.js academy-core.js academy-content.js optimization.js robots.txt sitemap.xml _headers _site/
           cp -r assets/* _site/assets/
           cp -r demo/* _site/demo/
+          cp -r products/* _site/products/
           cp docs/architecture.html _site/docs/
 
       - name: Setup Pages

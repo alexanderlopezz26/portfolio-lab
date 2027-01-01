@@ -1,34 +1,38 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portafolio de ingeniería de software: DocOps QA, DecisionOps, InventoryOps, AutoPack y VisionLine Edge QA con arquitectura verificable, métricas y academia interactiva.">
+<meta name="description" content="Hub de ingeniería y portafolio verificable de 6 sistemas: DocOps QA, DecisionOps, InventoryOps, AutoPack, VisionLine Edge QA y PortfolioLab con Project Health Center, releases verificables, Atlas AST y Academia offline.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PortfolioLab — Laboratorio de ingeniería y portafolio técnico">
-<meta property="og:description" content="Explora 5 sistemas completos de ingeniería (Python/Django, Node.js 24, OCR, Visión, Optimización y SCADA) con arquitectura verificable y CI/CD.">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="PortfolioLab — Engineering Portfolio & Project Intelligence Hub">
+<meta property="og:description" content="Explora los 6 productos de ingeniería (Python/Django, Node.js 24, OCR, Visión AOI, Optimización, SCADA y Atlas AST) con fichas técnicas independientes, salud CI y releases verificables con SHA-256.">
+<meta property="og:url" content="https://alexanderlopezz26.github.io/portfolio-lab/">
+<meta property="og:image" content="https://alexanderlopezz26.github.io/portfolio-lab/assets/screenshots/portfoliolab-hub.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alexanderlopezz26.github.io/portfolio-lab/">
 <meta name="theme-color" content="#f4f7f6">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>PortfolioLab — Laboratorio de ingeniería</title><link rel="icon" type="image/svg+xml" href="assets/portfoliolab-icon.svg"><script src="theme.js"></script><link rel="stylesheet" href="styles.css">
-<script defer src="i18n.js"></script><script defer src="demo/catalog.js"></script><script defer src="demo/atlas-summary.js"></script><script defer src="academy-content.js" data-runtime></script>
-<script defer src="app.js"></script><script defer src="academy-core.js" data-runtime></script>
+<script defer src="i18n.js"></script><script defer src="demo/catalog.js"></script><script defer src="demo/ecosystem-health.js"></script><script defer src="demo/atlas-summary.js"></script><script defer src="academy-content.js" data-runtime></script>
+<script defer src="app.js"></script><script defer src="ecosystem-ui.js" data-runtime></script><script defer src="academy-core.js" data-runtime></script>
 <script defer src="optimization.js" data-runtime></script><script defer src="academy.js" data-runtime></script></head>
 <body><a class="skip" href="#main">Saltar al contenido</a>
-<aside aria-label="Navegación principal"><div class="aside-brand-row"><a class="brand" href="#main"><img class="brand-icon" src="assets/portfoliolab-icon.svg" alt="" width="24" height="24">PortfolioLab</a><div class="aside-meta"><p id="edition">v0.4.0</p><p id="edition-mode"></p></div></div>
+<aside aria-label="Navegación principal"><div class="aside-brand-row"><a class="brand" href="#main"><img class="brand-icon" src="assets/portfoliolab-icon.svg" alt="" width="24" height="24">PortfolioLab</a><div class="aside-meta"><p id="edition">v0.5.0</p><p id="edition-mode"></p></div></div>
 <div class="aside-controls" role="group" aria-label="Preferencias de interfaz">
 <label class="lang-pill" for="lang-select"><svg class="util-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg><span class="visually-hidden" data-i18n="selector.language">Idioma</span><select id="lang-select" name="language" aria-label="Idioma de la interfaz" data-i18n-aria-label="selector.language.aria"><option value="es" data-i18n-ignore>Español</option><option value="en" data-i18n-ignore>English</option></select></label>
 <div class="theme-segmented" role="group" aria-label="Tema de apariencia" data-i18n-aria-label="selector.theme.aria" data-active-index="0"><span class="theme-segmented-indicator" aria-hidden="true"></span><button type="button" class="theme-seg-btn" data-theme-option="system" aria-pressed="true" title="Sistema" aria-label="Sistema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" class="theme-seg-btn" data-theme-option="light" aria-pressed="false" title="Claro" aria-label="Claro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><button type="button" class="theme-seg-btn" data-theme-option="dark" aria-pressed="false" title="Oscuro" aria-label="Oscuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
 <select id="theme-select" class="visually-hidden" name="theme" tabindex="-1" aria-hidden="true"><option value="system" data-i18n="theme.system">Sistema</option><option value="light" data-i18n="theme.light">Claro</option><option value="dark" data-i18n="theme.dark">Oscuro</option></select>
 </div>
-<nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="atlas.html">Atlas de arquitectura</a><a href="#academy">Academia y laboratorio</a><a href="#estudio">Ruta de estudio</a><a href="#mantenimiento">Mantenimiento</a><a href="docs/architecture.html" data-app="docs/architecture.html">Arquitectura de PortfolioLab</a></nav></aside>
-<main id="main" tabindex="-1"><header class="hero-header"><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p class="hero-lead">Explora 5 sistemas completos de software industrial y operativo con arquitectura verificable, benchmarks reproducibles y CI/CD.</p>
+<nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#salud">Salud CI</a><a href="#releases">Releases</a><a href="#showcase">Showcase</a><a href="atlas.html">Atlas de arquitectura</a><a href="#academy">Academia y laboratorio</a><a href="#estudio">Ruta de estudio</a><a href="#mantenimiento">Mantenimiento</a><a href="docs/architecture.html" data-app="docs/architecture.html">Arquitectura de PortfolioLab</a></nav></aside>
+<main id="main" tabindex="-1"><header class="hero-header"><p class="context" id="snapshot"></p><h1>Laboratorio de ingeniería</h1><p class="hero-lead">Explora los 6 productos de software industrial y operativo con páginas técnicas independientes, salud verificable de repositorios, releases con SHA-256, Atlas AST y Academia 100% offline.</p>
 <div class="hero-metrics" aria-label="Resumen del portafolio">
-  <div class="hero-metric"><strong>5</strong><span>Sistemas en producción</span></div>
-  <div class="hero-metric"><strong>Python + Node 24</strong><span>Django, SQLite y PostgreSQL</span></div>
-  <div class="hero-metric"><strong>HTTPS + SAST</strong><span>CI/CD y seguridad verificada</span></div>
-  <div class="hero-metric"><strong>MIT</strong><span>Código abierto auditable</span></div>
-</div></header>
+  <div class="hero-metric"><strong>6 Productos</strong><span>Fichas técnicas independientes</span></div>
+  <div class="hero-metric"><strong>Python + Node 24</strong><span>Django, SQLite y PostgreSQL 18</span></div>
+  <div class="hero-metric"><strong>CI + SHA-256</strong><span>Releases y salud verificables</span></div>
+  <div class="hero-metric"><strong>100% Offline</strong><span>Estático, portable y auditable</span></div>
+</div>
+<div id="ecosystem-overview" class="ecosystem-overview" aria-label="Acceso rápido a los 6 productos"></div></header>
 <section id="catalogo" aria-labelledby="catalog-title"><h2 id="catalog-title">Catálogo de proyectos</h2>
 <div class="tag-filters" id="tag-filters" role="group" aria-label="Filtrar por especialidad">
   <button type="button" class="tag-pill" data-tag="" aria-pressed="true">Todos</button>
@@ -44,7 +48,10 @@
 <label>Estado de referencias<select id="filter"><option value="">Todos</option><option>Coinciden</option><option>Distintas; distancia desconocida</option><option>Desconocida</option></select></label></div>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="workspace" aria-label="Exploración de proyectos"><div id="projects" role="group" aria-label="Lista de proyectos" aria-describedby="status"></div><article id="detail" aria-labelledby="project-title"></article></div></section>
-<section id="academy" aria-labelledby="academy-title" data-guide="README.md"><h2 id="academy-title">Academia y laboratorio</h2><p>Predice un resultado, comprueba tu respuesta y explica por qué funciona.</p></section>
+<section id="salud" aria-labelledby="health-title"><h2 id="health-title">Centro de salud del ecosistema</h2><p class="section-lead">Estado verificable de los 6 repositorios recopilado mediante GitHub Actions en un manifiesto estático sin exponer tokens ni consultar la API desde el navegador.</p><div id="health-center-root"></div></section>
+<section id="releases" aria-labelledby="releases-title"><h2 id="releases-title">Releases verificables y checksums</h2><p class="section-lead">Artefactos contrastados contra tags, commits resueltos, accesibilidad de descarga HTTP, huellas SHA-256 y procedencia disponible.</p><div id="releases-root"></div></section>
+<section id="showcase" aria-labelledby="showcase-title"><h2 id="showcase-title">Showcase, capturas y datos de demostración</h2><p class="section-lead">Explora pantallas reales organizadas por funcionalidad, recorridos guiados sin instalar nada y archivos de ejemplo descargables.</p><div id="showcase-root"></div></section>
+<section id="academy" aria-labelledby="academy-title" data-guide="README.md"><h2 id="academy-title">Academia y laboratorio</h2><p>Predice un resultado, comprueba tu respuesta, compara algoritmos y vincula cada ejercicio con el código real del ecosistema.</p></section>
 <section id="estudio" aria-labelledby="study-title"><h2 id="study-title">Ruta de estudio</h2><ol id="route"></ol></section>
 <section id="mantenimiento" aria-labelledby="maintenance-title"><h2 id="maintenance-title">Mantenimiento y recuperación</h2><p>Abre la carpeta del proyecto en VS Code. Comprueba el intérprete del entorno virtual o la versión de Node, revisa el README y ejecuta una prueba focalizada con datos sintéticos. Verifica el estado antes de integrar cambios.</p>
 <pre tabindex="0">git status --short --branch

@@ -72,7 +72,13 @@ try {
         }
     }
 
-    foreach ($required in @("index.html", "app.js", "theme.js", "i18n.js", "styles.css", "assets\portfoliolab-icon.svg", "ABRIR-PORTAFOLIO.cmd")) {
+    foreach ($required in @(
+        "index.html", "atlas.html", "app.js", "ecosystem-ui.js", "product-page.js", "atlas.js",
+        "theme.js", "i18n.js", "styles.css", "atlas.css", "sitemap.xml", "robots.txt",
+        "demo\catalog.js", "demo\ecosystem-health.js", "demo\ecosystem-health.json",
+        "products\docops-qa.html", "products\portfoliolab.html",
+        "assets\portfoliolab-icon.svg", "ABRIR-PORTAFOLIO.cmd"
+    )) {
         if (-not (Test-Path -LiteralPath (Join-Path $packageRoot $required))) {
             throw ("Missing required portable file: {0}" -f $required)
         }

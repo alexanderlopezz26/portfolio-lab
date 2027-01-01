@@ -2,6 +2,16 @@
 
 All notable changes to **PortfolioLab** are documented in this file. Prebuilt portable archives are published under [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases).
 
+## v0.5.0 — 2027-01-01
+
+### Added
+- **Verifiable 6-Product Catalog & Independent Technical Pages**: Added `products/docops-qa.html`, `products/decisionops.html`, `products/inventoryops.html`, `products/autopack.html`, `products/visionline-edge-qa.html`, and `products/portfoliolab.html` powered by `product-page.js` and enriched `demo/catalog.js` with explicit 6-tier verification status matrices (`implemented`, `automated`, `manual`, `hardware`, `production_ready`, `experimental`), evidence citations, problem statements, target users, interactive architecture flow SVGs, ADRs, version comparisons, documentation links, and honest limitations.
+- **Project Health Center & Verifiable Releases Registry**: Added `scripts/collect-ecosystem-health.mjs`, `.github/workflows/update-ecosystem-health.yml`, `demo/ecosystem-health.json`, `demo/ecosystem-health.js`, and `ecosystem-ui.js` to collect and render verified repository telemetry (branch, latest commit, CI workflow status, open PRs/issues, `6/6` documentation completeness, tags, `main`-vs-release sync, HTTP-verified binary release downloads, copyable SHA-256 digests, and provenance/attestation status) 100% offline with explicit freshness/staleness detection and zero browser API calls or exposed tokens.
+- **Advanced Multi-Product Architecture Atlas**: Extended `scripts/build-atlas.py` with `--mode public` generating privacy-safe AST/ESM architecture graphs across all 6 real products (`demo/atlas-data.js` and `demo/atlas-summary.js`), enriched with module responsibilities, databases, APIs, protocols, tools, documentation links, and a new **Shared Ecosystem** (`ecosystem`) view in `atlas.html` / `atlas.js`.
+- **Showcase, Real Captures & Downloadable Demo Samples**: Added 16 optimized real WebP product screenshots (`assets/screenshots/*.webp`), native `<dialog>` lightbox viewer, interactive step-by-step product walkthrough players, and 6 synthetic downloadable demo datasets (`demo/samples/`).
+- **Deepened Academy & Reproducible Labs**: Expanded `academy-content.js` and `academy.js` to 6 real-project learning routes (one per product) with step-by-step algorithm breakdowns, solution comparison tables, real-code mappings, and two new interactive reproducible calculators (Threshold & Confusion Matrix lab and Croston-SBA vs Moving Average comparator) alongside the exact 0/1 knapsack lab.
+- **SEO, Privacy Guards & Automated Verification**: Added `sitemap.xml`, updated `robots.txt`, Open Graph and canonical tags across all pages, `tests/ecosystem.test.mjs` (21 total automated unit tests), updated Edge desktop/mobile smoke checks, portable ZIP guards, and GitHub Pages bundle workflow.
+
 ## v0.4.1 — 2026-12-26
 
 ### Security

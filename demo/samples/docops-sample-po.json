@@ -1,0 +1,35 @@
+{
+  "schema": "docops.demo.reconciliation.v1",
+  "note": "Synthetic 3-way procurement reconciliation example for offline evaluation (DocOps QA).",
+  "purchase_order": {
+    "po_number": "PO-2026-0412",
+    "vendor": "Norte Industrial Supplies S.A.",
+    "currency": "USD",
+    "lines": [
+      { "sku": "BRG-6204-2RS", "description": "Deep groove ball bearing 6204-2RS", "qty": 40, "unit_price": 12.50, "line_total": 500.00 },
+      { "sku": "BELT-HTD-5M", "description": "Timing belt HTD 5M 450mm", "qty": 10, "unit_price": 24.00, "line_total": 240.00 }
+    ],
+    "subtotal": 740.00,
+    "tax": 118.40,
+    "total": 858.40
+  },
+  "goods_receipt": {
+    "grn_number": "GRN-2026-0891",
+    "received_lines": [
+      { "sku": "BRG-6204-2RS", "qty_received": 36 },
+      { "sku": "BELT-HTD-5M", "qty_received": 10 }
+    ]
+  },
+  "supplier_invoice": {
+    "invoice_number": "INV-99321",
+    "billed_lines": [
+      { "sku": "BRG-6204-2RS", "qty_billed": 40, "unit_price": 12.50, "line_total": 500.00 },
+      { "sku": "BELT-HTD-5M", "qty_billed": 10, "unit_price": 24.00, "line_total": 240.00 }
+    ],
+    "total": 858.40
+  },
+  "expected_reconciliation": {
+    "status": "discrepancy_detected",
+    "reason": "Totals match PO (858.40) but GRN received 36/40 units of BRG-6204-2RS; routes to HITL exception queue with SoD approval."
+  }
+}

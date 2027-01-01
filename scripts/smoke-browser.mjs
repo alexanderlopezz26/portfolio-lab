@@ -13,9 +13,22 @@ const windowSize = viewport === 'mobile' ? '390,844' : '1440,1000';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const staging = await mkdtemp(path.join(tmpdir(), 'portfolio-browser-'));
 try {
-  await mkdir(path.join(staging, 'demo'));
-  await mkdir(path.join(staging, 'assets'));
-  for (const file of ['app.js', 'theme.js', 'i18n.js', 'styles.css', 'assets/portfoliolab-icon.svg', 'demo/catalog.js', 'demo/atlas-summary.js', 'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js']) {
+  await mkdir(path.join(staging, 'demo', 'samples'), { recursive: true });
+  await mkdir(path.join(staging, 'assets', 'screenshots'), { recursive: true });
+  await mkdir(path.join(staging, 'products'), { recursive: true });
+  for (const file of [
+    'app.js', 'ecosystem-ui.js', 'product-page.js', 'theme.js', 'i18n.js', 'styles.css',
+    'assets/portfoliolab-icon.svg',
+    'assets/screenshots/docops-queue.webp',
+    'assets/screenshots/decisionops-simulations.webp',
+    'assets/screenshots/inventoryops-dashboard.webp',
+    'assets/screenshots/autopack-hmi-twin.webp',
+    'assets/screenshots/visionline-station.webp',
+    'assets/screenshots/portfoliolab-hub.webp',
+    'demo/catalog.js', 'demo/ecosystem-health.js', 'demo/atlas-summary.js',
+    'academy-content.js', 'academy-core.js', 'academy.js', 'optimization.js',
+    'products/docops-qa.html'
+  ]) {
     await copyFile(path.join(root, file), path.join(staging, file));
   }
   const template = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -51,8 +64,12 @@ try {
     "const click = label => [...document.querySelectorAll('#academy button')].find(button => button.textContent === label).click();",
     "const feedback = () => document.querySelector('#academy-feedback').textContent;",
     "const state = () => document.querySelector('#academy-progress').textContent;",
+    "check(document.querySelectorAll('#projects button').length === 6);",
+    "check(document.querySelectorAll('#health-center-root tbody tr').length === 6);",
+    "check(document.querySelectorAll('#releases-root .release-card').length === 6);",
+    "check(document.querySelectorAll('#showcase-root .screenshot-card').length === 6);",
     "if (location.hash === '#reopened') {",
-    "  check(state().includes('1 ejercicios comprobados') && state().includes('1/3 lecturas completadas'));",
+    "  check(state().includes('1 ejercicios comprobados') && state().includes('1/6 lecturas completadas'));",
     "  check(document.querySelector('#lesson textarea[maxlength=\"4000\"]').value === 'Nota sintética');",
     "  document.body.dataset.smoke = 'ok'; return;",
     "}",

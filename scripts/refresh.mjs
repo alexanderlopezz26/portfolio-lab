@@ -68,6 +68,7 @@ await writeAtomic(
   'index.html',
   template
     .replace('demo/catalog.js', 'catalog.js')
+    .replace('demo/ecosystem-health.js', '../demo/ecosystem-health.js')
     .replace('demo/atlas-summary.js', 'atlas-summary.js')
     .replaceAll(/src="([^"]+)" data-runtime/g, 'src="../$1" data-runtime')
     .replaceAll('data-app="', 'data-app="../')
