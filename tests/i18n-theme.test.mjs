@@ -51,6 +51,13 @@ test('i18n translates main catalog, academy, lab, and Atlas dynamic patterns int
     ['Entrada, API e Interfaz (6)', 'Entry, API & UI (6)'],
     ['Importada desde (9)', 'Imported from (9)'],
     ['Referencias salientes (4)', 'Outgoing references (4)'],
+    ['DocOps QA — Ficha técnica | PortfolioLab', 'DocOps QA — Technical Sheet | PortfolioLab'],
+    ['Release publicada: v0.9.0', 'Published release: v0.9.0'],
+    ['main activo (+1 commits sobre v0.5.1)', 'active main (+1 commits ahead of v0.5.1)'],
+    ['PortfolioLab CI: verde', 'PortfolioLab CI: passing'],
+    ['hace 3 días', '3 days ago'],
+    ['Optimización', 'Optimization'],
+    ['Visión AOI', 'AOI Vision'],
   ];
   for (const [es, en] of samples) {
     assert.equal(translateText(es, 'en'), en);

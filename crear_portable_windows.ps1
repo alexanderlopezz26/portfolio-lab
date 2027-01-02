@@ -76,7 +76,8 @@ try {
         "index.html", "atlas.html", "app.js", "ecosystem-ui.js", "product-page.js", "atlas.js",
         "theme.js", "i18n.js", "styles.css", "atlas.css", "sitemap.xml", "robots.txt",
         "demo\catalog.js", "demo\ecosystem-health.js", "demo\ecosystem-health.json", "demo\sbom.cdx.json",
-        "products\docops-qa.html", "products\portfoliolab.html",
+        "products\docops-qa.html", "products\decisionops.html", "products\inventoryops.html",
+        "products\autopack.html", "products\visionline-edge-qa.html", "products\portfoliolab.html",
         "assets\portfoliolab-icon.svg", "assets\demo-walkthrough.webm", "ABRIR-PORTAFOLIO.cmd"
     )) {
         if (-not (Test-Path -LiteralPath (Join-Path $packageRoot $required))) {
@@ -93,12 +94,14 @@ PORTFOLIOLAB PORTABLE - WINDOWS x64 (ESPAÑOL / ENGLISH)
 2. Abre index.html directamente en tu navegador (funciona 100% offline sin servidor) o ejecuta ABRIR-PORTAFOLIO.cmd para abrir el lanzador interactivo del portafolio.
 3. Cambia idioma (Español / English) y tema (Sistema / Claro / Oscuro) desde los desplegables en la barra lateral.
 4. Tu progreso de la academia se guarda localmente en el navegador y puede exportarse/importarse en JSON.
+5. Verificación de integridad y SmartScreen: comprueba el archivo .sha256 de la release oficial en GitHub antes de ejecutar los scripts .cmd (Windows SmartScreen puede mostrar un aviso en scripts descargados sin certificado comercial).
 
 [ENGLISH]
 1. Extract the full PortfolioLab-portable-x64 folder from this ZIP.
 2. Open index.html directly in your browser (works 100% offline with zero server dependencies) or run ABRIR-PORTAFOLIO.cmd for the interactive portfolio launcher.
 3. Switch language (Español / English) and theme (System / Light / Dark) from the sidebar dropdowns.
 4. Academy progress is stored locally in the browser and can be exported/imported as JSON.
+5. Integrity & SmartScreen check: verify the official GitHub Release .sha256 file before running .cmd launcher scripts (Windows SmartScreen may prompt on unsigned downloaded scripts).
 "@
     [IO.File]::WriteAllText((Join-Path $packageRoot "LEEME-PRIMERO.txt"), $quickStart, (New-Object System.Text.UTF8Encoding($true)))
 

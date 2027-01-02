@@ -2,6 +2,12 @@
 
 All notable changes to **PortfolioLab** are documented in this file. Prebuilt portable archives are published under [GitHub Releases](https://github.com/alexanderlopezz26/portfolio-lab/releases).
 
+## v0.5.2 — 2027-01-01
+
+### Fixed & Hardened
+- **Complete ES/EN Technical Sheets & Health Center i18n (`i18n.js`, `tests/i18n-theme.test.mjs`)**: added missing English translations and dynamic regex patterns for `products/*.html` titles, release sync badges (`main activo`, `main sincronizado con release`), CI pass badges, relative freshness ages (`hoy`, `hace N días`), filter tags (`Optimización`, `Visión AOI`), and backup guidance.
+- **Portable Packaging & Supply Chain Alignment (`crear_portable_windows.ps1`, `.github/workflows/release.yml`, `SECURITY.md`)**: extended required portable payload verification to all 6 `products/*.html` pages, added SHA-256 / SmartScreen guidance to `LEEME-PRIMERO.txt`, expanded SLSA build provenance attestation (`actions/attest-build-provenance@v2`) to cover the portable ZIP, `.sha256` checksum, and `PortfolioLab-sbom.cdx.json`, and updated `SECURITY.md` supported version to `0.5.x`.
+
 ## v0.5.1 — 2027-01-01
 
 ### Added / Improved
