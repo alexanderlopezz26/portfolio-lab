@@ -1,8 +1,8 @@
 globalThis.PORTFOLIO_CATALOG = {
   schema: 1,
-  version: '0.5.0',
+  version: '0.5.1',
   mode: 'public',
-  updated: '2027-01-01T07:26:38Z',
+  updated: '2027-01-02T00:19:33Z',
   verificationLevels: {
     implemented: { label: 'Implementado', tone: 'neutral', summary: 'Código integrado en repositorio con contrato definido.' },
     automated: { label: 'Automatizado en CI', tone: 'info', summary: 'Cubierto por pruebas automatizadas y CI reproducible.' },
@@ -19,7 +19,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/docops-qa.html',
       repo: 'alexanderlopezz26/docops-qa',
       name: 'DocOps QA',
-      version: 'v0.8.0',
+      version: 'v0.9.0',
       highlight: 'Conciliación 2/3 vías / OCR calibrado + CFDI 4.0 + SoD',
       tags: ['python', 'django', 'ocr'],
       problem: 'Equipos de compras y cuentas por pagar pierden horas revisando manualmente órdenes de compra, facturas PDF y comprobantes de recepción donde un simple empate de totales oculta faltantes de unidades, errores de SKU o documentos sin respaldo.',
@@ -31,7 +31,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Python 3.12–3.15 / Docker / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/docops-qa',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Repositorio público con CI en verde (SQLite + PostgreSQL 18 + Ruff + Bandit SAST) y release portable verificada v0.8.0.',
+      remoteEvidence: 'Repositorio público con CI en verde (SQLite + PostgreSQL 18 + Ruff + Bandit SAST) y release portable verificada v0.9.0.',
       oldStatus: 'Publicado en GitHub con suite automatizada.',
       testsEvidence: 'pytest (conciliación, SoD, CFDI 4.0, cola persistente, integraciones HTTP) + Django check + Ruff + Bandit SAST + smoke portable.',
       install: 'pip install --only-binary=:all: -r requirements.txt',
@@ -46,7 +46,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Validador aislado SAT CFDI 4.0 XML con protección XXE y cruce XML vs PDF', status: 'automated', evidence: 'documents/fiscal_mx.py + pruebas XXE y aritméticas (sin consulta PAC/SAT).', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/fiscal_mx.py' },
         { name: 'Conectores REST, Webhook HMAC-SHA256, ERPNext, Odoo y exportación OOXML .xlsx', status: 'real_service', evidence: 'Integraciones HTTP probadas contra servidor local real con dry-run e idempotencia.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/integrations.py' },
         { name: 'Revisión visual por bounding boxes, asistente /setup/ y tema claro/oscuro responsive', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px (overflowX === 0).', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/README.md' },
-        { name: 'Empaquetado portable Windows x64 (DocOps.exe + DPAPI) y despliegue HTTPS endurecido', status: 'production_ready', evidence: 'Release v0.8.0 con ZIP + SHA-256 verificado, Bandit SAST y DOCOPS_HTTPS_ONLY=1.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/releases/tag/v0.8.0' },
+        { name: 'Empaquetado portable Windows x64 (DocOps.exe + DPAPI) y despliegue HTTPS endurecido', status: 'production_ready', evidence: 'Release v0.9.0 con ZIP + SHA-256 verificado, Bandit SAST y DOCOPS_HTTPS_ONLY=1.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/releases/tag/v0.9.0' },
         { name: 'Adaptador OCR alternativo RapidOCR', status: 'experimental', evidence: 'Adaptador opcional desacoplado; motor principal verificado es PDFium + Tesseract.', evidenceUrl: 'https://github.com/alexanderlopezz26/docops-qa/blob/main/documents/extraction.py' }
       ],
       architecture: {
@@ -77,7 +77,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v0.7.1', scope: 'OCR aislado + revisión BBox + ES/EN', keyChanges: 'Extracción PDFium/Tesseract, revisión bidireccional, portable Windows x64.', distribution: 'ZIP verificado (40.3 MB)' },
         { version: 'v0.8.0', scope: 'Seguridad web + muestras 1-clic + UI premium', keyChanges: 'DOCOPS_HTTPS_ONLY=1, modo demo no-staff, rate limiting 429, control segmentado de tema.', distribution: 'ZIP verificado (40.3 MB)' },
-        { version: 'main (próxima release)', scope: 'Inteligencia documental de compras empresarial', keyChanges: 'Conciliación 2/3 vías, Centro de Excepciones SoD, CFDI 4.0 XML aislado, calibración ECE, cola persistente y conectores ERP/.xlsx.', distribution: 'Código en main (CI verde; pendiente de tag)' }
+        { version: 'v0.9.0', scope: 'Inteligencia documental de compras empresarial', keyChanges: 'Conciliación 2/3 vías, Centro de Excepciones SoD, CFDI 4.0 XML aislado + cruce PDF, calibración empírica + Reliability Diagram, cola persistente y conectores ERP/.xlsx.', distribution: 'ZIP portable verificado + SHA-256' }
       ],
       adrs: [
         { id: 'ADR-DOC-01', title: 'Aislamiento del worker OCR por subproceso acotado', decision: 'Ejecutar PDFium y Tesseract en subprocesos con techo de 512 MiB y 35 s.', context: 'PDFs malformados o imágenes corruptas pueden agotar memoria o bloquear el servidor web.', tradeoff: 'Añade latencia de arranque de subproceso a cambio de estabilidad y recuperación segura de la cola.' },
@@ -104,7 +104,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/decisionops.html',
       repo: 'alexanderlopezz26/decisionops',
       name: 'DecisionOps',
-      version: 'v0.5.0',
+      version: 'v0.6.0',
       highlight: 'Planificación multi-recurso / DP + B&B 0.24 ms p95 + Calibración',
       tags: ['python', 'django', 'optimizacion'],
       problem: 'Coordinadores de operaciones (ITSM, servicio en campo, backoffice) priorizan colas con reglas rígidas como FIFO o peso estático que incumplen SLAs, saturan especialistas y no miden el riesgo real de ausencias o sobrecarga.',
@@ -116,7 +116,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Python 3.13–3.15 / Docker / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/decisionops',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Repositorio público con CI en verde sobre PostgreSQL 18, cobertura >= 80% y release portable v0.5.0.',
+      remoteEvidence: 'Repositorio público con CI en verde sobre PostgreSQL 18, cobertura >= 80% y release portable v0.6.0.',
       oldStatus: 'Publicado en GitHub con benchmarks reproducibles.',
       testsEvidence: 'pytest --cov=operations --cov-fail-under=80 + benchmark_solvers + calibrate_uncertainty + Ruff + Bandit SAST.',
       install: 'pip install --only-binary=:all: -r requirements.txt',
@@ -130,7 +130,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Calibración cronológica walk-forward sin fuga futura (Pinball P90, Brier SLA, IC Wilson)', status: 'automated', evidence: 'operations/calibration.py + evaluación reproducible sobre 970 casos UCI (58.7–61.8% menos Pinball P90).', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/operations/calibration.py' },
         { name: 'Persistencia transaccional, concurrencia y conectores HMAC sobre PostgreSQL 18 real', status: 'real_service', evidence: 'Suite CI ejecutada sobre servicio real PostgreSQL 18 con cobertura >= 80%.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/.github/workflows/ci.yml' },
         { name: 'Centro de Decisiones, slider What-If en vivo y contraste WCAG AA oscuro/claro', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px (overflowX === 0).', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/README.md' },
-        { name: 'Portable Windows x64 con recuperación de arranque en frío PostgreSQL 18.7', status: 'production_ready', evidence: 'Release v0.5.0 verificada + mejoras de cold-start PG18.7 en main.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/releases/tag/v0.5.0' },
+        { name: 'Portable Windows x64 con recuperación de arranque en frío PostgreSQL 18.7', status: 'production_ready', evidence: 'Release v0.6.0 verificada con recuperación cold-start PG18.7 y suite multi-recurso.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/releases/tag/v0.6.0' },
         { name: 'Adaptador opcional Google OR-Tools CP-SAT', status: 'experimental', evidence: 'operations/cpsat_adapter.py disponible como backend opcional cuando OR-Tools está instalado.', evidenceUrl: 'https://github.com/alexanderlopezz26/decisionops/blob/main/docs/SOLVER_COMPARISON.md' }
       ],
       architecture: {
@@ -161,7 +161,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v0.4.1', scope: 'Políticas SLA + DP 0/1 + ES/EN', keyChanges: 'Simulador comparativo, evaluación UCI ServiceNow, portable Windows x64.', distribution: 'ZIP verificado (28.4 MB)' },
         { version: 'v0.5.0', scope: 'What-If en vivo + modo demo + UI navy', keyChanges: 'Slider What-If, acceso demo, rate limiting 429, contraste WCAG AA y cero overflow móvil.', distribution: 'ZIP verificado (28.4 MB)' },
-        { version: 'main (próxima release)', scope: 'Plataforma multi-recurso y escenarios', keyChanges: 'Planificador multi-recurso, Branch-and-Bound multi-ventana, Scenario Lab, calibración walk-forward, conectores HMAC/XLSX y recuperación PG18.7.', distribution: 'Código en main (CI verde; pendiente de tag)' }
+        { version: 'v0.6.0', scope: 'Plataforma multi-recurso y escenarios', keyChanges: 'Planificador multi-recurso, Branch-and-Bound multi-ventana, Scenario Lab, calibración walk-forward, conectores HMAC/XLSX y recuperación PG18.7.', distribution: 'ZIP portable verificado + SHA-256' }
       ],
       adrs: [
         { id: 'ADR-DEC-01', title: 'Separar estrictamente restricciones duras y preferencias blandas', decision: 'Garantizar hard_violations = 0 generando siempre un plan parcial válido con diagnóstico explícito de conflictos.', context: 'Un solver que falla por completo ante una sola restricción imposible deja al coordinador sin plan operable.', tradeoff: 'Exige clasificar cada regla del dominio, pero hace el plan confiable y explicable.' },
@@ -188,7 +188,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/inventoryops.html',
       repo: 'alexanderlopezz26/InventoryOps',
       name: 'InventoryOps',
-      version: 'v1.7.0',
+      version: 'v2.1.0',
       highlight: '0 deps npm / Libro inmutable SQLite + FEFO + Croston-SBA',
       tags: ['nodejs', 'optimizacion'],
       problem: 'Pequeños almacenes y operaciones de distribución usan hojas de cálculo que pierden trazabilidad de lotes/caducidades, corrompen saldos por ediciones directas y compran sin considerar MOQ, variabilidad del proveedor ni demanda intermitente.',
@@ -200,7 +200,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Node.js 24 LTS / Docker / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/InventoryOps',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Repositorio público con CI Node 24 en verde (43 pruebas automatizadas en main) y release portable v1.7.0.',
+      remoteEvidence: 'Repositorio público con CI Node 24 en verde (44 pruebas automatizadas) y release portable v2.1.0.',
       oldStatus: 'Publicado en GitHub con 0 dependencias externas.',
       testsEvidence: 'node --test (43 pruebas: libro inmutable, FEFO, GS1-128, pronóstico, optimizador, respaldos SHA-256, concurrencia).',
       install: 'Sin dependencias externas (solo Node.js 24 LTS)',
@@ -215,7 +215,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Pronóstico cronológico (Naive, Seasonal 7d, MA28, Croston-SBA, SES) y simulador diario', status: 'automated', evidence: 'forecasting.mjs + simulator.mjs + estudio cronológico UCI Online Retail.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/forecasting.mjs' },
         { name: 'Optimizador multi-restricción (MOQ, presupuesto, capacidad) con bandeja de aprobación explícita', status: 'automated', evidence: 'optimization.mjs (nunca dispara órdenes automáticas sin aprobación).', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/optimization.mjs' },
         { name: 'Centro de control SSR ES/EN, gráfico interactivo por SKU y tema segmentado responsive', status: 'manual', evidence: 'Auditado visualmente con Playwright en 360px–1440px claro/oscuro.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/README.md' },
-        { name: 'Cero dependencias npm, respaldos SHA-256 verificables y portable Windows x64', status: 'production_ready', evidence: 'Release v1.7.0 con Node 24 embebido, WebView2 launcher y CI verde.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/releases/tag/v1.7.0' },
+        { name: 'Cero dependencias npm, respaldos SHA-256 verificables y portable Windows x64', status: 'production_ready', evidence: 'Release v2.1.0 con Node 24 embebido, WebView2 launcher y CI verde.', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/releases/tag/v2.1.0' },
         { name: 'Escaneo por cámara de navegador (BarcodeDetector API)', status: 'experimental', evidence: 'Mejora progresiva desactivada por defecto (INVENTORYOPS_ALLOW_CAMERA=1).', evidenceUrl: 'https://github.com/alexanderlopezz26/InventoryOps/blob/main/README.md' }
       ],
       architecture: {
@@ -246,7 +246,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v1.6.1', scope: 'Libro inmutable + ABC + ES/EN', keyChanges: 'Node 24 cero dependencias, respaldos SHA-256, portable Windows x64.', distribution: 'ZIP verificado (35.0 MB)' },
         { version: 'v1.7.0', scope: 'Stock O(1) + gráfico SKU + modo demo', keyChanges: 'Tabla materializada stock_current, gzip+ETag, selector SKU SVG y UI segmentada.', distribution: 'ZIP verificado (35.0 MB)' },
-        { version: 'main (v2.0 en curso)', scope: 'Trazabilidad FEFO, almacén y abastecimiento', keyChanges: 'Lotes/series FEFO, picking, conteos cíclicos, parser GTIN/GS1-128, scorecards de proveedores, simulador y conectores desacoplados.', distribution: 'Código en main (CI verde; pendiente de tag)' }
+        { version: 'v2.1.0', scope: 'Trazabilidad FEFO, SSCC-18, Centro de Alertas y abastecimiento', keyChanges: 'Lotes/series FEFO, picking, conteos cíclicos, parser GTIN/GS1-128/SSCC-18, centro /alertas, scorecards de proveedores, simulador y conectores con retry transaccional.', distribution: 'ZIP portable verificado + SHA-256' }
       ],
       adrs: [
         { id: 'ADR-INV-01', title: 'Cero dependencias npm usando Node.js 24 y node:sqlite nativo', decision: 'Implementar servidor HTTP, scrypt, SQLite WAL, SVG y Excel XML exclusivamente con módulos estándar de Node 24.', context: 'Las cadenas de suministro npm añaden vulnerabilidades frecuentes y rompen builds portables offline.', tradeoff: 'Exige diseñar utilidades propias bien probadas, logrando superficie de ataque mínima y arranque instantáneo.' },
@@ -273,7 +273,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/autopack.html',
       repo: 'alexanderlopezz26/autopack',
       name: 'AutoPack',
-      version: 'v1.1.0',
+      version: 'v1.2.0',
       highlight: 'Virtual Commissioning (13 escenarios) / Gemelo 3D + PackML + OEE',
       tags: ['python', 'scada'],
       problem: 'Validar lógica de control industrial, enclavamientos de sensores, tiempos de ciclo OEE y diagnóstico de fallos directamente sobre maquinaria física es costoso, lento y riesgoso para operadores y equipos.',
@@ -285,7 +285,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Python 3.14 / Docker / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/autopack',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Repositorio público con CI en verde (PostgreSQL 18 + Ruff + Bandit SAST + portable smoke test) y release v1.1.0.',
+      remoteEvidence: 'Repositorio público con CI en verde (PostgreSQL 18 + Ruff + Bandit SAST + portable smoke test) y release v1.2.0.',
       oldStatus: 'Publicado en GitHub con suite de virtual commissioning.',
       testsEvidence: 'pytest (controlador FSM, PackML, 13 escenarios commissioning, OEE, VisionLine bridge, HMI, PostgreSQL) + Ruff + Bandit + node --check.',
       install: 'pip install --only-binary=:all: -r requirements-core.txt',
@@ -301,7 +301,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Contrato desacoplado de 8 pasos AutoPack <-> VisionLine Edge', status: 'automated', evidence: 'autopack/visionline_bridge.py probado en simulación autónoma y contrato HTTP.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/autopack/visionline_bridge.py' },
         { name: 'Firmware de referencia ESP32 + mapa de pines GPIO (IR1..IR7, SP, MB, ME, AL, HN, S1, ST)', status: 'hardware', evidence: 'firmware/CODIGO_BANDA_NUEVO.ino + emulador de banco MQTT TLS (bench_emulator).', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/firmware/README.md' },
         { name: 'Gemelo Digital 3D en Canvas2D + consola HMI bilingüe claro/oscuro', status: 'manual', evidence: 'Verificado visualmente con Playwright en 360px–1440px sin dependencias CDN.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/hmi/digital-twin-3d.js' },
-        { name: 'Portable Windows x64 (.NET 10 Tray + CPython 3.14.11) + Túnel Cloudflare PIN solo lectura', status: 'production_ready', evidence: 'Release v1.1.0 con ZIP verificado (529.7 MB) y self-test automatizado en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/releases/tag/v1.1.0' },
+        { name: 'Portable Windows x64 (.NET 10 Tray + CPython 3.14.11) + Túnel Cloudflare PIN solo lectura', status: 'production_ready', evidence: 'Release v1.2.0 con ZIP verificado, expiración de sesión remota y self-test automatizado en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/releases/tag/v1.2.0' },
         { name: 'Inspección por webcam en vivo bajo iluminación no controlada', status: 'experimental', evidence: 'Dependiente de iluminación y calibración física; evaluación offline documentada en docs/vision-evaluation.md.', evidenceUrl: 'https://github.com/alexanderlopezz26/autopack/blob/main/docs/vision-evaluation.md' }
       ],
       architecture: {
@@ -331,7 +331,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v1.0.1', scope: 'FSM 16+6 + HMI ES/EN + PostgreSQL calidad', keyChanges: 'Controlador discreto, replay JSON, comparación pareada de recetas y portable Windows x64.', distribution: 'ZIP verificado (529.7 MB)' },
         { version: 'v1.1.0', scope: 'Gemelo Digital 3D + OEE en vivo + UI premium', keyChanges: 'Ensamble 3D Canvas2D con mapa GPIO ESP32, telemetría OEE y control segmentado de tema.', distribution: 'ZIP verificado (529.7 MB)' },
-        { version: 'main (próxima release)', scope: 'Virtual Commissioning + PackML + VisionLine bridge', keyChanges: '13 escenarios deterministas, ISA-TR88 PackML, contrato AutoPack-VisionLine, OEE filtrado, mantenimiento y túnel endurecido.', distribution: 'Código en main (CI verde; pendiente de tag)' }
+        { version: 'v1.2.0', scope: 'Virtual Commissioning + PackML + Twin Fidelity + VisionLine bridge', keyChanges: '13 escenarios deterministas, ISA-TR88 PackML, invariantes de colisión y HUD del Gemelo 3D, contrato fail-safe AutoPack-VisionLine, OEE ISO 22400 y túnel endurecido.', distribution: 'ZIP portable verificado + SHA-256' }
       ],
       adrs: [
         { id: 'ADR-AP-01', title: 'Gemelo Digital 3D en Canvas2D puro sin dependencias WebGL/CDN', decision: 'Renderizar la proyección 3D isométrica/orbital en Canvas2D vanilla bajo CSP estricta.', context: 'Los entornos industriales offline no admiten CDNs ni librerías pesadas difíciles de auditar en paquetes portables.', tradeoff: 'Geometría simplificada frente a motores 3D pesados, pero carga instantánea, cero vulnerabilidades externas y 100% offline.' },
@@ -358,7 +358,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/visionline-edge-qa.html',
       repo: 'alexanderlopezz26/Visionline-edge',
       name: 'VisionLine Edge QA',
-      version: 'v0.8.0',
+      version: 'v0.10.0',
       highlight: 'Detector CPU v1/v2 (~1.39 ms/frame) / Plant & Dataset Studio + OPC 40100-1',
       tags: ['python', 'django', 'vision'],
       problem: 'Las líneas de manufactura necesitan inspección visual AOI determinista en CPU con trazabilidad auditable, control de deriva y revisión humana sin depender de GPUs costosas ni exponer imágenes de planta a la nube.',
@@ -370,7 +370,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Python 3.14–3.15 / Docker / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/Visionline-edge',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Repositorio público con CI en verde (PostgreSQL 18 + Playwright Chromium E2E + Ruff + Bandit SAST) y release v0.8.0.',
+      remoteEvidence: 'Repositorio público con CI en verde (PostgreSQL 18 + Playwright Chromium E2E + Ruff + Bandit SAST) y release v0.10.0.',
       oldStatus: 'Publicado en GitHub con validación E2E y WCAG.',
       testsEvidence: 'pytest --cov=visionline + Playwright E2E + test_ui_accessibility (WCAG AA) + run_validation + Ruff + Bandit SAST.',
       install: 'pip install --only-binary=:all: -r requirements.txt',
@@ -384,7 +384,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Gobernanza de modelos con compuertas (F1/Recall/FPR/FNR) y rollback en 1 clic', status: 'real_service', evidence: 'visionline/model_governance.py verificado contra PostgreSQL 18 real y Playwright E2E en CI.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/.github/workflows/ci.yml' },
         { name: 'Loopback OPC 40100-1 (Machine Vision) y MQTT con cola offline y auditoría dry-run', status: 'automated', evidence: 'visionline/industrial_io.py probado en loopback local sin actuar sobre PLC físico.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/visionline/industrial_io.py' },
         { name: 'Estación HMI, heatmap 16x16, contraste WCAG 2.2 AA y navegación responsive', status: 'manual', evidence: 'Playwright Chromium E2E + test_ui_accessibility.py + auditoría visual 360px–1440px.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/tests/test_ui_accessibility.py' },
-        { name: 'Portable Windows x64 (VisionLine.exe) + subida EXIF-free con rate limiting 429', status: 'production_ready', evidence: 'Release v0.8.0 verificada + CI completo sobre PostgreSQL 18.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/releases/tag/v0.8.0' },
+        { name: 'Portable Windows x64 (VisionLine.exe) + subida EXIF-free con rate limiting 429', status: 'production_ready', evidence: 'Release v0.10.0 verificada + CI completo sobre PostgreSQL 18.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/releases/tag/v0.10.0' },
         { name: 'Adaptadores de cámara física USB UVC, RTSP y GigE Vision / GenICam', status: 'implemented', evidence: 'visionline/camera_adapters.py con sonda y verificación óptica; hardware físico no comisionado en laboratorio.', evidenceUrl: 'https://github.com/alexanderlopezz26/Visionline-edge/blob/main/docs/industrial-validation.md' }
       ],
       architecture: {
@@ -415,7 +415,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v0.7.1', scope: 'Detector CPU + MVTec AD + HITL + ES/EN', keyChanges: 'Estación AOI, replay determinista, benchmark reproducible y portable Windows x64.', distribution: 'ZIP verificado (44.9 MB)' },
         { version: 'v0.8.0', scope: 'Upload EXIF-free + rate limit + WCAG AA', keyChanges: 'Subida directa PNG/JPEG, guía 3 pasos, control segmentado de tema y pruebas matemáticas de contraste.', distribution: 'ZIP verificado (44.9 MB)' },
-        { version: 'main (próxima release)', scope: 'Plataforma configurable de visión industrial', keyChanges: 'Detector v2 multiescala, validación multicondición, Plant/Dataset Studio, gobernanza con rollback, PSI y OPC 40100-1/MQTT.', distribution: 'Código en main (CI verde; pendiente de tag)' }
+        { version: 'v0.10.0', scope: 'Plataforma configurable de visión industrial', keyChanges: 'Detector v2 + estrés focus/exposure, descubrimiento de dispositivos, anotador visual de datasets, gobernanza con rollback, PSI y self-test OPC 40100-1.', distribution: 'ZIP portable verificado + SHA-256' }
       ],
       adrs: [
         { id: 'ADR-VL-01', title: 'Entrenamiento solo con piezas normales y umbral congelado', decision: 'Calibrar el modelo v1/v2 exclusivamente sobre piezas conformes y congelar el umbral antes de evaluar test.', context: 'En planta los defectos nuevos son impredecibles y ajustar el umbral mirando test sobreestima el rendimiento.', tradeoff: 'Sensible a cambios bruscos de iluminación (mitigado por monitor PSI), pero detecta defectos inéditos sin ejemplos previos.' },
@@ -442,7 +442,7 @@ globalThis.PORTFOLIO_CATALOG = {
       pageUrl: 'products/portfoliolab.html',
       repo: 'alexanderlopezz26/portfolio-lab',
       name: 'PortfolioLab',
-      version: 'v0.4.0',
+      version: 'v0.5.1',
       highlight: 'Hub 100% offline / Health Center + Atlas AST + Academia interactiva',
       tags: ['nodejs', 'python'],
       problem: 'Los portafolios técnicos tradicionales son listas estáticas de enlaces sin evidencia verificable de salud CI, integridad de releases, arquitectura real ni laboratorios reproducibles para evaluar las decisiones de ingeniería.',
@@ -454,7 +454,7 @@ globalThis.PORTFOLIO_CATALOG = {
       runtime: 'Navegador moderno 100% offline / GitHub Pages / Windows x64 portable.',
       remote: 'https://github.com/alexanderlopezz26/portfolio-lab',
       git: { branch: 'main', commit: null, cachedRef: 'origin/main', cached: null, relation: 'Coinciden' },
-      remoteEvidence: 'Publicado en vivo en GitHub Pages (HTTPS enforced) con CI en verde (Edge headless desktop/mobile) y release v0.4.0.',
+      remoteEvidence: 'Publicado en vivo en GitHub Pages (HTTPS enforced) con CI en verde, SBOM CycloneDX 1.5, atestación SLSA y release v0.5.1.',
       oldStatus: 'Publicado en GitHub Pages y Releases.',
       testsEvidence: 'node --test (catálogo, privacidad, salud, releases, Atlas AST, Academia, i18n) + smoke-browser Edge desktop/mobile + PowerShell launcher test.',
       install: 'Sin dependencias externas (Node.js 24 LTS + Python 3.11+ solo para scripts de regeneración)',
@@ -469,7 +469,7 @@ globalThis.PORTFOLIO_CATALOG = {
         { name: 'Academia con 6 rutas, 3 simuladores reproducibles y respaldo/importación JSON v1', status: 'automated', evidence: 'academy*.js + optimization.js contrastado contra oráculo exhaustivo en tests/academy.test.mjs.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/tests/academy.test.mjs' },
         { name: 'Lanzador interactivo Windows (PowerShell 7) con detección de runtimes y puertos', status: 'automated', evidence: 'scripts/portfolio.ps1 + scripts/test-launcher.ps1 validado en CI windows-latest.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/test-launcher.ps1' },
         { name: 'UI editorial responsive (360px–1440px), bilingüe ES/EN y revelado circular de tema', status: 'manual', evidence: 'Smoke Edge headless desktop/mobile + auditoría visual Playwright claro y oscuro.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/blob/main/scripts/smoke-browser.mjs' },
-        { name: 'Publicación en GitHub Pages + paquete portable ZIP con guard anti-artefactos internos', status: 'production_ready', evidence: 'deploy-pages.yml + crear_portable_windows.ps1 + release v0.4.0 verificada.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/releases/tag/v0.4.0' }
+        { name: 'Publicación en GitHub Pages + paquete portable ZIP con guard anti-artefactos internos', status: 'production_ready', evidence: 'deploy-pages.yml + crear_portable_windows.ps1 + release v0.5.1 con SBOM CycloneDX y atestación SLSA verificada.', evidenceUrl: 'https://github.com/alexanderlopezz26/portfolio-lab/releases/tag/v0.5.1' }
       ],
       architecture: {
         pattern: 'Aplicación estática multipágina zero-dependency con manifiestos precompilados por scripts Node 24 y Python AST',
@@ -498,7 +498,7 @@ globalThis.PORTFOLIO_CATALOG = {
       versionComparison: [
         { version: 'v0.3.1', scope: 'Hub offline + Atlas local + ES/EN', keyChanges: 'Internacionalización ES/EN, Atlas AST/ESM, licencia MIT, guard portable y workflow de release.', distribution: 'ZIP verificado (94.1 KB)' },
         { version: 'v0.4.0', scope: 'Búsqueda 10x + Ctrl+K + copia 1-clic', keyChanges: 'Índices _searchKey precomputados, debounce 120 ms, copia al portapapeles y limpieza editorial.', distribution: 'ZIP verificado (94.8 KB)' },
-        { version: 'main (v0.5.0 en curso)', scope: 'Engineering Intelligence Hub completo', keyChanges: '6 páginas técnicas independientes, Project Health Center, Releases verificables con SHA-256, Atlas público de 6 productos, Showcase con capturas reales y Academia ampliada.', distribution: 'Código en main (GitHub Pages + CI)' }
+        { version: 'v0.5.1', scope: 'Engineering Intelligence Hub completo + SBOM y SLSA', keyChanges: '6 páginas técnicas con 7 niveles de evidencia enlazada, Project Health Center, Releases verificables con SHA-256/SBOM/SLSA, Atlas público de 6 productos, video offline y Academia ampliada.', distribution: 'ZIP portable verificado + CycloneDX SBOM + SLSA attestation' }
       ],
       adrs: [
         { id: 'ADR-PL-01', title: 'Cero llamadas a la API de GitHub desde el navegador (connect-src none)', decision: 'Recolectar metadatos de repositorios y releases desde GitHub Actions en un manifiesto estático con marca temporal.', context: 'Consultar la API de GitHub desde el navegador falla offline, sufre límites de tasa (60 req/h) y tienta a exponer tokens.', tradeoff: 'Los datos reflejan la última ejecución de CI en lugar de tiempo real al segundo, mitigado mostrando fecha y estado de antigüedad explícito.' },
