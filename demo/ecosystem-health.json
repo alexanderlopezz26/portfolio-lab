@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "github-actions-static-manifest",
-  "verifiedAt": "2027-01-01T23:16:06.458Z",
+  "verifiedAt": "2027-01-02T00:19:33.650Z",
   "staleAfterDays": 30,
   "agingAfterDays": 7,
   "repositories": [
@@ -13,7 +13,7 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T08:28:21Z",
+      "pushedAt": "2027-01-02T00:11:28Z",
       "latestCommit": {
         "sha": "9ffbbc703d470209c04a9c02660768e917436eff",
         "shortSha": "9ffbbc7",
@@ -45,8 +45,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 4,
+      "tagsCount": 5,
       "tags": [
+        {
+          "name": "v0.9.0",
+          "sha": "9ffbbc703d470209c04a9c02660768e917436eff",
+          "shortSha": "9ffbbc7"
+        },
         {
           "name": "v0.8.0",
           "sha": "8d69189d48579397ee8bbce39359df28805bdbd0",
@@ -68,13 +73,59 @@
           "shortSha": "7412206"
         }
       ],
-      "latestVerifiedReleaseTag": "v0.8.0",
+      "latestVerifiedReleaseTag": "v0.9.0",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 9,
-        "latestTag": "v0.8.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v0.9.0"
       },
       "releases": [
+        {
+          "version": "v0.9.0",
+          "tag": "v0.9.0",
+          "name": "DocOps QA v0.9.0 — Portable Windows x64 & Full ES/EN Internationalization",
+          "targetCommitish": "main",
+          "tagCommitSha": "9ffbbc703d470209c04a9c02660768e917436eff",
+          "tagShortSha": "9ffbbc7",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:12:28Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/tag/v0.9.0",
+          "compatibility": "Windows x64 portable, Python 3.12–3.15, PostgreSQL 18 / SQLite, Docker",
+          "notesExcerpt": "### Español | - **Paquete portable Windows x64 (DocOps-Portable-Windows-x64.zip, 40.4 MB)**: CPython 3.14.11 embebido, lanzador nativo de bandeja (DocOps.exe), gestión de hasta 5 perfiles PostgreSQL cifrados con DPAPI y soporte opcional de Cloudflare Tunnel + PIN de 6 dígitos. | - **Internacionalización completa ES / EN**: páginas 403/404",
+          "assets": [
+            {
+              "name": "DocOps-Portable-Windows-x64.zip",
+              "sizeBytes": 42379056,
+              "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.9.0/DocOps-Portable-Windows-x64.zip",
+              "sha256": "0ce3170527abf427a452a71c1eef4e911f6927124ab5a4df58482f9302c783f2",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "DocOps-Portable-Windows-x64.zip.sha256",
+              "sizeBytes": 99,
+              "downloadUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/download/v0.9.0/DocOps-Portable-Windows-x64.zip.sha256",
+              "sha256": "5a16c31c71f65998a9a29756cc076951e052d8fae71d6212c35c43d6d6d7b8d7",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
+          "provenance": {
+            "status": "not_published",
+            "count": 0
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v0.8.0",
           "tag": "v0.8.0",
@@ -191,31 +242,6 @@
             "count": 0
           },
           "publicationStatus": "tag_only_no_binary"
-        },
-        {
-          "version": "v0.6.0",
-          "tag": "v0.6.0",
-          "name": "DocOps QA v0.6.0",
-          "targetCommitish": "main",
-          "tagCommitSha": "74122066dc455a06e286396b8a464a37a08dabf0",
-          "tagShortSha": "7412206",
-          "matchesHead": false,
-          "publishedAt": "2026-12-23T08:17:12Z",
-          "draft": false,
-          "prerelease": false,
-          "htmlUrl": "https://github.com/alexanderlopezz26/docops-qa/releases/tag/v0.6.0",
-          "compatibility": "Windows x64 portable, Python 3.12–3.15, PostgreSQL 18 / SQLite, Docker",
-          "notesExcerpt": "> **Portable package:** see `v0.7.1` (clean portable build). | ### Highlights | - **Multi-layout spatial header extraction**: PDFium rect-based extraction supporting multi-column rows, colon-less labels (`PO #`, `Order No.`, `Subtotal | ...`), automatic tax-rate normalization (`IVA 16%`, `Sales Tax (8%)`, `VAT 21%`), stacked/tabular heade",
-          "assets": [],
-          "sbom": {
-            "status": "not_published",
-            "fileName": null
-          },
-          "provenance": {
-            "status": "not_available",
-            "count": 0
-          },
-          "publicationStatus": "tag_only_no_binary"
         }
       ]
     },
@@ -227,7 +253,7 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/decisionops",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T23:08:14Z",
+      "pushedAt": "2027-01-02T00:11:31Z",
       "latestCommit": {
         "sha": "01268d019c4db30930dfdcceb41623f0d90b2d17",
         "shortSha": "01268d0",
@@ -259,8 +285,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 3,
+      "tagsCount": 4,
       "tags": [
+        {
+          "name": "v0.6.0",
+          "sha": "01268d019c4db30930dfdcceb41623f0d90b2d17",
+          "shortSha": "01268d0"
+        },
         {
           "name": "v0.5.0",
           "sha": "93d0731a783f13922ac88fdaea1c47cbc542e676",
@@ -277,13 +308,59 @@
           "shortSha": "50f14d1"
         }
       ],
-      "latestVerifiedReleaseTag": "v0.5.0",
+      "latestVerifiedReleaseTag": "v0.6.0",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 9,
-        "latestTag": "v0.5.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v0.6.0"
       },
       "releases": [
+        {
+          "version": "v0.6.0",
+          "tag": "v0.6.0",
+          "name": "DecisionOps v0.6.0 — Portable Windows x64 & Full ES/EN Internationalization",
+          "targetCommitish": "main",
+          "tagCommitSha": "01268d019c4db30930dfdcceb41623f0d90b2d17",
+          "tagShortSha": "01268d0",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:19:06Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/decisionops/releases/tag/v0.6.0",
+          "compatibility": "Windows x64 portable, Python 3.13–3.15, PostgreSQL 18 / SQLite, Docker",
+          "notesExcerpt": "### Español | - **Paquete portable Windows x64 (DecisionOps-Portable-Windows-x64.zip, 28.6 MB)**: CPython 3.15.2 embebido, lanzador nativo de bandeja (DecisionOps.exe + WebView2), políticas FIFO, weighted y sla_aware, optimización exacta Branch-and-Bound, explicabilidad/contrafactuales y simulación Monte Carlo. | - **Internacionalización ",
+          "assets": [
+            {
+              "name": "DecisionOps-Portable-Windows-x64.zip",
+              "sizeBytes": 29974111,
+              "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.6.0/DecisionOps-Portable-Windows-x64.zip",
+              "sha256": "500a73ebc3823575636c714e9f3908ceb797c15fe875ddc5df06b4ce4b5213b1",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "DecisionOps-Portable-Windows-x64.zip.sha256",
+              "sizeBytes": 103,
+              "downloadUrl": "https://github.com/alexanderlopezz26/decisionops/releases/download/v0.6.0/DecisionOps-Portable-Windows-x64.zip.sha256",
+              "sha256": "7760f12b45de2d0fd5e8ad2b48c59a90b12313f5ac398b0c12f367bb036d21ad",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
+          "provenance": {
+            "status": "not_published",
+            "count": 0
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v0.5.0",
           "tag": "v0.5.0",
@@ -411,7 +488,7 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/InventoryOps",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T09:04:22Z",
+      "pushedAt": "2027-01-02T00:11:34Z",
       "latestCommit": {
         "sha": "f3faccd0d7da6fe7966a6139abca74c1ce8856ca",
         "shortSha": "f3faccd",
@@ -443,8 +520,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 3,
+      "tagsCount": 4,
       "tags": [
+        {
+          "name": "v2.1.0",
+          "sha": "f3faccd0d7da6fe7966a6139abca74c1ce8856ca",
+          "shortSha": "f3faccd"
+        },
         {
           "name": "v1.7.0",
           "sha": "a667a4aca925fc61b6d02100ce1ff1b1a62ca4b3",
@@ -461,13 +543,59 @@
           "shortSha": "f8d72e8"
         }
       ],
-      "latestVerifiedReleaseTag": "v1.7.0",
+      "latestVerifiedReleaseTag": "v2.1.0",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 9,
-        "latestTag": "v1.7.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v2.1.0"
       },
       "releases": [
+        {
+          "version": "v2.1.0",
+          "tag": "v2.1.0",
+          "name": "InventoryOps v2.1.0 — Portable Windows x64 & Full ES/EN Internationalization",
+          "targetCommitish": "main",
+          "tagCommitSha": "f3faccd0d7da6fe7966a6139abca74c1ce8856ca",
+          "tagShortSha": "f3faccd",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:12:15Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/tag/v2.1.0",
+          "compatibility": "Windows x64 portable, Node.js 24 LTS (0 npm deps), node:sqlite, Docker",
+          "notesExcerpt": "### Español | - **Paquete portable Windows x64 (InventoryOps-Portable-Windows-x64.zip, 35 MB)**: Node.js 24.24.0 embebido con | ode:sqlite (cero dependencias npm), lanzador nativo de bandeja (InventoryOps.exe) con WebView2 y respaldo/verificación SHA-256. | - **Internacionalización completa ES / EN**: interfaz web, reportes y menú nativo ",
+          "assets": [
+            {
+              "name": "InventoryOps-Portable-Windows-x64.zip",
+              "sizeBytes": 36749228,
+              "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v2.1.0/InventoryOps-Portable-Windows-x64.zip",
+              "sha256": "2dd7592466fdb89bf32843ba8fdb1998fa479b52e784c7484817529e38a5c532",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "InventoryOps-Portable-Windows-x64.zip.sha256",
+              "sizeBytes": 104,
+              "downloadUrl": "https://github.com/alexanderlopezz26/InventoryOps/releases/download/v2.1.0/InventoryOps-Portable-Windows-x64.zip.sha256",
+              "sha256": "54b4eb21d6769955e5820fe8601b39ce7686230a91540454fd0295b6fccf0ffe",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
+          "provenance": {
+            "status": "not_published",
+            "count": 0
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v1.7.0",
           "tag": "v1.7.0",
@@ -595,7 +723,7 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/autopack",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T08:24:45Z",
+      "pushedAt": "2027-01-02T00:11:37Z",
       "latestCommit": {
         "sha": "dc4ed3652bc7bebce978c596bf9cff0dfbeec526",
         "shortSha": "dc4ed36",
@@ -627,8 +755,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 2,
+      "tagsCount": 3,
       "tags": [
+        {
+          "name": "v1.2.0",
+          "sha": "dc4ed3652bc7bebce978c596bf9cff0dfbeec526",
+          "shortSha": "dc4ed36"
+        },
         {
           "name": "v1.1.0",
           "sha": "6637de722825cf6d89a7fd5acfb786be3649c620",
@@ -640,13 +773,59 @@
           "shortSha": "6b88f8e"
         }
       ],
-      "latestVerifiedReleaseTag": "v1.1.0",
+      "latestVerifiedReleaseTag": "v1.2.0",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 9,
-        "latestTag": "v1.1.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v1.2.0"
       },
       "releases": [
+        {
+          "version": "v1.2.0",
+          "tag": "v1.2.0",
+          "name": "AutoPack v1.2.0 — Portable Windows x64 & Full ES/EN Internationalization",
+          "targetCommitish": "main",
+          "tagCommitSha": "dc4ed3652bc7bebce978c596bf9cff0dfbeec526",
+          "tagShortSha": "dc4ed36",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:16:53Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/autopack/releases/tag/v1.2.0",
+          "compatibility": "Windows x64 portable, Python 3.14, SQLite / PostgreSQL 18, OPC UA / MQTT",
+          "notesExcerpt": "### Español | - **Paquete portable Windows x64 (AutoPack-portable-x64.zip, 529.7 MB)**: CPython 3.14.11 embebido con TensorFlow CPU, OpenCV, Pillow y psycopg, más lanzador nativo de bandeja .NET 10 (AutoPack.exe). Sin instalador ni cambios en el sistema. | - **Internacionalización completa ES / EN** en la HMI web, inicio de sesión remoto ",
+          "assets": [
+            {
+              "name": "AutoPack-portable-x64.zip",
+              "sizeBytes": 555473151,
+              "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.2.0/AutoPack-portable-x64.zip",
+              "sha256": "42e2a4f0ae1c07fda6ded2b4b0996255657472b2d5ea2e1e254f9545e4e0e464",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "AutoPack-portable-x64.zip.sha256",
+              "sizeBytes": 93,
+              "downloadUrl": "https://github.com/alexanderlopezz26/autopack/releases/download/v1.2.0/AutoPack-portable-x64.zip.sha256",
+              "sha256": "28bcb161aafbc16d023ca64c4dc1e1d7b7ac98161d0df68b26389b019634fe64",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
+          "provenance": {
+            "status": "not_published",
+            "count": 0
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v1.1.0",
           "tag": "v1.1.0",
@@ -749,7 +928,7 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/Visionline-edge",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T08:48:35Z",
+      "pushedAt": "2027-01-02T00:11:40Z",
       "latestCommit": {
         "sha": "e0b49793f1aeec72f33317965edf9541f4cbee42",
         "shortSha": "e0b4979",
@@ -781,8 +960,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 3,
+      "tagsCount": 4,
       "tags": [
+        {
+          "name": "v0.10.0",
+          "sha": "e0b49793f1aeec72f33317965edf9541f4cbee42",
+          "shortSha": "e0b4979"
+        },
         {
           "name": "v0.8.0",
           "sha": "86c2e745d5cb870ff3c5f3400e92c3ef405eb87c",
@@ -799,13 +983,59 @@
           "shortSha": "e6d9e73"
         }
       ],
-      "latestVerifiedReleaseTag": "v0.8.0",
+      "latestVerifiedReleaseTag": "v0.10.0",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 9,
-        "latestTag": "v0.8.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v0.10.0"
       },
       "releases": [
+        {
+          "version": "v0.10.0",
+          "tag": "v0.10.0",
+          "name": "VisionLine Edge QA v0.10.0 — Portable Windows x64 & Full ES/EN Internationalization",
+          "targetCommitish": "main",
+          "tagCommitSha": "e0b49793f1aeec72f33317965edf9541f4cbee42",
+          "tagShortSha": "e0b4979",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:12:32Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/tag/v0.10.0",
+          "compatibility": "Windows x64 portable, Python 3.14–3.15, PostgreSQL 18 / SQLite, Docker",
+          "notesExcerpt": "### Español | - **Paquete portable Windows x64 (VisionLine-Portable-Windows-x64.zip, 45.1 MB)**: CPython 3.14.11 embebido, lanzador nativo de bandeja (VisionLine.exe + WebView2), detector de anomalías en CPU (\u000b1/\u000b2), estudio de planta/recetas con ROIs normalizados, puertas de validación, rollback y monitoreo de drift. | - **Internacionali",
+          "assets": [
+            {
+              "name": "VisionLine-Portable-Windows-x64.zip",
+              "sizeBytes": 47271160,
+              "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.10.0/VisionLine-Portable-Windows-x64.zip",
+              "sha256": "c9615e4e75eaed4ea36a6be8b6ea0339ea3a42a212e2c8604bdf0e12b80198b3",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "VisionLine-Portable-Windows-x64.zip.sha256",
+              "sizeBytes": 102,
+              "downloadUrl": "https://github.com/alexanderlopezz26/Visionline-edge/releases/download/v0.10.0/VisionLine-Portable-Windows-x64.zip.sha256",
+              "sha256": "ff742087928596ce8b5e1444b4f563cb43ab7ba3a38a2ac2091abef50c04af26",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "not_published",
+            "fileName": null
+          },
+          "provenance": {
+            "status": "not_published",
+            "count": 0
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v0.8.0",
           "tag": "v0.8.0",
@@ -933,22 +1163,22 @@
       "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab",
       "defaultBranch": "main",
       "license": "MIT",
-      "pushedAt": "2027-01-01T08:01:48Z",
+      "pushedAt": "2027-01-02T00:11:25Z",
       "latestCommit": {
-        "sha": "672af3aab8db8319209a8b791fc21ef23d39552b",
-        "shortSha": "672af3a",
-        "date": "2027-01-01T08:01:45Z",
-        "message": "feat: evolve PortfolioLab into Engineering Portfolio and Project Intelligence Hub (#8)"
+        "sha": "d48d3d95cea5fb9d44d5685ffbccef7280c25f4c",
+        "shortSha": "d48d3d9",
+        "date": "2027-01-01T23:22:02Z",
+        "message": "feat: add 7-tier linked evidence, CycloneDX SBOM, release provenance, offline video walkthrough, and Atlas module deep-links (#9)"
       },
       "ci": {
         "workflowName": "PortfolioLab CI",
         "status": "completed",
         "conclusion": "success",
-        "headSha": "672af3aab8db8319209a8b791fc21ef23d39552b",
-        "headShortSha": "672af3a",
+        "headSha": "d48d3d95cea5fb9d44d5685ffbccef7280c25f4c",
+        "headShortSha": "d48d3d9",
         "matchesHead": true,
-        "updatedAt": "2027-01-01T08:02:17Z",
-        "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab/actions/runs/53110368798"
+        "updatedAt": "2027-01-01T23:22:38Z",
+        "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab/actions/runs/53215635713"
       },
       "openPullRequestsCount": 0,
       "openIssuesCount": 0,
@@ -965,8 +1195,13 @@
         "hasDocsDir": true,
         "score": "6/6"
       },
-      "tagsCount": 2,
+      "tagsCount": 3,
       "tags": [
+        {
+          "name": "v0.5.1",
+          "sha": "d48d3d95cea5fb9d44d5685ffbccef7280c25f4c",
+          "shortSha": "d48d3d9"
+        },
         {
           "name": "v0.4.0",
           "sha": "546d520a1297c2f57c3238a4840c80875cde0975",
@@ -978,13 +1213,71 @@
           "shortSha": "f31985d"
         }
       ],
-      "latestVerifiedReleaseTag": "v0.4.0",
+      "latestVerifiedReleaseTag": "v0.5.1",
       "releaseSync": {
-        "state": "commits_ahead",
-        "commitsAhead": 6,
-        "latestTag": "v0.4.0"
+        "state": "up_to_date",
+        "commitsAhead": 0,
+        "latestTag": "v0.5.1"
       },
       "releases": [
+        {
+          "version": "v0.5.1",
+          "tag": "v0.5.1",
+          "name": "PortfolioLab v0.5.1 — Portable Offline Hub, SBOM & ES/EN i18n",
+          "targetCommitish": "main",
+          "tagCommitSha": "d48d3d95cea5fb9d44d5685ffbccef7280c25f4c",
+          "tagShortSha": "d48d3d9",
+          "matchesHead": true,
+          "publishedAt": "2027-01-02T00:11:57Z",
+          "draft": false,
+          "prerelease": false,
+          "htmlUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/tag/v0.5.1",
+          "compatibility": "100% Offline HTML/CSS/JS, GitHub Pages, Windows x64 portable + PowerShell 7",
+          "notesExcerpt": "### Español | - **Paquete portable (PortfolioLab-portable-x64.zip, 2012.5 KB)**: aplicación HTML/CSS/JS 100 % offline sin dependencias externas + 6 páginas técnicas independientes, Project Health Center, Releases verificables, Atlas AST, Academia y lanzador Windows (ABRIR-PORTAFOLIO.cmd / INICIAR-TODO.cmd). | - **SBOM CycloneDX 1.5 (Portf",
+          "assets": [
+            {
+              "name": "PortfolioLab-portable-x64.zip",
+              "sizeBytes": 2060821,
+              "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.5.1/PortfolioLab-portable-x64.zip",
+              "sha256": "df69197e6b06e91c3d9d05cc513b38f50940a7f6a7781e337fc01f76b0a21d95",
+              "isChecksumFile": false,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "PortfolioLab-portable-x64.zip.sha256",
+              "sizeBytes": 97,
+              "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.5.1/PortfolioLab-portable-x64.zip.sha256",
+              "sha256": "2a09b3d2ce54c24d5f8fd390807fd83612a1f0bf8c0432f5941cc4ccb827405e",
+              "isChecksumFile": true,
+              "isSbomFile": false,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            },
+            {
+              "name": "PortfolioLab-sbom.cdx.json",
+              "sizeBytes": 12002,
+              "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.5.1/PortfolioLab-sbom.cdx.json",
+              "sha256": "3074330a835d48f5b46b365cad0703594d41da4eb96dc5745724a8875f9257f8",
+              "isChecksumFile": false,
+              "isSbomFile": true,
+              "verifiedAccessible": true,
+              "httpStatus": 302
+            }
+          ],
+          "sbom": {
+            "status": "attached_to_release",
+            "fileName": "PortfolioLab-sbom.cdx.json",
+            "downloadUrl": "https://github.com/alexanderlopezz26/portfolio-lab/releases/download/v0.5.1/PortfolioLab-sbom.cdx.json"
+          },
+          "provenance": {
+            "status": "verified",
+            "count": 1,
+            "predicateType": "application/vnd.in-toto+json"
+          },
+          "publicationStatus": "published_verified"
+        },
         {
           "version": "v0.4.0",
           "tag": "v0.4.0",

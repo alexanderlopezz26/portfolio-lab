@@ -3,13 +3,13 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T23:18:50.904Z",
+    "timestamp": "2027-01-02T00:20:47.789Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "scripts/generate-sbom.mjs",
-          "version": "0.5.0",
+          "version": "0.5.1",
           "description": "Zero-dependency PortfolioLab CycloneDX 1.5 SBOM generator (Node.js 24)"
         }
       ]
@@ -17,7 +17,7 @@
     "component": {
       "type": "application",
       "name": "portfolio-lab",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "licenses": [
         {
           "license": {
@@ -26,7 +26,7 @@
         }
       ],
       "description": "Zero-dependency offline Engineering Portfolio & Project Intelligence Hub (0 external runtime npm dependencies)",
-      "purl": "pkg:github/alexanderlopezz26/portfolio-lab@0.5.0"
+      "purl": "pkg:github/alexanderlopezz26/portfolio-lab@0.5.1"
     },
     "properties": [
       {
@@ -47,7 +47,7 @@
     {
       "type": "application",
       "name": "index.html",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Main offline Engineering Portfolio Hub shell",
       "scope": "required",
       "licenses": [
@@ -63,12 +63,12 @@
           "content": "87c03616d2302c8f9023dff6a2c6a211749e92c1f5e93e5986bba16d6a5f6d85"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#index.html"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#index.html"
     },
     {
       "type": "application",
       "name": "atlas.html",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Interactive Architecture Atlas shell",
       "scope": "required",
       "licenses": [
@@ -84,12 +84,12 @@
           "content": "4952ab0bed46612513eb8559d10e6d5f0a92d5b284d0ea926c2b224192a06a24"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.html"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.html"
     },
     {
       "type": "library",
       "name": "app.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Zero-dependency catalog search, filter, and dossier renderer",
       "scope": "required",
       "licenses": [
@@ -105,12 +105,12 @@
           "content": "0b550949ed9531b8446c912a81ab19b47fd7ce888604d8b309ff65cd95c9ebd5"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#app.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#app.js"
     },
     {
       "type": "library",
       "name": "ecosystem-ui.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Project Health Center, Verifiable Releases, and Showcase UI",
       "scope": "required",
       "licenses": [
@@ -126,12 +126,12 @@
           "content": "e20627f34308b3d3de5244f52b45aabe4d74ac0a04465367a9f6c97e94c9c1cb"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#ecosystem-ui.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#ecosystem-ui.js"
     },
     {
       "type": "library",
       "name": "product-page.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Independent technical product sheet renderer",
       "scope": "required",
       "licenses": [
@@ -147,12 +147,12 @@
           "content": "dcdc2c65fd350da492492c17dcdc343f7e7ea6afb2ad9a71e7f0907fef95d431"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#product-page.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#product-page.js"
     },
     {
       "type": "library",
       "name": "atlas.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Interactive SVG layered architecture and dependency explorer",
       "scope": "required",
       "licenses": [
@@ -168,12 +168,12 @@
           "content": "e746e53701c687a12fd0588567aac91de8a77c273392e96421d5f437bf9ba22c"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.js"
     },
     {
       "type": "library",
       "name": "academy-core.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Schema-v1 progress validator and lesson evidence engine",
       "scope": "required",
       "licenses": [
@@ -189,12 +189,12 @@
           "content": "ae3d6558be30da28f00531f280cce7bef507997068f58f5a9532ba7217719e69"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy-core.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy-core.js"
     },
     {
       "type": "data",
       "name": "academy-content.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Six-route engineering curriculum and algorithm comparisons",
       "scope": "required",
       "licenses": [
@@ -210,12 +210,12 @@
           "content": "d8e8318b9f74b80b22ecf5d8bfcefad551bd643c875c98c5c66681e11eecfd1a"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy-content.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy-content.js"
     },
     {
       "type": "library",
       "name": "academy.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Interactive academy and reproducible simulators UI",
       "scope": "required",
       "licenses": [
@@ -231,12 +231,12 @@
           "content": "910173cfd072c4852aff35eb4544f42f603a1d8f0fb3d956aa1278c22b63aca0"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy.js"
     },
     {
       "type": "library",
       "name": "optimization.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Exact 0/1 deadline knapsack vs greedy solver",
       "scope": "required",
       "licenses": [
@@ -252,12 +252,12 @@
           "content": "38cfbaa51057f36ff25fbf9d1ec1684ef34908af78b57f0621ccd84525305f41"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#optimization.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#optimization.js"
     },
     {
       "type": "library",
       "name": "i18n.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Zero-dependency ES/EN client-side internationalization engine",
       "scope": "required",
       "licenses": [
@@ -273,12 +273,12 @@
           "content": "572a2e5ea98e0dd3af25f0620ae02d79f106fd1ab90acdb26de17ba91219ab13"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#i18n.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#i18n.js"
     },
     {
       "type": "library",
       "name": "theme.js",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Zero-FOUC segmented System/Light/Dark theme controller",
       "scope": "required",
       "licenses": [
@@ -294,12 +294,12 @@
           "content": "a404d3db5116eda4abc89057082b9af5f9b78a9adfc6659c6cf1eb8a7af07729"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#theme.js"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#theme.js"
     },
     {
       "type": "data",
       "name": "styles.css",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Semantic design system tokens and responsive styles",
       "scope": "required",
       "licenses": [
@@ -315,12 +315,12 @@
           "content": "2f680f1c5348d9fc643b278277e6ad739a7d292f476d7e278afab298838b4d23"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#styles.css"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#styles.css"
     },
     {
       "type": "data",
       "name": "atlas.css",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Architecture Atlas semantic styles",
       "scope": "required",
       "licenses": [
@@ -336,12 +336,12 @@
           "content": "1b48f1ff1421509f638780d841b83cae30a22b6a21e8582773ecd6c877bb5781"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.css"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.css"
     },
     {
       "type": "application",
       "name": "scripts/build-atlas.py",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Python 3 AST/ESM privacy-preserving static architecture analyzer",
       "scope": "required",
       "licenses": [
@@ -357,12 +357,12 @@
           "content": "a1a4301649c5fe9b92f0733d5d438a1341450fa0c5846c0e5e4de0ea43cc9eee"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fbuild-atlas.py"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fbuild-atlas.py"
     },
     {
       "type": "application",
       "name": "scripts/collect-ecosystem-health.mjs",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Node 24 GitHub health and verifiable release collector",
       "scope": "required",
       "licenses": [
@@ -378,12 +378,12 @@
           "content": "427e3afc7efb14f792a1019ff7a36e2159ab3e91aae154c6222baad8ec38cb42"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fcollect-ecosystem-health.mjs"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fcollect-ecosystem-health.mjs"
     },
     {
       "type": "application",
       "name": "scripts/portfolio.ps1",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "PowerShell 7 interactive Windows portfolio launcher",
       "scope": "required",
       "licenses": [
@@ -399,30 +399,30 @@
           "content": "e65ced76039259733a2be86c61b7ae2c6e798460295298af3a9b7cb69ee720b6"
         }
       ],
-      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fportfolio.ps1"
+      "purl": "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fportfolio.ps1"
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/alexanderlopezz26/portfolio-lab@0.5.0",
+      "ref": "pkg:github/alexanderlopezz26/portfolio-lab@0.5.1",
       "dependsOn": [
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#index.html",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.html",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#app.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#ecosystem-ui.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#product-page.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy-core.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy-content.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#academy.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#optimization.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#i18n.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#theme.js",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#styles.css",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#atlas.css",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fbuild-atlas.py",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fcollect-ecosystem-health.mjs",
-        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.0#scripts%2Fportfolio.ps1"
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#index.html",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.html",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#app.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#ecosystem-ui.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#product-page.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy-core.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy-content.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#academy.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#optimization.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#i18n.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#theme.js",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#styles.css",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#atlas.css",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fbuild-atlas.py",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fcollect-ecosystem-health.mjs",
+        "pkg:generic/alexanderlopezz26/portfolio-lab@0.5.1#scripts%2Fportfolio.ps1"
       ]
     }
   ]
