@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: ecosystem-health-refresh
@@ -34,14 +35,27 @@ jobs:
           node --check demo/ecosystem-health.js
           node --test
 
-      - name: Commit updated static manifest when changed
+      - name: Open or update pull request with refreshed manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- demo/ecosystem-health.json demo/ecosystem-health.js; then
             echo "No changes in ecosystem health manifest."
             exit 0
           fi
+          BRANCH="chore/ecosystem-health-sync"
           git config user.name "alexanderlopezz26"
           git config user.email "328619584+alexanderlopezz26@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add demo/ecosystem-health.json demo/ecosystem-health.js
           git commit -m "chore(health): refresh verified ecosystem health and release manifest"
-          git push origin HEAD:main
+          git push --force-with-lease origin "$BRANCH"
+          if gh pr view "$BRANCH" >/dev/null 2>&1; then
+            echo "Updated existing pull request for $BRANCH."
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(health): refresh verified ecosystem health and release manifest" \
+              --body "Automated refresh of \`demo/ecosystem-health.json\` and \`demo/ecosystem-health.js\` with verified GitHub Actions CI runs, SHA-256 release digests, CycloneDX SBOMs, and provenance status."
+          fi
